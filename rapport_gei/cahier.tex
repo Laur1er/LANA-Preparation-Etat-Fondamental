@@ -38,15 +38,105 @@
     \subsection{Spécifications fonctionnelles}
     \subsection{Spécifications non-fonctionnelles}
 
-\section{Considérations} % Laurier
-    \subsection{Fabrication}
-    \subsection{Assemblage}
-    \subsection{Assemblage|Installation}
-    \subsection{Service|Entretien|Mise à jour}
+\section{Considérations} % Laurier diapo séance 1-2 p42
+Comme ce projet s'effectue dans un cadre scolaire, donc à des fins pédagogiques, les contraintes
+sont moindres qu'en industrie. En effet, l'aspect monétaire, normalement assez central dans un projet d'entreprise, n'a pas à être pris en compte.
+Cependant, le temps est un facteur important pour la réalisation, car la date de remise est le 23 décembre.
 
+    \subsection{Implémentation}
+    L'implémentation de la méthode de préparation d'état fondamental est un livrable critique du projet.
+    Elle doit être réalisée avec des outils libres et accessibles à tous (Python et la bibliothèque Qiskit), 
+    Les résultats doivent être reproductibles, et le code doit être modulaire pour faciliter le développement en équipe.
+
+    \subsection{Fabrication}
+    Le produit étant purement logiciel, il n'y a pas de fabrication physique. La fabrication
+    consiste à produire un livrable prêt à l'emploi. Aucun coût de production ni de matériaux n'est à prévoir.
+
+    \subsection{Assemblage}
+    L'assemblage correspond à l'intégration des modules de l'implémentation.
+    Chaque module doit d'abord être validé individuellement à l'aide de tests unitaires avant d'être
+    intégré à la chaîne complète. Un test complet sur un système représentatif du cas d'usage servira de critère
+    d'acceptation de l'assemblage.
+
+    \subsection{Installation}
+    L'installation doit pouvoir se faire en quelques commandes à partir du dépôt de code, dans
+    un environnement virtuel, sans configuration particulière. Les prérequis (version de
+    Python, bibliothèques) doivent être documentés.
+
+    \subsection{Service et entretien}
+    Comme service, on peut s'imaginer devoir tenir des mises à jour en lien avec les dépendances de l'implémentation.
+    Si les outils sont mis à jour et que leur méthode d'utilisation change, on devra adapter notre implémentation.
+    On pourrait aussi offrir de l'aide à l'installation, sauf qu'une bonne documentation de l'implémentation devrait
+    être suffisante. La correction de bogues signalés par les usagers entre aussi dans cette section.
+
+    \subsection{Mises à jour}
+    Les mises à jour du projet suivent un numéro de version. Chaque version est accompagnée d'un
+    journal des changements et la compatibilité avec la version précédente est indiquée. 
+
+\newpage
 \section{Risques} % Faire une liste des risques (6 minimum (3 du powerpoint)). Amarey
 
-\section{Planification: Revue de littérature} % Backlog / Gestion Agile (plannif itération 1) - Laurier
+
+\section{Revue de littérature: itération I} % Backlog / Gestion Agile (plannif itération 1) - Laurier
+La première partie du projet consiste à faire une revue des méthodes de préparation d'état fondamental disponibles dans la littérature actuelle.
+Cette partie devrait durer 2 semaines, soit du 15 octobre au 2 novembre.
+
+    \subsection{Rôles}
+    L'affectation des rôles peut être modifiée en tout temps.
+    \begin{itemize}
+        \item Product Owner: Laurier Perron
+        \item Scrum Master: Amarey Hajouji Idrissi Rios
+        \item Développeurs: Anthony Dubeau et Nathan Gingras
+    \end{itemize}
+
+    \subsection{User stories}
+    Les user stories sont classées en ordre de priorité, soit de la plus importante à la moins importante.
+    
+    \begin{enumerate}
+
+        \item \textbf{Méthodes connues.} En tant que développeur, je veux identifier les
+        principales familles de méthodes de préparation d'état fondamental (adiabatique,
+        variationnelle, évolution en temps imaginaire, estimation de phase, etc.) afin
+        d'avoir une vue d'ensemble de ce qui existe.
+        \begin{itemize}
+            \item Critère d'acceptation : au moins 3 familles de méthodes identifiées, chacune
+            appuyée par au moins 2 sources fiables.
+        \end{itemize}
+
+        \item \textbf{Résumé.} En tant que développeur, je veux rédiger une fiche
+        synthèse par méthode (principe, ressources requises, avantages, limites) afin que
+        toute l'équipe comprenne chaque méthode sans relire tous les articles.
+        \begin{itemize}
+            \item Critère d'acceptation : une fiche d'une page maximum par méthode, relue par un autre membre de l'équipe.
+        \end{itemize}
+
+        \item \textbf{Compatibilité.} En tant que Product Owner, je veux savoir
+        quelles méthodes sont réalisables dans un délai acceptable avec Qiskit afin de ne retenir que des méthodes implémentables dans le cadre du projet.
+        \begin{itemize}
+            \item Critère d'acceptation : chaque méthode est classée « réalisable », « partiellement réalisable » ou « non réalisable » avec justification.
+        \end{itemize}
+
+        \item \textbf{Comparaison des méthodes.} En tant que Product Owner, je veux une
+        comparaison selon des critères communs (précision attendue, taille de système
+        accessible, robustesse au bruit, complexité d'implémentation) afin de choisir
+        de façon éclairée.
+        \begin{itemize}
+            \item Critère d'acceptation : tableau comparatif complet, avec les critères validés par le Product Owner.
+        \end{itemize}
+
+        \item \textbf{Recommandation.} En tant que Product Owner, je veux une recommandation
+        argumentée d'une ou deux méthodes à implémenter afin de planifier l'itération suivante.
+        \begin{itemize}
+            \item Critère d'acceptation : recommandation présentée à l'équipe et approuvée par le Product Owner.
+        \end{itemize}
+
+        \item \textbf{Rédaction de la revue.} En tant que membre de l'équipe, je veux une
+        section de revue de littérature rédigée avec une bibliographie complète afin
+        de l'intégrer au livrable du cours.
+        \begin{itemize}
+            \item Critère d'acceptation : texte relu par l'équipe, références uniformes et toutes citées dans le texte.
+        \end{itemize}
+    \end{enumerate}
 
 \section{Annexe|Bibliographie}
 \end{document}
