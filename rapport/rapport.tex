@@ -25,6 +25,26 @@
     \subsection{Méthodes Quantique}
 
         \subsubsection{VQE} % Amarey
+        De manière général, VQE, ou le variationnal quantum eigensolver, est un algorithme utilisé pour préparer l'état
+        fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrés un hamiltonien moléculaire et
+        un circuit paramétrisé préparant l'état de la molécule. Nous préparons un état initial, ou candidat, avec le circuit ansatz
+        à l'aide de paramètre θ. On cherche à trouver l'état dépendant de θ, tel |ψ(θ)⟩, qui minimise la valeur moyenne de 
+        l'hamiltonien, tel ⟨ψ(θ)| H |ψ(θ)⟩. L'optimisation de θ se fait par un optimiseur classique, ce qui exploite un ordinateur 
+        quantique pour évaluer la fonction de coût, qui nous permet de calculer la valeur moyenne, et calculer le gradient à chaque étape d'optimisation.
+        Grâce au principe variationnel, nous pouvons assumer que la valeur moyenne ne peut être que supérieur ou égale à l'énergie minimal du système, qui 
+        est attribué à l'état fondamental.  
+
+        ma source: https://pennylane.ai/demos/tutorial_vqe/
+        \subsubsection{ADAPT-VQE} % Nathan
+        Adapt-VQE est un algorithme qui a été créer pour créer des ansätze avec moins de paramètre que les autres. 
+        Il utilise une banque d’opérateur prédéfinie. 
+        L’ansätze est construit dynamiquement à chaque itération.
+        Plusieurs avenues de recherche sont explorées mais il y a peut d’espoir de trouver un avantage quantique avec cet algorithme.
+        C’est « un algorithme robuste pour les simulations hybrides quantique-classique de systèmes chimiques quantiques sur ordinateurs quantiques à court terme. » 
+        mais dans les processus itératifs pour atteindre l’énergie fondamental sont sensible au minimaux locaux d’énergie.
+
+        \subsubsection{Qubit-ADAPT-VQE} % Laurier
+        \subsubsection{Qeb-ADAPT-VQE} % Laurier 
             De manière général, VQE, ou le variationnal quantum eigensolver, est un algorithme utilisé pour préparer l'état
             fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrés un hamiltonien moléculaire et
             un circuit paramétrisé préparant l'état de la molécule. Nous préparons un état initial, ou candidat, avec le circuit ansatz
