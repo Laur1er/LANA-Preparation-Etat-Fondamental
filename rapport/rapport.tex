@@ -25,7 +25,18 @@
     \subsection{Méthodes Quantique}
 
         \subsubsection{VQE} % Amarey
-        \subsubsection{ADAPT-VQE} % Nathan
+        \subsubsection{ADAPT-VQE \cite{ADAPT_VQE}} % Nathan
+            ADAPT-VQE signifie \textit{Adaptive Derivative-Assembled Pseudo-Trotter ansatz Variational Quantum Eigensolver}.
+            L'idée derière cet algorithme est de construire l'ansatz itérativement, comparativement aux ansatz utilisés en VQE.
+            Pour ce faire, on doit définir un \textit{pool} d'opérateurs qui serviront à définir la prochaine composante de l'ansatz.
+            Dans l'ADAPT-VQE, les opérateurs de base sont les opérateurs d'excitation fermioniques:
+            \begin{equation}
+                \hat{T}_{ij}=c_i^\dagger c_j - c_j^\dagger c_i
+                \qquad
+                \hat{T}_{ijkl}=c_i^\dagger c_j^\dagger c_k c_l - c_l^\dagger c_k^\dagger c_j c_i
+            \end{equation}
+            Avec $\hat{c}$ et $\hat{c}^\dagger$, les opérateurs de création et d'annihilation fermioniques. 
+
 
         \subsubsection{Qubit-ADAPT-VQE \cite{Qubit_ADAPT_VQE}} % Laurier
             Qubit-ADAPT-VQE est une variante d'ADAPT-VQE qui se distingue principalement par la nature
@@ -70,6 +81,12 @@
 
 \section{Bibliographie}
 \begin{thebibliography}{9}
+
+    \bibitem{ADAPT_VQE}
+    Grimsley, Harper R., Sophia E. Economou, Edwin Barnes, et Nicholas J. Mayhall.
+    \emph{An Adaptive Variational Algorithm for Exact Molecular Simulations on a Quantum Computer}, Nature Communications 10, n1 (2019): 3007.
+    \href{https://doi.org/10.1038/s41467-019-10988-2}{https://doi.org/10.1038/s41467-019-10988-2}
+
 
     \bibitem{Qubit_ADAPT_VQE}
     Tang, Ho Lun, V. O. Shkolnikov, George S. Barron, et al. 
