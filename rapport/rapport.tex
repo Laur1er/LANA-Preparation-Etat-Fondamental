@@ -1,9 +1,11 @@
 % Rapport du projet 2 BSQ201
 \documentclass{article}
-\usepackage{babel}
+\usepackage[french]{babel}
+\usepackage{physics}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
 
 % Meta data
-\title{Cahier de spécification des exigences.}
+\title{Préparation d'états fondamentaux}
 \author{Laurier Perron}
 \author{Anthony Dubeau}
 \author{Nathan Gingras}
@@ -24,12 +26,67 @@
 
         \subsubsection{VQE} % Amarey
         \subsubsection{ADAPT-VQE} % Nathan
-        \subsubsection{Qubit-ADAPT-VQE} % Laurier
-        \subsubsection{Qeb-ADAPT-VQE} % Laurier 
+
+        \subsubsection{Qubit-ADAPT-VQE \cite{Qubit_ADAPT_VQE}} % Laurier
+            Qubit-ADAPT-VQE est une variante d'ADAPT-VQE qui se distingue principalement par la nature
+            de son \textit{pool} d'opérateurs. Ici, les opérateurs sélectionnés sont des chaînes de Pauli
+            issues de l'encodage du Hamiltonien en seconde quantification (par exemple via la transformation
+            de Jordan-Wigner).
+
+            On considère ensuite les chaînes sans les $\hat{Z}$, puisqu'on peut démontrer numé\-riquement qu'elles
+            n'ont aucun impact sur les résultats. On sélectionne seulement les chaînes à parité impaire,
+            c'est-à-dire constituées d'un nombre impair de $\hat{Y}$, et on les ajoute dans le \textit{pool}. 
+
+            La construction de l'ansatz s'effectue de la même manière que dans l'ADAPT-VQE standard,
+            à l'exception près que les opérations paramétrées correspondent à l'évolution sous l'effet 
+            de l'opérateur offrant la meilleure variation.
+
+        \subsubsection{QEB-ADAPT-VQE \cite{QEB_ADAPT_VQE}} % Laurier 
+            Tout comme le Qubit-ADAPT-VQE, la seule chose qui distingue le QEB-ADAPT-VQE de l'ADAPT-VQE classique est sa banque d'opérateurs.
+            Ici, l'acronyme QEB signifie \textit{Qubit Excitation Based}. Il s'agit des opérateurs d'excitation simple et double de qubits :
+            \begin{equation}\label{eq:qubit_excitation}
+                \hat{T}_{ij} = Q_i^\dagger Q_j - Q_j^\dagger Q_i
+                \qquad
+                \hat{T}_{ijkl} = Q_i^\dagger Q_j^\dagger Q_k Q_l - Q_k^\dagger Q_l^\dagger Q_i Q_j
+            \end{equation}
+            Ces opérateurs utilisent les opérateurs de création et d'annihilation de qubits pour modifier l'occupation des orbitales moléculaires :
+            \begin{equation}\label{eq:qubit_creation_annihilation}
+                Q_i^\dagger = \frac{1}{2}(\hat{X}_i - i\hat{Y}_i) 
+                \qquad
+                Q_i = \frac{1}{2}(\hat{X}_i + i\hat{Y}_i) 
+            \end{equation}
+            L'ansatz est ensuite construit dynamiquement à partir des évolutions unitaires basées sur les opérateurs de \eqref{eq:qubit_excitation}.
+
+        \subsubsection{CEO-ADAPT-VQE \cite{CEO_ADAPT_VQE}} % Laurier
+            CEO-ADAPT-VQE est similaire à QEB-ADAPT-VQE, mais utilise des combinaisons linéaires d'opérateurs d'excitation de qubit \eqref{eq:qubit_excitation}.
+
+
         \subsubsection{VarQite} % Antho
         \subsubsection{Qite} % Antho
 
     % Avantages et désavantage (Tableau, peut-être?)
     \subsection{Comparaison} % Laurier
+
+
+\section{Bibliographie}
+\begin{thebibliography}{9}
+
+    \bibitem{Qubit_ADAPT_VQE}
+    Tang, Ho Lun, V. O. Shkolnikov, George S. Barron, et al. 
+    \emph{qubit-ADAPT-VQE: An adaptive algorithm for constructing hardware-efficient ansatze on a quantum processor}, PRX Quantum 2, n2 (2021): 020310.
+    \href{https://doi.org/10.1103/PRXQuantum.2.020310}{https://doi.org/10.1103/PRXQuantum.2.020310}
+    
+    \bibitem{QEB_ADAPT_VQE}
+    Yordanov, Yordan S., V. Armaos, Crispin H. W. Barnes, et David R. M. Arvidsson-Shukur.
+    \emph{Qubit-excitation-based adaptive variational quantum eigensolver}, Communications Physics 4, n1 (2021): 228.
+    \href{https://doi.org/10.1038/s42005-021-00730-0}{https://doi.org/10.1038/s42005-021-00730-0}
+    
+    \bibitem{CEO_ADAPT_VQE}
+    Ramôa, Mafalda, Panagiotis G. Anastasiou, Luis Paulo Santos, Nicholas J. Mayhall, Edwin Barnes, et Sophia E. Economou.
+    \emph{Reducing the Resources Required by ADAPT-VQE Using Coupled Exchange Operators and Improved Subroutines}, npj Quantum Information 11, n1 (2025): 86. 
+    \href{https://doi.org/10.1038/s41534-025-01039-4}{https://doi.org/10.1038/s41534-025-01039-4}
+
+
+\end{thebibliography}
 
 \end{document}
