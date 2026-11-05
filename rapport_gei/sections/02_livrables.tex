@@ -1,30 +1,145 @@
-% Responsable : Anthony
 \section{Livrables}
 
-    \subsection{Livrables techniques}
-    La base de code pour le fonctionnement de l'algorithme de préparation d'état fondamental (Préparation de la molécule $H_2$ pour commencer et des molécules plus complexes si le premier objectif est rempli.)avec un erreur de moins de 1\% avec la valeur exacte connue.
+Le projet comporte plusieurs livrables, qu'on doit remettre de façon progressive jusqu'à la fin de la session.
+Chaque version reprend et bonifie la précédente en tenant compte des rétroactions reçues.
+Sauf indication contraire, tous les documents sont remis sur GitHub en format PDF,
+accompagnés du fichier \texttt{.tex} qui les génère. La liste suivante présente chaque livrable, 
+ses critères d'acceptation, son échéance, et son statut.
 
-    \subsection{Livrables documentaires}
-    Le packet est accompagné d'un rapport scientifique qui présente les résultats qu'il génere montrant que l'algorithme est conforme aux demandes.
-    Les figures y sont incluses.
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
 
-    \subsection{Rapport d'avancement}
-    Le cahier des charges $V1 \rightarrow V4$.
-    Un cahier comportant :
-    \begin{itemize}
-        \item Présentation du projet
-        \item Objectifs du projet
-        \item Besoins et fonctionnalités
-        \item Contraintes du projet
-        \item Spécifications techniques
-        \item Échéanciers
-        \begin{itemize}
-            \item V1: 4 Novembre 2026
-            \item V2: 18 Novembre 2026
-            \item V3: 2 Décembre 2026
-            \item V4: 23 Décembre 2026
-        \end{itemize}
-        \item Budget (Si applicable)
-        \item Critères de validation
-        \item Livrables attendus
-    \end{itemize}
+\textbf{1. Revue de littérature:}
+Document présentant les principales approches de préparation d'état fondamental
+de la littérature scientifique actuelle, un aperçu de leur théorie ainsi que leurs
+avantages et leurs limites. Livrable critique : les suivants en dépendent,
+notamment pour le choix de la méthode.
+\begin{enumerate}
+    \item Au moins trois approches, afin de permettre des comparaisons.
+    \item Pour chaque approche, un résumé de la théorie d'au moins un paragraphe, appuyé par au moins une source.
+    \item Une section de comparaison qui explicite clairement les enjeux de chacune (ressources quantiques, conditions d'utilisation, avantages, limites).
+\end{enumerate}
+
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 5 novembre, minuit
+    \hfill
+    Status : En cours
+}
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{2. Choix de méthode:}
+Document présentant de façon claire et approfondie la méthode retenue et les raisons
+de ce choix. Il expose la théorie complète de la méthode et ses avantages par rapport
+aux autres approches, et doit être compréhensible par un lecteur ayant des bases
+minimales en informatique quantique. 
+\begin{enumerate}
+    \item Description approfondie de la méthode, permettant à tous les membres de l'équipe de la comprendre.
+    \item Justification sans ambiguïté du choix, appuyée par des références et une liste des avantages de la méthode.
+    \item Étapes, paramètres et choix d'implémentation documentés.
+\end{enumerate}
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 16 novembre, minuit
+    \hfill
+    Status : En cours
+}
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{3. Cas d'usage industriel:}
+Étude d'une application future de la méthode dans une industrie ciblée
+(matériaux, pharmaceutique, énergie, catalyse, etc.).
+\begin{enumerate}
+    \item Justification du choix : importance des propriétés moléculaires recherchées, difficulté pour les méthodes classiques, pertinence d'une approche quantique.
+    \item Présentation d'un système simplifié tiré de l'industrie ciblée (Hamiltonien, encodage en qubits, simplifications retenues).
+    \item Résultats permettant de conclure sur la pertinence de la méthode pour l'usage industriel.
+\end{enumerate}
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 16 novembre, minuit
+    \hfill
+    Status : En cours
+}
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{4. Implémentation de la méthode:}
+Base de code disponible sur GitHub permettant de reproduire les expériences.
+Elle doit être modulaire, afin d'être facilement réutilisée dans d'autres contextes,
+ainsi que fiable et intuitive, sans exiger d'en connaître le fonctionnement interne.
+Elle inclut un tutoriel Jupyter expliquant son utilisation.
+\begin{enumerate}
+    \item Toutes les fonctionnalités sont accompagnées de tests unitaires, qui passent tous.
+    \item Un \texttt{README.md} (présentation, organisation du dépôt, installation, commandes d'exécution) et un fichier de dépendances précisant les versions.
+    \item Une branche \texttt{main} propre et fonctionnelle, des messages de commit explicites et une version identifiée pour chaque remise.
+    \item Un tutoriel intuitif, répondant aux questions qu'un utilisateur pourrait se poser et compris sans difficulté par toute l'équipe.
+\end{enumerate}
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 16 novembre, minuit
+    \hfill
+    Status : À faire
+}
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{5. Évaluation de la méthode:}
+Document présentant les résultats de la méthode sur différents cas et une analyse de
+ses performances. Tous les résultats nécessaires à l'analyse doivent y figurer,
+qu'ils appuient ou non l'utilisation de la méthode.
+\begin{enumerate}
+    \item Figures représentant les différents aspects de la méthode (énergie estimée, convergence, qualité de l'état, ressources, sensibilité au bruit).
+    \item Analyse approfondie des résultats et comparaison à une référence classique ainsi qu'à d'autres méthodes (p.\,ex. VQE standard).
+\end{enumerate}
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 30 novembre, minuit
+    \hfill
+    Status : À faire
+}
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{6. Présentation orale:}
+Présentation vulgarisée de la problématique, de la démarche, des résultats et de leur
+impact potentiel, destinée à un public de gens d'affaires.
+\begin{enumerate}
+    \item Synthèse claire, accessible à un public non technique.
+    \item Limites de l'étude et prochaines étapes présentées.
+    \item Support visuel remis le jour de la présentation.
+\end{enumerate}
+\noindent
+\makebox[\textwidth][s]{
+    Remise : 10 decembre, minuit
+    \hfill
+    Status : À faire
+}
+
+
+\vspace{0.02cm}
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{7. Cahier des charges:}
+Document de gestion de projet, mis à jour en quatre versions (V1 à V4). Il comprend :
+\begin{enumerate}
+    \item la présentation et les objectifs du projet ;
+    \item les besoins, fonctionnalités et contraintes ;
+    \item les spécifications techniques ;
+    \item l'échéancier et le budget (si applicable) ;
+    \item les critères de validation et les livrables attendus.
+\end{enumerate}
+Remises:
+\begin{itemize} 
+    \item V1 : 4 novembre 
+    \item V2 : 18 novembre 
+    \item V3 : 2 décembre 
+    \item V4 : 23 décembre
+\end{itemize}
+Status: En cours

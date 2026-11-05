@@ -1,11 +1,48 @@
-% Responsable : Nathan
-\section{Exigences}
+\section{Spécifications des exigences}
+La spécification des exigences n'est pas complète, et pourra nécéssairement être sujete à changements. 
 
-    \subsection{Spécifications fonctionnelles}
-    Il faut trouver une méthode pour la préparation d'états fondamental, l'implémenter et la tester pour trouver ses performence et évaluer ceux-ci.
-    Plus précisément, il faut analyser la précision des énergies, la qualités des états, les ressource quantique nécéssaire et la sensibilité au erreur de la méthode.
+Chaque exigence est \textit{atomique} (un seul énoncé), \textit{mesurable}
+(une métrique et un seuil), \textit{vérifiable} et \textit{identifiée}.
+Ici, les énergies sont exprimées en hartrees (Ha), les distances en ångströms (Å)
+et $E_{\mathrm{exact}}$ représente l'énergie du fondamental
+obtenue en diagonalisant le hamiltonien \cite{mcardle2020}. 
 
-    \subsection{Spécifications non-fonctionnelles}
-    Pour la spécification non-fonctionnelle il faut bien organiser le dépot et les différentes sections du code pour permettre une lecture et navigation facile.
-    ainsi qu'une bonne organisation et planification des tache a réaliser pour le projet.
-    On pourrait le faire sans mais sa ne serait pas optimal.
+
+\subsection{Spécifications fonctionnelles}
+    \begin{enumerate}
+        \item{Le système doit accepter en entrée une molécule définie par ses atomes, sa géométrie, et sa base d'orbitales atomiques}.
+        Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. 
+
+        \item{Le code doit construire l'Hamiltonien en seconde quantification avec l'encodage Jordan-Wigner.}
+        Pour H$_2$ en base STO-3G : 4~qubits, Hamiltonien hermitien, et plus petite valeur propre égale
+        à l'énergie FCI de PySCF à $\epsilon$Ha près. 
+
+        \item{Le code doit rapporter : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT,
+        le nombre de paramètres variationnels et le nombre de mesure.}
+        Ces cinq métriques figurent dans les résultats. 
+    \end{enumerate}
+
+
+
+\subsection{Spécifications non fonctionnelles}
+
+    \begin{enumerate}
+        \item{Le code doit être écrit en Python et utiliser Qiskit pour les
+        circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires.} 
+        Le fichier de dépendances liste ces bibliothèques et le code s'exécute avec elles. 
+        
+        \item{Toutes les dépendances doivent être figées à une version exacte dans un fichier
+        \texttt{requirements.txt}.}
+        Chaque ligne du fichier utilise l'opérateur \texttt{==}. 
+        
+        \item{Chaque figure et chaque tableau du rapport doit pouvoir être régénéré.} 
+        Le \texttt{README.md} associe chaque figure à sa commande, qui s'exécute sans
+        erreur.
+        
+        \item{Le code doit être organisé en modules indépendants} 
+        Revue du dépôt : chaque module peut être importé et testé seul. 
+        
+        \item{Le tutoriel Jupyter doit s'exécuter de bout en bout sans erreur}
+        Exécuter complètement le cahier. 
+        
+    \end{enumerate}
