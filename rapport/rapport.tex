@@ -83,7 +83,18 @@
             CEO-ADAPT-VQE est similaire à QEB-ADAPT-VQE, mais utilise des combinaisons linéaires d'opérateurs d'excitation de qubit \eqref{eq:qubit_excitation}.
             
         \subsubsection{VarQite} % Antho
+        Méthode variationnnel
+
         \subsubsection{Qite} % Antho
+        La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentiel complexe dans la solution 
+        de l'équation de schrodinger en exponentiel réel. Cette action change le comportement oscillatoire de l'exponentiel complexe dans la solution vers un comportement décroissant 
+        provenant d'un exponentiel réel. Concidèrons un état quantique quelconque representé dans la base propre de l'hamiltonien. Puisque l'énergie propre de l'état fondamental est la plus petite, 
+        lorsqu'elle est dans l'argument de l'exponentiel réel, le coefficient devant sont état propre associé décrois moins rapidement que les coefficient devant les états prorpres d'énergies plus élevée.
+        On obtient donc apres cette évolution un état qui est principalement dans l'état fondamental.
+        
+        block encoding
+
+        Cette méthode se complexifie lors de l'implémentation sur un architecture quantique. Cette évolution 
 
     % Avantages et désavantage (Tableau, peut-être?)
     \subsection{Comparaison} % Laurier
