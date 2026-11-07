@@ -1,6 +1,25 @@
 % Cahier de spécification des exigences.
 \documentclass{article}
-\input{preambule}
+
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+
+% Paquets
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs, array, xltabular, enumitem} 
+\usepackage[table]{xcolor}                        
+
+% Métadonnées
+\title{Cahier de spécification des exigences.}
+\author{Laurier Perron \and Anthony Dubeau \and Nathan Gingras \and Amarey Hajouji Idrissi Rios}
+\date{\today}
+
 
 \begin{document}
 
@@ -15,8 +34,6 @@
 \input{sections/06_revue_litterature}   % Laurier
 
 % ----- Annexes et références -----
-\input{sections/99_annexe}
-
 \bibliographystyle{plain}
 \bibliography{references}
 
