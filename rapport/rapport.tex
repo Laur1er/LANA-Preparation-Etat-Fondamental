@@ -4,72 +4,106 @@
 \usepackage{physics}
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
 
-% Meta data
-\title{Préparation d'états fondamentaux}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
-
-\date{\today}
 \begin{document}
-\maketitle
+
+\begin{titlepage}
+    \centering
+    \vspace{7cm}
+    {\Huge\bfseries Préparation d'états fondamentaux\par}
+    \vspace{0.3cm}
+    {\large BSQ201\par}
+    \vspace{2.5cm}
+    {\large Travail présenté par\par}
+    \vspace{0.5cm}
+    {\Large
+        Laurier Perron\\[0.2cm]
+        Anthony Dubeau\\[0.2cm]
+        Nathan Gingras\\[0.2cm]
+        Amarey Hajouji Idrissi Rios\par}
+
+    \vspace{1.5cm}
+    \vfill
+    {\large \today\par}
+\end{titlepage}
 
 % Brève introduction à la problématique.
-\section{Introduction} 
+\section{Introduction}
+Déterminer l'énergie de l'état fondamental d'une molécule est un problème
+central en chimie quantique, mais il est difficile à résoudre sur un ordinateur
+classique. Les méthodes exactes, comme l'interaction de configurations complète,
+requièrent une mémoire qui croît exponentiellement avec le nombre d'orbitales,
+tandis que les méthodes approchées, comme Hartree-Fock,
+perdent en précision lorsque les corrélations électroniques sont
+fortes.
+
+Les ordinateurs quantiques offrent une alternative naturelle à ce problème.
+En effet, la fonction d'onde d'un système à $N$ spin-orbitales
+peut être encodée sur $N$ qubits, ce qui évite l'explosion exponentielle de la
+mémoire.
+
+Dans la section suivante, nous présentons deux familles d'approches : les
+algorithmes variationnels, du VQE à ses variantes adaptatives les plus
+récentes, et les méthodes basées sur l'évolution en temps imaginaire. Finalement, 
+nous feront une brève comparaison de ces approches.
 
 % Remise 1: 2 Novembre
 \section{Revue de littérature}
 
-    % Choisir quelques unes parmi ceux-ci, ou d'autres aussi.
-    \subsection{Méthodes Quantique}
+    % Choisir quelques-unes parmi ceux-ci, ou d'autres aussi.
+    \subsection{Méthodes quantiques}
 
         \subsubsection{VQE \cite{VQE}} % Amarey
-            De manière général, VQE, ou le variationnal quantum eigensolver, est un algorithme utilisé pour préparer l'état
-            fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrés un hamiltonien moléculaire et
+            De manière générale, VQE, ou le \textit{variational quantum eigensolver}, est un algorithme utilisé pour préparer l'état
+            fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrée un hamiltonien moléculaire et
             un circuit paramétrisé préparant l'état de la molécule. Nous préparons un état initial, ou candidat, avec le circuit ansatz
-            à l'aide de paramètre $\theta$. On cherche à trouver l'état dépendant de $\theta$, tel $\ket{\psi(\theta)}$, qui minimise la valeur moyenne de 
+            à l'aide de paramètres $\theta$. On cherche à trouver l'état dépendant de $\theta$, tel $\ket{\psi(\theta)}$, qui minimise la valeur moyenne de 
             l'hamiltonien, tel $\bra{\psi(\theta)} H \ket{\psi(\theta)}$. L'optimisation de $\theta$ se fait par un optimiseur classique, ce qui exploite un ordinateur 
             quantique pour évaluer la fonction de coût, qui nous permet de calculer la valeur moyenne, et calculer le gradient à chaque étape d'optimisation.
-            Grâce au principe variationnel, nous pouvons assumer que la valeur moyenne ne peut être que supérieur ou égale à l'énergie minimal du système, qui 
-            est attribué à l'état fondamental.
+            Grâce au principe variationnel, nous pouvons assumer que la valeur moyenne ne peut être que supérieure ou égale à l'énergie minimale du système, qui 
+            est attribuée à l'état fondamental.
 
         \subsubsection{ADAPT-VQE \cite{ADAPT_VQE}} % Nathan
 
-            Adapt-VQE est un algorithme qui a été créer pour créer des ansätze avec moins de paramètre que les autres. 
             ADAPT-VQE signifie \textit{Adaptive Derivative-Assembled Pseudo-Trotter ansatz Variational Quantum Eigensolver}.
-            L'idée derière cet algorithme est de construire l'ansatz itérativement, comparativement aux ansatz utilisés en VQE.
+            L'idée derrière cet algorithme est de construire l'ansatz itérativement, contrairement aux ansatz à structure fixe utilisés en VQE.
             Pour ce faire, on doit définir un \textit{pool} d'opérateurs qui serviront à définir la prochaine composante de l'ansatz.
-            Dans l'ADAPT-VQE, les opérateurs de base sont les opérateurs d'excitation fermioniques:
+            Dans l'ADAPT-VQE, les opérateurs de base sont les opérateurs d'excitation fermioniques :
             \begin{equation}
                 \hat{T}_{ij}=c_i^\dagger c_j - c_j^\dagger c_i
                 \qquad
                 \hat{T}_{ijkl}=c_i^\dagger c_j^\dagger c_k c_l - c_l^\dagger c_k^\dagger c_j c_i
             \end{equation}
             Avec $\hat{c}$ et $\hat{c}^\dagger$, les opérateurs de création et d'annihilation fermioniques. 
+            
+            On procède ensuite par itérations. On commence par préparer l'état avec l'état initial (souvent Hartree-Fock) suivi de l'ansatz,
+            puis on mesure la valeur moyenne du commutateur entre chaque opérateur du \textit{pool} et le hamiltonien.
+            Ceci donne le gradient de la valeur moyenne pour chaque opérateur. On identifie ensuite l'opérateur avec le plus grand gradient et on ajoute son évolution paramétrée à l'ansatz.
+            On performe ensuite VQE afin de réoptimiser tous les paramètres, en partant à 0 pour le nouveau, et avec les valeurs précédentes pour les autres.
+            On recommence jusqu'à ce que la norme du vecteur gradient passe sous un seuil $\epsilon$. L'ansatz devrait créer une bonne approximation
+            de l'état fondamental. 
 
         \subsubsection{Qubit-ADAPT-VQE \cite{Qubit_ADAPT_VQE}} % Laurier
 
             Qubit-ADAPT-VQE est une variante d'ADAPT-VQE qui se distingue principalement par la nature
             de son \textit{pool} d'opérateurs. Ici, les opérateurs sélectionnés sont des chaînes de Pauli
-            issues de l'encodage du Hamiltonien en seconde quantification (par exemple via la transformation
+            issues de la transformation des opérateurs d'excitation du pool fermionique (par exemple via la transformation
             de Jordan-Wigner).
 
-            On considère ensuite les chaînes sans les $\hat{Z}$, puisqu'on peut démontrer numé\-riquement qu'elles
-            n'ont aucun impact sur les résultats. On sélectionne seulement les chaînes à parité impaire,
+            On considère ensuite les chaînes sans les $\hat{Z}$, puisqu'on peut observer numériquement qu'elles
+            n'empêchent pas la convergence. On sélectionne seulement les chaînes à parité impaire,
             c'est-à-dire constituées d'un nombre impair de $\hat{Y}$, et on les ajoute dans le \textit{pool}. 
 
             La construction de l'ansatz s'effectue de la même manière que dans l'ADAPT-VQE standard,
-            à l'exception près que les opérations paramétrées correspondent à l'évolution sous l'effet 
-            de l'opérateur offrant la meilleure variation.
+            à l'exception près que les opérations paramétrées correspondent à l'évolution d'une seule chaîne de Pauli, l'opérateur offrant la meilleure variation.
 
         \subsubsection{QEB-ADAPT-VQE \cite{QEB_ADAPT_VQE}} % Laurier 
             Tout comme le Qubit-ADAPT-VQE, la seule chose qui distingue le QEB-ADAPT-VQE de l'ADAPT-VQE classique est sa banque d'opérateurs.
-            Ici, l'acronyme QEB signifie \textit{Qubit Excitation Based}. Il s'agit des opérateurs d'excitation simple et double de qubits :
+            Ici, l'acronyme QEB signifie \textit{Qubit Excitation Based}. Il s'agit des opérateurs d'excitation simple et double de qubits, 
+            qui font passer l'électron d'une spin-orbitale $i$ à $j$ et $ij$ à $kl$ :
             \begin{equation}\label{eq:qubit_excitation}
-                \hat{T}_{ij} = Q_i^\dagger Q_j - Q_j^\dagger Q_i
+                \hat{T}_{i \rightarrow j} = Q_i^\dagger Q_j - Q_j^\dagger Q_i
                 \qquad
-                \hat{T}_{ijkl} = Q_i^\dagger Q_j^\dagger Q_k Q_l - Q_k^\dagger Q_l^\dagger Q_i Q_j
+                \hat{T}_{ij \rightarrow kl} = Q_i^\dagger Q_j^\dagger Q_k Q_l - Q_k^\dagger Q_l^\dagger Q_i Q_j
             \end{equation}
             Ces opérateurs utilisent les opérateurs de création et d'annihilation de qubits pour modifier l'occupation des orbitales moléculaires :
             \begin{equation}\label{eq:qubit_creation_annihilation}
@@ -77,11 +111,37 @@
                 \qquad
                 Q_i = \frac{1}{2}(\hat{X}_i + i\hat{Y}_i) 
             \end{equation}
-            L'ansatz est ensuite construit dynamiquement à partir des évolutions unitaires basées sur les opérateurs de \eqref{eq:qubit_excitation}.
+            L'ansatz est ensuite construit dynamiquement à partir des évolutions basées sur les opérateurs de \eqref{eq:qubit_excitation}.
 
         \subsubsection{CEO-ADAPT-VQE \cite{CEO_ADAPT_VQE}} % Laurier
-            CEO-ADAPT-VQE est similaire à QEB-ADAPT-VQE, mais utilise des combinaisons linéaires d'opérateurs d'excitation de qubit \eqref{eq:qubit_excitation}.
-            
+            CEO-ADAPT-VQE s'inspire de QEB-ADAPT-VQE, mais utilise un \textit{pool} formé de combinaisons linéaires
+            d'excitations de qubits \eqref{eq:qubit_excitation} agissant sur le même ensemble de spin-orbitales.
+            Alors qu'une excitation de qubit n'échange qu'une seule paire d'états d'occupation possible, un CEO peut réaliser
+            simultanément tous les échanges qui conservent le nombre de particules et le spin. Pour une excitation de qubits, on appelle support
+            les spin-orbitales affectées. Dans le cas d'une double excitation, le support est formé de 4 orbitales.
+            Il y en a deux pour un support de spins opposés, et trois pour un support de même spin. 
+            Soit $\alpha$ et $\beta$ deux valeurs de spin, des exemples de ceux-ci seraient : 
+            \begin{equation}
+                T_{\alpha_1 \alpha_2 \rightarrow \alpha_3 \alpha_4}^{(\text{QE})}
+                \qquad
+                T_{\alpha_1 \beta_2 \rightarrow \alpha_2 \beta_1}^{(\text{QE})}
+                \qquad
+                T_{\alpha_1 \beta_1 \rightarrow \alpha_2 \beta_2}^{(\text{QE})}
+            \end{equation}
+            On distingue deux familles. Les MVP-CEO (\textit{Multiple Variational
+            Parameters}) attribuent un paramètre indépendant à chaque excitation,
+            \begin{equation}
+                \hat{T}^{\text{MVP}} = \sum_i \theta_i \hat{T}_i^{(\text{QE})},
+            \end{equation}
+            tandis que les OVP-CEO (\textit{One Variational Parameter}) imposent un
+            paramètre commun à une paire d'excitations,
+            \begin{equation}
+                \hat{T}^{\text{OVP},\pm} = \theta\left(\hat{T}_1^{(\text{QE})}
+                                        \pm \hat{T}_2^{(\text{QE})}\right).
+            \end{equation}
+            Comme les excitations d'un même support commutent, leur évolution
+            s'implémente exactement.
+             
         \subsubsection{Évolution en temps imaginaire}
         La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentiel complexe dans la solution 
         de l'équation de schrodinger en exponentiel réel. Cette transformation est nommé \textit{rotation de Wick}. Cette action change le comportement oscillatoire de l'exponentiel complexe dans la solution vers un comportement décroissant 
@@ -98,9 +158,17 @@
         La technique utilisée dans l'algorithme QITE est l'encodage par bloc pour approximé l'effet de la transformation d'évolution non-unitaire. 
         On décompose la transformation totale en sous routine appliquée sur un sous-groupe de qubit. Chaque sous routine est unitaire. On utilise le Trotter pour appliquée chaque sous routine \cite{QITE}.
 
-    % Avantages et désavantage (Tableau, peut-être?)
     \subsection{Comparaison} % Laurier
+        Les méthodes étudiées jusqu'ici offrent chacune leurs avantages et inconvénients. Dans le cas des VQEs \cite{VQE}-\cite{CEO_ADAPT_VQE},
+        les algorithmes ont été présentés en ordre croissant d'optimalité \cite{CEO_ADAPT_VQE}. En effet, les différents opérateurs nécessitent
+        de moins en moins de portes contrôlées et offrent une profondeur de circuit de moins en moins profonde (deux métriques importantes pour les ordinateurs NISQ).
+        Cependant, la complexité d'implémentation des algorithmes augmente avec leur optimalité.
 
+        Un autre avantage des méthodes basées sur ADAPT-VQE \cite{ADAPT_VQE} sont les sous-routines additionnelles qu'on peut implémenter pour
+        augmenter l'efficacité du circuit, ou bien le nombre de mesures. Parmi celles-ci figure TETRIS ou bien le recyclage de la hessienne \cite{CEO_ADAPT_VQE}.
+
+        Les algorithmes basés sur l'évolution en temps imaginaire offrent aussi des avantages, mais le plus grand désavantage est l'application de
+        l'exponentielle, une opération non unitaire qui engendre des coûts non négligeables en profondeur de circuit.
 
 \section{Bibliographie}
 \begin{thebibliography}{9}
@@ -141,9 +209,6 @@
     M. Motta et al.,
     \emph{Determining eigenstates and thermal states on a quantum computer using quantum imaginary time evolution}, Nat. Phys., vol. 16, n2, p. 205‑210, févr. 2020, 
     \href{https://doi.org/10.1038/s41567-019-0704-4}{https://doi.org/10.1038/s41567-019-0704-4}
-
-
-
 
 
 
