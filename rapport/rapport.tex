@@ -82,19 +82,21 @@
         \subsubsection{CEO-ADAPT-VQE \cite{CEO_ADAPT_VQE}} % Laurier
             CEO-ADAPT-VQE est similaire à QEB-ADAPT-VQE, mais utilise des combinaisons linéaires d'opérateurs d'excitation de qubit \eqref{eq:qubit_excitation}.
             
+        \subsubsection{Évolution en temps imaginaire}
+        La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentiel complexe dans la solution 
+        de l'équation de schrodinger en exponentiel réel. Cette transformation est nommé \textit{rotation de Wick}. Cette action change le comportement oscillatoire de l'exponentiel complexe dans la solution vers un comportement décroissant 
+        provenant de  l'exponentiel réel. Concidérons un état quantique quelconque representé dans la base propre de l'hamiltonien. Puisque l'énergie propre de l'état fondamental est la plus 
+        petite et qu'elle est dans l'argument de l'exponentiel réel, l'amplitude de probabilité devant l'état propre associé décrois moins rapidement que les amplitudes devant les états prorpres d'énergies plus élevée.
+        On obtient donc, après cette évolution, un état qui est principalement voir complétement dans l'état fondamental. Toutefois, l'opérateur d'évolution n'est pas une transformation unitaire
+        et est donc impossible à implémenter sur un architecture quantique.
         \subsubsection{VarQite} % Antho
-        Méthode variationnnel
+        C'est une méthode hybride d'évolution en temps imaginaire. Elle utilise des circuits paramétrés afin de chercher l'état fondamental. 
+        Sa méthode de fonctionnement est principalement une transformation d'un problème d'évolution de système quantique vers une mise à jours
+        itérative de paramètres d'un circuit quantique\cite{Var_QITE}.  
 
         \subsubsection{Qite} % Antho
-        La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentiel complexe dans la solution 
-        de l'équation de schrodinger en exponentiel réel. Cette action change le comportement oscillatoire de l'exponentiel complexe dans la solution vers un comportement décroissant 
-        provenant d'un exponentiel réel. Concidèrons un état quantique quelconque representé dans la base propre de l'hamiltonien. Puisque l'énergie propre de l'état fondamental est la plus petite, 
-        lorsqu'elle est dans l'argument de l'exponentiel réel, le coefficient devant sont état propre associé décrois moins rapidement que les coefficient devant les états prorpres d'énergies plus élevée.
-        On obtient donc apres cette évolution un état qui est principalement dans l'état fondamental.
-        
-        block encoding
-
-        Cette méthode se complexifie lors de l'implémentation sur un architecture quantique. Cette évolution 
+        La technique utilisée dans l'algorithme QITE est l'encodage par bloc pour approximé l'effet de la transformation d'évolution non-unitaire. 
+        On décompose la transformation totale en sous routine appliquée sur un sous-groupe de qubit. Chaque sous routine est unitaire. On utilise le Trotter pour appliquée chaque sous routine \cite{QITE}.
 
     % Avantages et désavantage (Tableau, peut-être?)
     \subsection{Comparaison} % Laurier
@@ -129,6 +131,18 @@
     Ramôa, Mafalda, Panagiotis G. Anastasiou, Luis Paulo Santos, Nicholas J. Mayhall, Edwin Barnes, et Sophia E. Economou.
     \emph{Reducing the Resources Required by ADAPT-VQE Using Coupled Exchange Operators and Improved Subroutines}, npj Quantum Information 11, n1 (2025): 86. 
     \href{https://doi.org/10.1038/s41534-025-01039-4}{https://doi.org/10.1038/s41534-025-01039-4}
+
+    \bibitem{Var_QITE}
+     S. McArdle, T. Jones, S. Endo, Y. Li, S. C. Benjamin, et X. Yuan, 
+    \emph{Variational ansatz-based quantum simulation of imaginary time evolution}, npj Quantum Inf, vol. 5, n1, p. 75, sept. 2019, 
+    \href {https://doi.org/10.1038/s41534-019-0187-2}{https://doi.org/10.1038/s41534-019-0187-2}
+
+    \bibitem{QITE} 
+    M. Motta et al.,
+    \emph{Determining eigenstates and thermal states on a quantum computer using quantum imaginary time evolution}, Nat. Phys., vol. 16, n2, p. 205‑210, févr. 2020, 
+    \href{https://doi.org/10.1038/s41567-019-0704-4}{https://doi.org/10.1038/s41567-019-0704-4}
+
+
 
 
 
