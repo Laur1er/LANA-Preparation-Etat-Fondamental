@@ -1,0 +1,20 @@
+% Responsable : Nathan
+\subsubsection{ADAPT-VQE \cite{ADAPT_VQE}}
+
+ADAPT-VQE signifie \textit{Adaptive Derivative-Assembled Pseudo-Trotter ansatz Variational Quantum Eigensolver}.
+L'idée derrière cet algorithme est de construire l'ansatz itérativement, contrairement aux ansatz à structure fixe utilisés en VQE.
+Pour ce faire, on doit définir un \textit{pool} d'opérateurs qui serviront à définir la prochaine composante de l'ansatz.
+Dans l'ADAPT-VQE, les opérateurs de base sont les opérateurs d'excitation fermioniques :
+\begin{equation}
+    \hat{T}_{ij}=c_i^\dagger c_j - c_j^\dagger c_i
+    \qquad
+    \hat{T}_{ijkl}=c_i^\dagger c_j^\dagger c_k c_l - c_l^\dagger c_k^\dagger c_j c_i
+\end{equation}
+avec $\hat{c}^\dagger$ et $\hat{c}$ les opérateurs de création et d'annihilation fermioniques.
+
+On procède ensuite par itérations. On commence par préparer l'état avec l'état initial (souvent Hartree-Fock) suivi de l'ansatz,
+puis on mesure la valeur moyenne du commutateur entre chaque opérateur du \textit{pool} et le hamiltonien.
+Ceci donne le gradient de la valeur moyenne pour chaque opérateur. On identifie ensuite l'opérateur avec le plus grand gradient et on ajoute son évolution paramétrée à l'ansatz.
+On effectue ensuite un VQE afin de réoptimiser tous les paramètres, en partant de 0 pour le nouveau, et avec les valeurs précédentes pour les autres.
+On recommence jusqu'à ce que la norme du vecteur gradient passe sous un seuil $\epsilon$. L'ansatz devrait alors créer une bonne approximation
+de l'état fondamental.

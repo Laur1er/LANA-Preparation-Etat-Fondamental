@@ -1,193 +1,40 @@
 % Cahier de spécification des exigences.
-% 1ère remise: 4 Novembre.
-
 \documentclass{article}
-\usepackage{babel}
- 
-% Meta data
-\title{Cahier de spécification des exigences.}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
 
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+
+% Paquets
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs, array, xltabular, enumitem} 
+\usepackage[table]{xcolor}                        
+
+% Métadonnées
+\title{Cahier de spécification des exigences.}
+\author{Laurier Perron \and Anthony Dubeau \and Nathan Gingras \and Amarey Hajouji Idrissi Rios}
 \date{\today}
 
-% Document
+
 \begin{document}
 
-% Page titre
 \maketitle
 
-% Mise en contexte
-\section{Contexte} % MINI intro au projet  - Amarey
+% ----- Version 1 -----
+\input{sections/01_contexte}            % Amarey
+\input{sections/02_livrables}           % Anthony
+\input{sections/03_exigences}           % Nathan
+\input{sections/04_considerations}      % Laurier
+\input{sections/05_risques}             % Amarey
+\input{sections/06_revue_litterature}   % Laurier
 
+% ----- Annexes et références -----
+\bibliographystyle{plain}
+\bibliography{references}
 
-    \subsection{Opportunités}  
-    L'informatique quantique offre un grand potentiel en chimie quantique, car
-    puisque la chimie est un phénomène intrinsèquement quantique, la simulation
-    de mollécules devient très prometeur.
-
-    \subsection{Valeur du projet}
-    La préparation d'un état fondamental peut mener à plusieurs avancements scientifiques. La préparation
-    de l'état fondamental d'une molécule nous permet de déduire l'énergie fondamental et de calculer quelques propriétés 
-    en lien avec sa structure, sa stabilité et sa réactivité. Nous pouvons aussi traduire des problèmes d'optimisation 
-    en résolution d'un hamiltonien et ceci peut être utile pour des dossiers financiers ou des compagnies de logistique.   
-
-    \subsection{Problématique}
-    Pour des molécules petites, comme H2, la résolution classique n'est pas trop difficile. Ceci dit, pour des mollécules 
-    plus grande, la préparation de l'état fondamental devient rapidement complexe et c'est là l'intérêt d'utiliser un 
-    ordinateur quantique. Nous avons comme objectif de rechercher plusieurs algorithmes quantiques et en choisir au moins un 
-    pour évaluer son efficacité et sa pertinence en l'implémentant dans le but de préparer un état fondamental. Nous devons 
-    prendre en considération la précision de l'énergie obtenue, la qualité de l'état préparé, les ressources quantiques 
-    nécessaires et la sensibilité de la ou des méthodes choisies.
-
-\section{Livrables} % Antho
-    \subsection{Livrables techniques}La base de code pour le fonctionnement de l'algorithme de préparation d'état fondamental (Préparation de la molécule $H_2$ 
-    pour commencer et des molécules plus complexes si le premier objectif est rempli.)avec un erreur de moins de 1\% avec la valeur exacte connue.
-
-    \subsection{Livrables documentaires}Le packet est accompagné d'un rapport 
-    scientifique qui présente les résultats qu'il génere montrant que l'algorithme est conforme aux demandes. Les figures y sont incluses.
-
-    \subsection{Rapport d'avancement}Le cahier des charges $V1 \rightarrow V4$. Un cahier comportant : 
-    \begin{itemize}
-        \item Présentation du projet
-        \item Objectifs du projet
-        \item Besoins et fonctionnalités
-        \item Contraintes du projet
-        \item Spécifications techniques
-        \item Échéanciers
-        \begin{itemize}
-        \item V1: 4 Novembre 2026
-        \item V2: 18 Novembre 2026
-        \item V3: 2 Décembre 2026
-        \item V4: 23 Décembre 2026
-    \end{itemize}
-        \item Budget (Si applicable)
-        \item Critères de validation
-        \item Livrables attendus
-    \end{itemize}
-    
-     
-
-\section{Exigences} % Nathan
-    \subsection{Spécifications fonctionnelles}
-    Il faut trouver une méthode pour la préparation d'états fondamental, l'implémenter et la tester
-    pour trouver ses performence et évaluer ceux-ci. Plus précisément, il faut analyser la précision des énergies,
-    la qualités des états, les ressource quantique nécéssaire et la sensibilité au erreur de la méthode.  
-    \subsection{Spécifications non-fonctionnelles}
-    Pour la spécification non-fonctionnelle il faut bien organiser le dépot et les différentes sections du code pour permettre une lecture et navigation facile.
-    ainsi qu'une bonne organisation et planification des tache a réaliser pour le projet. On pourrait le faire sans mais sa ne serait pas optimal.   
-
-\section{Considérations} % Laurier diapo séance 1-2 p42
-Comme ce projet s'effectue dans un cadre scolaire, donc à des fins pédagogiques, les contraintes
-sont moindres qu'en industrie. En effet, l'aspect monétaire, normalement assez central dans un projet d'entreprise, n'a pas à être pris en compte.
-Cependant, le temps est un facteur important pour la réalisation, car la date de remise est le 23 décembre.
-
-    \subsection{Implémentation}
-    L'implémentation de la méthode de préparation d'état fondamental est un livrable critique du projet.
-    Elle doit être réalisée avec des outils libres et accessibles à tous (Python et la bibliothèque Qiskit), 
-    Les résultats doivent être reproductibles, et le code doit être modulaire pour faciliter le développement en équipe.
-
-    \subsection{Fabrication}
-    Le produit étant purement logiciel, il n'y a pas de fabrication physique. La fabrication
-    consiste à produire un livrable prêt à l'emploi. Aucun coût de production ni de matériaux n'est à prévoir.
-
-    \subsection{Assemblage}
-    L'assemblage correspond à l'intégration des modules de l'implémentation.
-    Chaque module doit d'abord être validé individuellement à l'aide de tests unitaires avant d'être
-    intégré à la chaîne complète. Un test complet sur un système représentatif du cas d'usage servira de critère
-    d'acceptation de l'assemblage.
-
-    \subsection{Installation}
-    L'installation doit pouvoir se faire en quelques commandes à partir du dépôt de code, dans
-    un environnement virtuel, sans configuration particulière. Les prérequis (version de
-    Python, bibliothèques) doivent être documentés.
-
-    \subsection{Service et entretien}
-    Comme service, on peut s'imaginer devoir tenir des mises à jour en lien avec les dépendances de l'implémentation.
-    Si les outils sont mis à jour et que leur méthode d'utilisation change, on devra adapter notre implémentation.
-    On pourrait aussi offrir de l'aide à l'installation, sauf qu'une bonne documentation de l'implémentation devrait
-    être suffisante. La correction de bogues signalés par les usagers entre aussi dans cette section.
-
-    \subsection{Mises à jour}
-    Les mises à jour du projet suivent un numéro de version. Chaque version est accompagnée d'un
-    journal des changements et la compatibilité avec la version précédente est indiquée. 
-
-\newpage
-\section{Risques} % Faire une liste des risques (6 minimum (3 du powerpoint)). Amarey
-    Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la 
-    surcharge de la fin de session. D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse
-    en qubits et les circuits utilisés seront trop profond pour simuler sur un ordi classique, ou bien les mesures manqueraient de 
-    cohérence sur un ordinateur quantique. La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), 
-    qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et
-    cela rend la recherche de l'état fondamental impossible. Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient 
-    pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz. Il est possible qu'il y ait des incompatibilités dans 
-    le code. Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé 
-    (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas. 
-
-
-
-\section{Revue de littérature: itération I} % Backlog / Gestion Agile (plannif itération 1) - Laurier
-La première partie du projet consiste à faire une revue des méthodes de préparation d'état fondamental disponibles dans la littérature actuelle.
-Cette partie devrait durer 2 semaines, soit du 15 octobre au 2 novembre.
-
-    \subsection{Rôles}
-    L'affectation des rôles peut être modifiée en tout temps.
-    \begin{itemize}
-        \item Product Owner: Laurier Perron
-        \item Scrum Master: Amarey Hajouji Idrissi Rios
-        \item Développeurs: Anthony Dubeau et Nathan Gingras
-    \end{itemize}
-
-    \subsection{User stories}
-    Les user stories sont classées en ordre de priorité, soit de la plus importante à la moins importante.
-    
-    \begin{enumerate}
-
-        \item \textbf{Méthodes connues.} En tant que développeur, je veux identifier les
-        principales familles de méthodes de préparation d'état fondamental (adiabatique,
-        variationnelle, évolution en temps imaginaire, estimation de phase, etc.) afin
-        d'avoir une vue d'ensemble de ce qui existe.
-        \begin{itemize}
-            \item Critère d'acceptation : au moins 3 familles de méthodes identifiées, chacune
-            appuyée par au moins 2 sources fiables.
-        \end{itemize}
-
-        \item \textbf{Résumé.} En tant que développeur, je veux rédiger une fiche
-        synthèse par méthode (principe, ressources requises, avantages, limites) afin que
-        toute l'équipe comprenne chaque méthode sans relire tous les articles.
-        \begin{itemize}
-            \item Critère d'acceptation : une fiche d'une page maximum par méthode, relue par un autre membre de l'équipe.
-        \end{itemize}
-
-        \item \textbf{Compatibilité.} En tant que Product Owner, je veux savoir
-        quelles méthodes sont réalisables dans un délai acceptable avec Qiskit afin de ne retenir que des méthodes implémentables dans le cadre du projet.
-        \begin{itemize}
-            \item Critère d'acceptation : chaque méthode est classée « réalisable », « partiellement réalisable » ou « non réalisable » avec justification.
-        \end{itemize}
-
-        \item \textbf{Comparaison des méthodes.} En tant que Product Owner, je veux une
-        comparaison selon des critères communs (précision attendue, taille de système
-        accessible, robustesse au bruit, complexité d'implémentation) afin de choisir
-        de façon éclairée.
-        \begin{itemize}
-            \item Critère d'acceptation : tableau comparatif complet, avec les critères validés par le Product Owner.
-        \end{itemize}
-
-        \item \textbf{Recommandation.} En tant que Product Owner, je veux une recommandation
-        argumentée d'une ou deux méthodes à implémenter afin de planifier l'itération suivante.
-        \begin{itemize}
-            \item Critère d'acceptation : recommandation présentée à l'équipe et approuvée par le Product Owner.
-        \end{itemize}
-
-        \item \textbf{Rédaction de la revue.} En tant que membre de l'équipe, je veux une
-        section de revue de littérature rédigée avec une bibliographie complète afin
-        de l'intégrer au livrable du cours.
-        \begin{itemize}
-            \item Critère d'acceptation : texte relu par l'équipe, références uniformes et toutes citées dans le texte.
-        \end{itemize}
-    \end{enumerate}
-
-\section{Annexe|Bibliographie}
 \end{document}
