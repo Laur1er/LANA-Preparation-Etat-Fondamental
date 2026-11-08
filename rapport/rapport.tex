@@ -1,35 +1,58 @@
 % Rapport du projet 2 BSQ201
 \documentclass{article}
-\usepackage{babel}
 
-% Meta data
-\title{Cahier de spécification des exigences.}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
 
-\date{\today}
+% Paquets
+\usepackage{physics}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+
 \begin{document}
-\maketitle
 
-% Brève introduction à la problématique.
-\section{Introduction} 
+% Page titre
+\begin{titlepage}
+    \centering
+    \vspace{7cm}
+    {\Huge\bfseries Préparation d'états fondamentaux\par}
+    \vspace{0.3cm}
+    {\large BSQ201\par}
+    \vspace{2.5cm}
+    {\large Travail présenté par\par}
+    \vspace{0.5cm}
+    {\Large
+        Laurier Perron\\[0.2cm]
+        Anthony Dubeau\\[0.2cm]
+        Nathan Gingras\\[0.2cm]
+        Amarey Hajouji Idrissi Rios\par}
 
-% Remise 1: 2 Novembre
+    \vspace{1.5cm}
+    \vfill
+    {\large \today\par}
+\end{titlepage}
+
+% ----- Introduction -----
+\input{01_introduction/introduction}
+
+% ----- Revue de littérature : 2 novembre -----
 \section{Revue de littérature}
 
-    % Choisir quelques unes parmi ceux-ci, ou d'autres aussi.
-    \subsection{Méthodes Quantique}
+    \subsection{Méthodes quantiques}
+        \input{02_revue_litterature/01_vqe}            
+        \input{02_revue_litterature/02_adapt}          
+        \input{02_revue_litterature/03_qubit_adapt}    
+        \input{02_revue_litterature/04_qeb_adapt}      
+        \input{02_revue_litterature/05_ceo_adapt}      
+        \input{02_revue_litterature/06_varqite}        
+        \input{02_revue_litterature/07_qite}           
 
-        \subsubsection{VQE}
-        \subsubsection{ADAPT-VQE}
-        \subsubsection{Qubit-ADAPT-VQE}
-        \subsubsection{Qeb-ADAPT-VQE}
-        \subsubsection{VarQite}
-        \subsubsection{Qite}
+    \input{02_revue_litterature/08_comparaison}        
 
-    % Avantages et désaventage (Tableau, peut-être?)
-    \subsection{Comparaison} 
+% ----- Références -----
+\bibliographystyle{unsrt}
+\bibliography{references}
 
 \end{document}

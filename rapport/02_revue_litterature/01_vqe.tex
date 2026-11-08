@@ -1,0 +1,10 @@
+% Responsable : Amarey
+\subsubsection{VQE \cite{VQE}}
+De manière générale, VQE, ou le \textit{variational quantum eigensolver}, est un algorithme utilisé pour préparer l'état
+fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrée un hamiltonien moléculaire et
+un circuit paramétré préparant l'état de la molécule. Nous préparons un état initial, ou candidat, avec le circuit ansatz
+à l'aide de paramètres $\theta$. On cherche l'état dépendant de $\theta$, noté $\ket{\psi(\theta)}$, qui minimise la valeur moyenne de
+l'hamiltonien, soit $\bra{\psi(\theta)} H \ket{\psi(\theta)}$. L'optimisation de $\theta$ se fait par un optimiseur classique, tandis qu'un ordinateur
+quantique sert à évaluer la fonction de coût, ce qui nous permet de calculer la valeur moyenne et le gradient à chaque étape d'optimisation.
+Grâce au principe variationnel, nous savons que la valeur moyenne ne peut être que supérieure ou égale à l'énergie minimale du système, qui
+est attribuée à l'état fondamental.

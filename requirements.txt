@@ -1,16 +1,4 @@
-certifi==2026.10.23
-charset-normalizer==3.5.2
-dill==0.4.1
-docutils==0.23
 flit==4.1.0
-flit_core==4.1.0
-idna==3.20
 numpy==2.5.4
+pytest==9.1.1
 qiskit==2.6.1
-requests==2.34.2
-rustworkx==0.18.1
-scipy==1.18.1
-stevedore==5.9.1
-tomli_w==1.2.0
-typing_extensions==4.16.0
-urllib3==2.8.0

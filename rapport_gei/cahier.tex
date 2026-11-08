@@ -1,55 +1,40 @@
 % Cahier de spécification des exigences.
-% 1ère remise: 4 Novembre.
-
 \documentclass{article}
-\usepackage{babel}
 
-% Meta data
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+
+% Paquets
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs, array, xltabular, enumitem} 
+\usepackage[table]{xcolor}                        
+
+% Métadonnées
 \title{Cahier de spécification des exigences.}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
-
+\author{Laurier Perron \and Anthony Dubeau \and Nathan Gingras \and Amarey Hajouji Idrissi Rios}
 \date{\today}
 
-% Document
+
 \begin{document}
 
-% Page titre
 \maketitle
 
-% Mise en contexte
-\section{Contexte}
-L'étude des systèmes moléculaire en chimie quantique constitue
-un grand défi pour les technologies actuelles. En particulier,
-l'étude des états fondamental permet d'en apprendre beaucoup 
-sur les molécules qui nous entourent.
+% ----- Version 1 -----
+\input{sections/01_contexte}            % Amarey
+\input{sections/02_livrables}           % Anthony
+\input{sections/03_exigences}           % Nathan
+\input{sections/04_considerations}      % Laurier
+\input{sections/05_risques}             % Amarey
+\input{sections/06_revue_litterature}   % Laurier
 
-    \subsection{Opportunités}
-    L'informatique quantique offre un grand potentiel en chimie quantique,
-    puisque les deux suivent les mêmes fondements. 
+% ----- Annexes et références -----
+\bibliographystyle{plain}
+\bibliography{references}
 
-    \subsection{Valeur du projet}
-    
-
-    \subsection{Problématique}
-
-\section{Livrables}
-
-\section{Exigences}
-    \subsection{Spécifications fonctionnelles}
-    \subsection{Spécifications non-fonctionnelles}
-
-\section{Considérations}
-    \subsection{Fabrication}
-    \subsection{Assemblage}
-    \subsection{Assemblage|Installation}
-    \subsection{Service|Entretien|Mise à jour}
-
-\section{Risques} % Faire une liste des risques.
-
-\section{Planification: Revue de littérature}% Backlog
-
-\section{Annexe|Bibliographie}
 \end{document}

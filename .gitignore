@@ -225,6 +225,10 @@ __marimo__/
 *.fls
 *.log
 *.synctex.gz
+*.out
 
 # PDF (évite les bugs)
 *.pdf
+*.bbl
+*.blg
+*.toc
