@@ -3,18 +3,17 @@ import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 
-from .operator_pool import OperatorPoolCEO
-
 
 def ground_state_with_CEO_ADAPT_VQE(
     hamiltonian: SparsePauliOp,
+    num_electron: int,
     max_iter: int = 50,
     threshold: float = 1e-3,
 ) -> QuantumCircuit:
     """Prepare the circuit for generating the ground state of a given hamiltonian."""
 
     # 1. Construire le pool d'opérateurs -> Devrait seulement contenir des opérateurs de type d'excitation de qubit simple et double.
-    pool = OperatorPoolCEO(hamiltonian)
+    pool = contruct_pool(hamiltonian)
     excitation_op, commutators, type, support = pool
 
     # 2. Initialiser l'ansatz, avec l'état initial HF -> À faire
