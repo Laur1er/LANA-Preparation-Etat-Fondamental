@@ -20,7 +20,6 @@ def improve_ansatz(
     gate = PauliEvolutionGate((1j * operator).simplify(), time=theta)
 
     # Trouver le support NE MARCHE PT PAS
-    support = np.where(np.logical_xor(operator.paulis.z, operator.paulis.x))[0]
-    ansatz.compose(gate, support)
+    ansatz.compose(gate)
 
     return ansatz
