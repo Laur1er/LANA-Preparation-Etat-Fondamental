@@ -1,4 +1,5 @@
 import numpy as np
+import itertools
 
 from qiskit.quantum_info import SparsePauliOp, PauliList, Pauli
 
@@ -18,14 +19,40 @@ def qubit_annihilation_operator(qubit: int, num_qubit: int):
 
 def simple_qubit_excitation_operator(support: set, num_qubit: int):
     """Build the simple qubit excitation operator."""
-    assert len(support) != 2
+    assert len(support) == 2
 
-    annihilation_op = []
-    creation_op = []
-    for qubit in support:
+    annihilation0 = qubit_annihilation_operator(support[0], num_qubit)
+    annihilation1 = qubit_annihilation_operator(support[1], num_qubit)
 
-        annihilation = qubit_annihilation_operator(qubit, num_qubit)
-        annihilation_op.append(annihilation_op)
-        creation_op.append(annihilation.conjugate())
+    return annihilation0.conjugate().transpose().compose(
+        annihilation1
+    ) - annihilation1.conjugate().transpose().compose(annihilation0)
 
-    return SparsePauliOp([])
+
+def construct_pool(hamiltonian: SparsePauliOp):
+    """Constructs the pool. Pour l'instan, seulement les excitations simples."""
+    pool = []
+    num_qubits = hamiltonian.num_qubits
+
+    # Opérateurs excitation pour spin-orbitales up
+    for two_qubit_support_up in itertools.combinations(np.arange(0, num_qubits, 2), 2):
+        pool.append(simple_qubit_excitation_operator(two_qubit_support_up, num_qubits))
+
+    # Opérateurs excitation pour spin-orbitales down
+    for two_qubit_support_down in itertools.combinations(
+        np.arange(1, num_qubits, 2), 2
+    ):
+        pool.append(
+            simple_qubit_excitation_operator(two_qubit_support_down, num_qubits)
+        )
+
+    return pool
+
+
+def get_commutators(hamiltonian: SparsePauliOp, pool: list[SparsePauliOp]):
+    """Returns the commutator to be measured for each operators in the pool."""
+    commutators = []
+    for op in pool:
+        commutators.append(hamiltonian.compose(op) - op.compose(hamiltonian))
+
+    return commutators
