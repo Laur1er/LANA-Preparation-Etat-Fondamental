@@ -28,8 +28,8 @@ def build_one_body_qubit_hamiltonian(
     one_body_qubit_hamiltonian = SparsePauliOp(Pauli("I" * num_qubits), 0)
 
     for i, j in zip(*one_body.nonzero()):
-        one_body_qubit_hamiltonian += one_body[i, j] * creation_operators[i].compose(
-            annihilation_operators[j]
+        one_body_qubit_hamiltonian += one_body[i, j] * (
+            creation_operators[i] @ annihilation_operators[j]
         )
 
     return one_body_qubit_hamiltonian
@@ -57,13 +57,14 @@ def build_two_body_qubit_hamiltonian(
     two_body_qubit_hamiltonian = SparsePauliOp(Pauli("I" * num_qubits), 0)
 
     for i, j, k, l in zip(*two_body.nonzero()):
-        two_body_qubit_hamiltonian += two_body[i, j, k, l] * creation_operators[
-            i
-        ].compose(
-            creation_operators[j].compose(
-                annihilation_operators[k].compose(annihilation_operators[l])
-            )
+        two_body_qubit_hamiltonian += (
+            two_body[i, j, k, l]
+            * creation_operators[i]
+            @ creation_operators[j]
+            @ annihilation_operators[l]
+            @ annihilation_operators[k]
         )
+
     two_body_qubit_hamiltonian = two_body_qubit_hamiltonian.simplify()
 
     return two_body_qubit_hamiltonian

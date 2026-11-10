@@ -59,15 +59,21 @@ def double_qubit_excitation_operators_diff_support(
 def construct_pool(hamiltonian: SparsePauliOp):
     """Constructs the pool. Pour l'instant, seulement les excitations simples."""
     pool = []
-    num_qubit = hamiltonian.num_qubit
+    num_qubit = hamiltonian.num_qubits
 
     # Opérateurs excitation pour spin-orbitales up
     for two_qubit_support_up in combinations(np.arange(0, num_qubit, 2), 2):
-        pool.append(simple_qubit_excitation_operator(two_qubit_support_up, num_qubit))
+        pool.append(
+            simple_qubit_excitation_operator(two_qubit_support_up, num_qubit).simplify()
+        )
 
     # Opérateurs excitation pour spin-orbitales down
     for two_qubit_support_down in combinations(np.arange(1, num_qubit, 2), 2):
-        pool.append(simple_qubit_excitation_operator(two_qubit_support_down, num_qubit))
+        pool.append(
+            simple_qubit_excitation_operator(
+                two_qubit_support_down, num_qubit
+            ).simplify()
+        )
 
     # Operateurs d'excitation double pour support de deux spins. (|a1, b1, a2, b2>)
     up = range(0, num_qubit, 2)
@@ -77,7 +83,11 @@ def construct_pool(hamiltonian: SparsePauliOp):
         for (a1, a2), (b1, b2) in product(combinations(up, 2), combinations(down, 2))
     ]
     for support in supports:
-        pool.append(double_qubit_excitation_operators_diff_support(support, num_qubit))
+        first, double = double_qubit_excitation_operators_diff_support(
+            support, num_qubit
+        )
+        pool.append(first.simplify())
+        pool.append(double.simplify())
 
     return pool
 
@@ -86,6 +96,6 @@ def get_commutators(hamiltonian: SparsePauliOp, pool: list[SparsePauliOp]):
     """Returns the commutator to be measured for each operators in the pool."""
     commutators = []
     for op in pool:
-        commutators.append(hamiltonian.compose(op) - op.compose(hamiltonian))
+        commutators.append((hamiltonian @ op) - (op @ hamiltonian))
 
     return commutators

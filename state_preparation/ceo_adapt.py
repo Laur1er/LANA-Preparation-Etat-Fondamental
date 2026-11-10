@@ -17,7 +17,7 @@ def ground_state_with_CEO_ADAPT_VQE(
     hamiltonian: SparsePauliOp,
     num_electron: int,
     max_iter: int = 50,
-    threshold: float = 1e-3,
+    threshold: float = 1e-4,
 ) -> QuantumCircuit:
     """Prepare the circuit for generating the ground state of a given hamiltonian."""
 
@@ -44,7 +44,7 @@ def ground_state_with_CEO_ADAPT_VQE(
             return ansatz, parameters, energie
 
         # 3.3 Trouver ce qu'on ajoute dans l'ansatz et ajouter un paramètre
-        ansatz = improve_ansatz(ansatz, energie_gradients, pool)
+        ansatz = improve_ansatz(ansatz, energie_gradients, pool, iter)
         parameters.append(0)
 
         # 3.4 Faire une VQE afin d'optimiser les paramètres et d'obtenir l'énergie moyenne.
@@ -54,6 +54,6 @@ def ground_state_with_CEO_ADAPT_VQE(
             hamiltonian, ansatz, parameters, estimator, minimize
         )
         energie = results.fun
-        parameters = results.x
+        parameters = results.x.tolist()
 
     return "Could not converge"

@@ -9,17 +9,18 @@ def improve_ansatz(
     ansatz: QuantumCircuit,
     energie_gradients: list[float],
     pool: list[SparsePauliOp],
+    iteration_number: int,
 ):
     """Pour l'instant, seulement les opérateurs d'excitations de qubit simple"""
 
     # Construction de l'opérateur
-    operator = pool[np.where(energie_gradients == max(energie_gradients))[0]]
+    operator = pool[int(np.argmax(np.abs(energie_gradients)))]
 
     # Construction de la porte devrait être fait comme dans le papier.
-    theta = Parameter("θ")
+    theta = Parameter(f"θ{iteration_number}")
     gate = PauliEvolutionGate((1j * operator).simplify(), time=theta)
 
     # Trouver le support NE MARCHE PT PAS
-    ansatz.compose(gate)
+    ansatz.compose(gate, inplace=True)
 
     return ansatz
