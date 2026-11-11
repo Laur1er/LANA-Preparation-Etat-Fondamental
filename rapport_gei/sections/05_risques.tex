@@ -1,8 +1,12 @@
 % Responsable : Amarey
 \section{Risques}
-Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la surcharge de la fin de session.
-D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits et les circuits utilisés seront trop profond pour simuler sur un ordi classique, ou bien les mesures manqueraient de cohérence sur un ordinateur quantique.
-La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
-Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
-Il est possible qu'il y ait des incompatibilités dans le code.
+\itemize{}
+\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la surcharge de la fin de session.
+\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou Les circuits utilisés soient trop profond pour simuler sur un ordi classique. 
+\item les mesures manqueraient de cohérence sur un ordinateur quantique.
+\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
+\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
+\item Il est possible qu'il y ait des incompatibilités dans le code.
 Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
+
+\section{Mitigations des risques}
