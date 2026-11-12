@@ -11,7 +11,7 @@ def improve_ansatz(
     pool: list[SparsePauliOp],
     iteration_number: int,
 ):
-    """Pour l'instant, seulement les opérateurs d'excitations de qubit simple"""
+    """Pour l'instant, seulement les opérateurs d'excitations de qubit."""
 
     # Construction de l'opérateur
     operator = pool[int(np.argmax(np.abs(energie_gradients)))]
@@ -20,7 +20,7 @@ def improve_ansatz(
     theta = Parameter(f"θ{iteration_number}")
     gate = PauliEvolutionGate((1j * operator).simplify(), time=theta)
 
-    # Trouver le support NE MARCHE PT PAS
+    # Trouver le support
     ansatz.compose(gate, inplace=True)
 
     return ansatz
