@@ -21,18 +21,34 @@ Cette partie devrait durer 2 semaines, soit du 15 octobre au 2 novembre.
         En tant que développeur, je veux identifier les principales familles de méthodes de préparation d'état fondamental (adiabatique, variationnelle, évolution en temps imaginaire, estimation de phase, etc.) afin d'avoir une vue d'ensemble de ce qui existe.
         \begin{itemize}
             \item Critère d'acceptation : au moins 3 familles de méthodes identifiées, chacune appuyée par au moins 2 sources fiables.
+            \item Definition of done: nous avons identifiés trois familles de méthodes de préparation d'état fondamental; QITE est un algorithme
+            de Bloc encoding, VarQITE est un algorithme d'évolution en temps imaginaire; ADAPT-VQE, Qubit-ADAPT-VQE, QEB-ADAPT-VQE 
+            et CEO-ADAPT sont toutes de variantes d'algorithmes qui construisent des Ansatz itérativement en fonction d'un pool d'opérateurs, 
+            mais ce qui les séparent sont les opérateurs dans les pools, la profondeur des circuits et la complexité de l'implémentation. Finalement,
+            VQE est un algorithme variationelle de base.   
         \end{itemize}
 
         \item \textbf{Résumé.}
         En tant que développeur, je veux rédiger une fiche synthèse par méthode (principe, ressources requises, avantages, limites) afin que toute l'équipe comprenne chaque méthode sans relire tous les articles.
         \begin{itemize}
             \item Critère d'acceptation : une fiche d'une page maximum par méthode, relue par un autre membre de l'équipe.
+            \item Definition of done: il y a une comparaison de sept algorithme étudiés et chacun d'entre eux est présenté avec 
+            leurs propriétés et la fiche a été relu par un membre de l'équipe.   
         \end{itemize}
 
         \item \textbf{Compatibilité.}
         En tant que Product Owner, je veux savoir quelles méthodes sont réalisables dans un délai acceptable avec Qiskit afin de ne retenir que des méthodes implémentables dans le cadre du projet.
         \begin{itemize}
             \item Critère d'acceptation : chaque méthode est classée « réalisable », « partiellement réalisable » ou « non réalisable » avec justification.
+            \item definition of done: VQE est considéré réalisable parce que nous l'avons déjà implémenté, mais vue que nous l'avons étudié
+            dans un projet antérieur, nous n'allons pas l'utiliser. ADAPT-VQE, Qubit-ADAPT-VQE, QEB-ADAPT-VQE et CEO-ADAPT sont tous considérés réalisables
+            parce qu'ils utilisent les mêmes principes que VQE pour optimiser un état à l'aide d'un paramètre, mais de manière itérative. Donc, l'implémentation
+            diffère car nous devons tester une série d'opérateur dans un pool en utilisant VQE et les circuits sont capables de se faires avec qiskit. 
+            Finalement, les méthodes varQITE et QITE sont partiellement réalisables, car en effet nous avons les capacité d'implémenter les algorithmes, mais la difficulté sera de parcourir
+            le problème de profondeur de circuit. Plus précisément, l'implémentation de ces algorithmes d'évolution en temps imaginaires
+            nécéssitent des circuits paramétrés qui peuvent être trop profonds pour simuler simuler classiquemnt, et il se peut 
+            qu'il n'y a aucun ordinateur quantique qui peut réaliser l'opération si le circuit est assez profonds. Donc c'est possible,
+            mais il y a une possibilité que non, donc l'implémentation en utilisant Qiskit est considéré comme étant partiellement réalisable.
         \end{itemize}
 
         \item \textbf{Comparaison des méthodes.}
@@ -45,11 +61,13 @@ Cette partie devrait durer 2 semaines, soit du 15 octobre au 2 novembre.
         En tant que Product Owner, je veux une recommandation argumentée d'une ou deux méthodes à implémenter afin de planifier l'itération suivante.
         \begin{itemize}
             \item Critère d'acceptation : recommandation présentée à l'équipe et approuvée par le Product Owner.
+            \item Definition of done: l'équipe a choisie d'implémenter CEO_ADAPT_VQE.
         \end{itemize}
 
         \item \textbf{Rédaction de la revue.}
         En tant que membre de l'équipe, je veux une section de revue de littérature rédigée avec une bibliographie complète afin de l'intégrer au livrable du cours.
         \begin{itemize}
             \item Critère d'acceptation : texte relu par l'équipe, références uniformes et toutes citées dans le texte.
+            \item définition of done: Le texte a été relu par l'équipe et les références sont uniformes.
         \end{itemize}
     \end{enumerate}
