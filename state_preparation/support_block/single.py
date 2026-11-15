@@ -26,7 +26,8 @@ class SingleSupportOp(BaseSupportOp):
         Q_0 = qubit_annihilation(support[0], num_qubit)
         Q_1 = qubit_annihilation(support[1], num_qubit)
 
-        return Q_1.conjugate().transpose() @ Q_0 - Q_0.conjugate().transpose() @ Q_1
+        qe_0_1 = Q_1.conjugate().transpose() @ Q_0 - Q_0.conjugate().transpose() @ Q_1
+        return qe_0_1.simplify()
 
     def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
         pass

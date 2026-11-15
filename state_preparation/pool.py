@@ -2,6 +2,7 @@ import numpy as np
 from itertools import product, combinations
 
 from qiskit.quantum_info import SparsePauliOp
+from qiskit import QuantumCircuit
 
 # Importation internes
 from .support_block import (
@@ -100,3 +101,9 @@ class CEOPool:
                 commutator = hamiltonian @ eqs - eqs @ hamiltonian
                 self.commutators.append(commutator.simplify())
                 start_ix += 1
+
+    def get_commutators(self):
+        return self.commutators
+
+    def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[float]):
+        pass

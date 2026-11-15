@@ -34,9 +34,8 @@ class DoubleDifferentSpinSupportOp(BaseSupportOp):
         Qt_3 = Q_3.conjugate().transpose()
 
         qe_01_23 = Qt_2 @ Qt_3 @ Q_0 @ Q_1 - Qt_0 @ Qt_1 @ Q_2 @ Q_3
-        qe_01_23 = Qt_1 @ Qt_2 @ Q_0 @ Q_3 - Qt_0 @ Qt_3 @ Q_1 @ Q_2
-
-        return [qe_01_23.simplify(), qe_01_23.simplify()]
+        qe_03_12 = Qt_1 @ Qt_2 @ Q_0 @ Q_3 - Qt_0 @ Qt_3 @ Q_1 @ Q_2
+        return [qe_01_23.simplify(), qe_03_12.simplify()]
 
     def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
         pass
