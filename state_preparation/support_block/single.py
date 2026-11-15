@@ -1,0 +1,35 @@
+from qiskit.quantum_info import SparsePauliOp
+from qiskit import QuantumCircuit
+
+from .base import BaseSupportOp
+from ..qubit_excitation import qubit_annihilation
+
+
+class SingleSupportOp(BaseSupportOp):
+    """
+    Support block of operators for simple excitation qubits.
+    """
+
+    def __init__(self, support: tuple[int, ...], pool_start_ix: int, num_qubit: int):
+        """
+        Constructor for SingleSupportOp. Only one qubit excitation operator: T_{a->b}
+        """
+        super().__init__(support, pool_start_ix)
+        self.qes = [self._simple_qubit_excitation_operator(support, num_qubit)]
+
+    def _simple_qubit_excitation_operator(
+        self, support: tuple[int, ...], num_qubit: int
+    ) -> SparsePauliOp:
+        """Build the simple qubit excitation operator."""
+        assert len(support) == 2
+
+        Q_0 = qubit_annihilation(support[0], num_qubit)
+        Q_1 = qubit_annihilation(support[1], num_qubit)
+
+        return Q_1.conjugate().transpose() @ Q_0 - Q_0.conjugate().transpose() @ Q_1
+
+    def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
+        pass
+
+    def get_gradients(self, gradients_qes: list[float]):
+        pass
