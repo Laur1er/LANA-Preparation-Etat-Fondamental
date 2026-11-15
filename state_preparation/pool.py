@@ -1,101 +1,102 @@
 import numpy as np
 from itertools import product, combinations
 
-from qiskit.quantum_info import SparsePauliOp, PauliList, Pauli
+from qiskit.quantum_info import SparsePauliOp
+
+# Importation internes
+from .support_block import (
+    BaseSupportOp,
+    SingleSupportOp,
+    DoubleSameSpinSupportOp,
+    DoubleDifferentSpinSupportOp,
+)
 
 
-def qubit_annihilation_operator(qubit: int, num_qubit: int):
-    """Build qubit annhilation_operator given the qubit it acts on and the number of total qubits."""
-    x = np.zeros(num_qubit)
-    x[qubit] += 1
+class CEOPool:
+    """Pool object for the CEO-ADAPT-VQE protocol."""
 
-    z = np.zeros(num_qubit)
-    z[qubit] += 1
+    # Attributs
+    commutators: list[SparsePauliOp]
+    operators: list[BaseSupportOp]
 
-    zero = np.zeros(num_qubit)
+    def __init__(self, hamiltonian: SparsePauliOp):
+        """
+        Build the list of BaseSupportOp
+        """
+        self.operators = []
+        self.commutators = []
+        self._construct_pool(hamiltonian)
 
-    return SparsePauliOp([Pauli((zero, x)), Pauli((z, x))], coeffs=[0.5, 0.5j])
+    def _construct_pool(self, hamiltonian: SparsePauliOp):
+        num_qubit = hamiltonian.num_qubits
+        start_ix = 0
 
+        up = range(0, num_qubit, 2)
+        down = range(1, num_qubit, 2)
 
-def simple_qubit_excitation_operator(support: set, num_qubit: int) -> SparsePauliOp:
-    """Build the simple qubit excitation operator."""
-    assert len(support) == 2
+        # Opérateurs excitation pour spin-orbitales up
+        for support in combinations(up, 2):
 
-    annihilation0 = qubit_annihilation_operator(support[0], num_qubit)
-    annihilation1 = qubit_annihilation_operator(support[1], num_qubit)
+            # Creation du block operator
+            block_op = SingleSupportOp(support, start_ix, num_qubit)
+            self.operators.append(block_op)
 
-    return annihilation0.conjugate().transpose().compose(
-        annihilation1
-    ) - annihilation1.conjugate().transpose().compose(annihilation0)
+            # Calcul du commutateur, seulement 1 seuls qes
+            commutator = hamiltonian @ block_op.qes[0] - block_op.qes[0] @ hamiltonian
+            self.commutators.append(commutator.simplify())
 
+            # Mise à jour de l'index
+            start_ix += 1
 
-def double_qubit_excitation_operators_diff_support(
-    support: set, num_qubit: int
-) -> list[SparsePauliOp]:
-    """Build the double excitation operators for a support of two type of spin (a1b1a2b2)."""
-    assert len(support) == 4
+        # Opérateurs excitation pour spin-orbitales down
+        for support in combinations(down, 2):
 
-    annihilation0 = qubit_annihilation_operator(support[0], num_qubit)
-    annihilation1 = qubit_annihilation_operator(support[1], num_qubit)
-    annihilation2 = qubit_annihilation_operator(support[2], num_qubit)
-    annihilation3 = qubit_annihilation_operator(support[3], num_qubit)
+            # Creation du block operator
+            block_op = SingleSupportOp(support, start_ix, num_qubit)
+            self.operators.append(block_op)
 
-    creation0 = annihilation0.conjugate().transpose()
-    creation1 = annihilation1.conjugate().transpose()
-    creation2 = annihilation2.conjugate().transpose()
-    creation3 = annihilation3.conjugate().transpose()
+            # Calcul du commutateur, seulement 1 seul qes
+            commutator = hamiltonian @ block_op.qes[0] - block_op.qes[0] @ hamiltonian
+            self.commutators.append(commutator.simplify())
 
-    first = creation2.compose(creation3).compose(annihilation0).compose(
-        annihilation1
-    ) - creation0.compose(creation1).compose(annihilation3).compose(annihilation2)
+            # Mise à jour de l'index
+            start_ix += 1
 
-    second = creation0.compose(creation3).compose(annihilation2).compose(
-        annihilation1
-    ) - creation1.compose(creation2).compose(annihilation3).compose(annihilation0)
+        # Operateurs d'excitation double pour support de deux spins. (|a1, b1, a2, b2>)
+        supports = [
+            (a1, b1, a2, b2)
+            for (a1, a2), (b1, b2) in product(
+                combinations(up, 2), combinations(down, 2)
+            )
+        ]
+        for support in supports:
+            block_op = DoubleDifferentSpinSupportOp(support, start_ix, num_qubit)
+            self.operators.append(block_op)
 
-    return [first, second]
+            # Ajout des commutateurs, devrait en avoir 2.
+            for eqs in block_op.qes:
+                commutator = hamiltonian @ eqs - eqs @ hamiltonian
+                self.commutators.append(commutator.simplify())
+                start_ix += 1
 
+        # Operateurs d'excitation double pour support de même spin up.
+        for support in combinations(up, 4):
+            block_op = DoubleSameSpinSupportOp(support, start_ix, num_qubit)
+            self.operators.append(block_op)
 
-def construct_pool(hamiltonian: SparsePauliOp):
-    """Constructs the pool. Pour l'instant, seulement les excitations simples."""
-    pool = []
-    num_qubit = hamiltonian.num_qubits
+            # Ajout des commutateurs, devrait en avoir 3.
+            for eqs in block_op.qes:
+                commutator = hamiltonian @ eqs - eqs @ hamiltonian
+                self.commutators.append(commutator.simplify())
+                start_ix += 1
 
-    # Opérateurs excitation pour spin-orbitales up
-    for two_qubit_support_up in combinations(np.arange(0, num_qubit, 2), 2):
-        pool.append(
-            simple_qubit_excitation_operator(two_qubit_support_up, num_qubit).simplify()
-        )
+        # Operateurs d'excitation double pour support de même spin DOWN.
+        for support in combinations(down, 4):
+            block_op = DoubleSameSpinSupportOp(support, start_ix, num_qubit)
+            self.operators.append(block_op)
 
-    # Opérateurs excitation pour spin-orbitales down
-    for two_qubit_support_down in combinations(np.arange(1, num_qubit, 2), 2):
-        pool.append(
-            simple_qubit_excitation_operator(
-                two_qubit_support_down, num_qubit
-            ).simplify()
-        )
-
-    # Operateurs d'excitation double pour support de deux spins. (|a1, b1, a2, b2>)
-    up = range(0, num_qubit, 2)
-    down = range(1, num_qubit, 2)
-    supports = [
-        (a1, b1, a2, b2)
-        for (a1, a2), (b1, b2) in product(combinations(up, 2), combinations(down, 2))
-    ]
-    for support in supports:
-        first, double = double_qubit_excitation_operators_diff_support(
-            support, num_qubit
-        )
-        pool.append(first.simplify())
-        pool.append(double.simplify())
-
-    return pool
-
-
-def get_commutators(hamiltonian: SparsePauliOp, pool: list[SparsePauliOp]):
-    """Returns the commutator to be measured for each operators in the pool."""
-    commutators = []
-    for op in pool:
-        commutators.append((hamiltonian @ op) - (op @ hamiltonian))
-
-    return commutators
+            # Ajout des commutateurs, devrait en avoir 3.
+            for eqs in block_op.qes:
+                commutator = hamiltonian @ eqs - eqs @ hamiltonian
+                self.commutators.append(commutator.simplify())
+                start_ix += 1
