@@ -1,5 +1,6 @@
 from qiskit.quantum_info import SparsePauliOp
-from qiskit import QuantumCircuit
+from qiskit.circuit import Parameter, QuantumCircuit
+from qiskit.circuit.library import PauliEvolutionGate
 
 from .base import BaseSupportOp
 from ..qubit_excitation import qubit_annihilation
@@ -10,12 +11,14 @@ class DoubleSameSpinSupportOp(BaseSupportOp):
     Support block operator for double excitation qubit operators on different spin-orbitals type.
     """
 
-    def __init__(self, support: tuple[int, ...], pool_start_ix: int, num_qubit: int):
+    def __init__(self, support: tuple[int, ...], num_qubit: int):
         """Constructor for the DoubleSameSpinSupportOp."""
-        super().__init__(support, pool_start_ix)
+        super().__init__(support)
         self.qes = self._build_qes(support, num_qubit)
 
-    def _build_qes(self, support: set, num_qubit: int) -> list[SparsePauliOp]:
+    def _build_qes(
+        self, support: tuple[int, ...], num_qubit: int
+    ) -> list[SparsePauliOp]:
         """
         Contructs the 3 double qubit excitation operators for a support of same sign spin-orbitals.
         """

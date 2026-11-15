@@ -14,14 +14,12 @@ class BaseSupportOp(ABC):
     # Attributes
     support: tuple[int, ...]
     qes: list[SparsePauliOp]
-    pool_start_ix: int
 
     # Constructor
-    def __init__(self, support: tuple[int, ...], pool_start_ix: int):
+    def __init__(self, support: tuple[int, ...]):
         """
         Basic constructor for the SupportOps.
         """
-        self.pool_start_ix = pool_start_ix
         self.support = support
 
     @abstractmethod
@@ -30,12 +28,5 @@ class BaseSupportOp(ABC):
     ) -> QuantumCircuit:
         """
         Improve current ansatz based on qes.
-        """
-        raise NotImplementedError("Method hasn't been implemented yet")
-
-    @abstractmethod
-    def get_gradients(self, gradients_qes: np.ndarray) -> float:
-        """
-        Gets the maximal gradient for this SupportOP.
         """
         raise NotImplementedError("Method hasn't been implemented yet")

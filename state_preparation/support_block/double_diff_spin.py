@@ -1,5 +1,6 @@
 from qiskit.quantum_info import SparsePauliOp
-from qiskit import QuantumCircuit
+from qiskit.circuit import Parameter, QuantumCircuit
+from qiskit.circuit.library import PauliEvolutionGate
 
 from .base import BaseSupportOp
 from ..qubit_excitation import qubit_annihilation
@@ -10,11 +11,11 @@ class DoubleDifferentSpinSupportOp(BaseSupportOp):
     Support block operator for double excitation qubit operators on different spin-orbitals type.
     """
 
-    def __init__(self, support: tuple[int, ...], pool_start_ix: int, num_qubit: int):
+    def __init__(self, support: tuple[int, ...], num_qubit: int):
         """
         Constructor for the DoubleDifferentSpinSupportOp.
         """
-        super().__init__(support, pool_start_ix)
+        super().__init__(support)
         self.qes = self._build_qes(support, num_qubit)
 
     def _build_qes(self, support: set, num_qubit: int) -> list[SparsePauliOp]:
@@ -38,7 +39,10 @@ class DoubleDifferentSpinSupportOp(BaseSupportOp):
         return [qe_01_23.simplify(), qe_03_12.simplify()]
 
     def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
-        pass
 
-    def get_gradients(self, gradients_qes: list[float]):
-        pass
+        if (gradients[0] < 0 and gradients[1] < 0) or (
+            gradients[0] > 0 and gradients[1] > 0
+        ):
+            generator = self.qes[0] + self.qes[1]
+
+        elif (gradients[0] < gradients[1])
