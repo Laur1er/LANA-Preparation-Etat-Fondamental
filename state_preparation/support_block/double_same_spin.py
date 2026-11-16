@@ -40,7 +40,9 @@ class DoubleSameSpinSupportOp(BaseSupportOp):
 
         return [qe_01_23.simplify(), qe_02_13.simplify(), qe_03_12.simplify()]
 
-    def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
+    def improve_ansatz(
+        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+    ):
         pass
 
     def get_gradients(self, gradients_qes: list[float]):

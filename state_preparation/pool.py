@@ -19,11 +19,13 @@ class CEOPool:
     # Attributs
     commutators: list[SparsePauliOp]
     operators: list[BaseSupportOp]
+    nb_params: int
 
     def __init__(self, hamiltonian: SparsePauliOp):
         """
         Build the list of BaseSupportOp
         """
+        self.nb_params = 0
         self.operators = []
         self.commutators = []
         self._construct_pool(hamiltonian)
@@ -106,7 +108,17 @@ class CEOPool:
         self, ansatz: QuantumCircuit, gradients: list[float]
     ) -> QuantumCircuit:
         gradients = np.asarray(gradients).reshape(-1, 3)
-        gradients_support = np.linalg.norm(gradients, axis=1)
+
+        # Ici, je devrais seulement trouver la sommes des deux plus grands gradients.
+        gradients_support = np.sum(np.abs(gradients), axis=1) - np.min(
+            np.abs(gradients), axis=1
+        )
+
         support_ix = int(np.argmax(gradients_support))
 
-        return self.operators[support_ix].improve_ansatz(ansatz, gradients[support_ix])
+        # Ici, on pourrait appliquer tetris.
+        new_ansatz = self.operators[support_ix].improve_ansatz(
+            ansatz, gradients[support_ix], self.nb_params
+        )
+        self.nb_params += 1
+        return new_ansatz

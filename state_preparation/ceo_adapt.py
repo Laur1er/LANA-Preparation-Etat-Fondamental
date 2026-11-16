@@ -42,7 +42,7 @@ def ground_state_with_CEO_ADAPT_VQE(
             return ansatz, parameters, energie
 
         # 3.3 Trouver ce qu'on ajoute dans l'ansatz et ajouter un paramètre
-        ansatz = pool.improve_ansatz(ansatz, energie_gradients, pool)
+        ansatz = pool.improve_ansatz(ansatz, energie_gradients)
         parameters.append(0)
 
         # 3.4 Faire une VQE afin d'optimiser les paramètres et d'obtenir l'énergie moyenne.

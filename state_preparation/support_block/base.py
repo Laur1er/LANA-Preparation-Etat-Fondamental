@@ -24,7 +24,7 @@ class BaseSupportOp(ABC):
 
     @abstractmethod
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, gradients: np.ndarray
+        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
     ) -> QuantumCircuit:
         """
         Improve current ansatz based on qes.

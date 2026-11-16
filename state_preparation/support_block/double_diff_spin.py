@@ -1,3 +1,5 @@
+import numpy as np
+
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.circuit import Parameter, QuantumCircuit
 from qiskit.circuit.library import PauliEvolutionGate
@@ -38,11 +40,25 @@ class DoubleDifferentSpinSupportOp(BaseSupportOp):
         qe_03_12 = Qt_1 @ Qt_2 @ Q_0 @ Q_3 - Qt_0 @ Qt_3 @ Q_1 @ Q_2
         return [qe_01_23.simplify(), qe_03_12.simplify()]
 
-    def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[complex]):
+    def improve_ansatz(
+        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+    ):
 
         if (gradients[0] < 0 and gradients[1] < 0) or (
             gradients[0] > 0 and gradients[1] > 0
         ):
             generator = self.qes[0] + self.qes[1]
 
-        elif (gradients[0] < gradients[1])
+        elif (gradients[0] < 0 and gradients[1] > 0) or (
+            gradients[1] < 0 and gradients[0] > 0
+        ):
+            generator = self.qes[0] - self.qes[1]
+
+        else:
+            generator = self.qes[int(np.argmax(np.abs(gradients)))]
+
+        theta = Parameter(f"θ{param_ix}")
+        gate = PauliEvolutionGate((1j * generator).simplify(), time=theta)
+        ansatz.compose(gate, inplace=True)
+
+        return ansatz

@@ -31,8 +31,10 @@ class SingleSupportOp(BaseSupportOp):
         qe_0_1 = Q_1.conjugate().transpose() @ Q_0 - Q_0.conjugate().transpose() @ Q_1
         return qe_0_1.simplify()
 
-    def improve_ansatz(self, ansatz: QuantumCircuit, gradients: list[float]):
-        theta = Parameter(f"θ")
+    def improve_ansatz(
+        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+    ):
+        theta = Parameter(f"θ{param_ix}")
         gate = PauliEvolutionGate((1j * self.qes[0]).simplify(), time=theta)
         ansatz.compose(gate, inplace=True)
         return ansatz
