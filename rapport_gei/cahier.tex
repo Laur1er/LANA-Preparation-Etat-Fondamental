@@ -13,7 +13,8 @@
 \usepackage{graphicx}
 \graphicspath{{figures/}}
 \usepackage{booktabs, array, xltabular, enumitem, forest} 
-\usepackage[table]{xcolor}                        
+\usepackage[table]{xcolor}
+\usepackage{hyperref}   % fournit \url (utilisé dans references.bib) ; doit rester en dernier
 
 % Métadonnées
 \title{Cahier de spécification des exigences.}
@@ -31,8 +32,8 @@
 \input{sections/03_exigences}           % Nathan
 \input{sections/04_considerations}      % Laurier
 \input{sections/05_risques}             % Amarey
-\input{sections/06_revue_litterature}   % Laurier
-\input{sections/07_Schémas.tex}   
+\input{sections/06_backlog}   % Laurier
+\input{sections/07_Schémas}   
 
 % ----- Annexes et références -----
 \bibliographystyle{plain}
