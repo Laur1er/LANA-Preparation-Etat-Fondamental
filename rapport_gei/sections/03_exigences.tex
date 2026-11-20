@@ -1,12 +1,9 @@
+% Responçable V1: Nathan
+% Responçable V2: Laurier
 \section{Spécifications des exigences}
-La spécification des exigences n'est pas complète, et pourra nécéssairement être sujete à changements. 
-
-Chaque exigence est \textit{atomique} (un seul énoncé), \textit{mesurable}
-(une métrique et un seuil), \textit{vérifiable} et \textit{identifiée}.
-Ici, les énergies sont exprimées en hartrees (Ha), les distances en ångströms (Å)
-et $E_{\mathrm{exact}}$ représente l'énergie du fondamental
-obtenue en diagonalisant le hamiltonien \cite{mcardle2020}. 
-
+Chaque exigence est \textit{atomique}, \textit{mesurable}, \textit{vérifiable} et \textit{identifiée} \cite{exigences}.
+Afin de classer les exigences, on utilise la méthode MoSCow \cite{moscow}: 
+\textbf{M}-Indispensable \qquad \textbf{S}-Important \qquad \textbf{C}-Souhaitable, \qquad \textbf{W}-Pas nécéssaire 
 
 \subsection{Spécifications fonctionnelles}
     \begin{enumerate}[label=SF\,\arabic*, wide=0pt, leftmargin=*]
@@ -19,9 +16,35 @@ obtenue en diagonalisant le hamiltonien \cite{mcardle2020}.
 
         \item{\textbf{Sorties du programme}En tant que scrum master, je souhaite que le code rapporte : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesure afin de mettre sur pied un rapport présentant les métriques servant à la comparaison de notre algorithme à ceux préexistant.}
         Critère d'acceptation : Ces cinq métriques figurent dans les résultats. 
+    \begin{enumerate}
+        
+        \item{\textbf{M} Le code doit permettre de calculer les tenseurs à un et deux corps, 
+        grâce à une molécule définie par ses atomes, sa géométrie, son nombre d'électrons et sa base d'orbitales atomiques}.
+        Un test unitaire construit H$_2$ à 0,735Å en base STO-3G. 
+
+        \item{\textbf{M} Le code doit permettre de construire l'Hamiltonien en seconde quantification.}
+        Un test unitaire construit l'Hamiltonien en seconde quantification de H$_2$ à 0,735Å en base STO-3G.
+
+        \item{\textbf{M} Le code doit implémenter l'algorithme CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien,
+        tel que décrit dans \cite{CEO_ADAPT_VQE}.} Une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne
+        un circuit quantique permettant de préparer l'état fondamental ainsi que l'énergie de l'état fondamental.
+
+        \item{\textbf{S} Le code doit permettre d'utiliser toutes les étapes de l'algorithme idépendaments des autres en les découpant en module.
+        Des tests unitaires s'assurent que chaques modules fonctionnent indépendaments les uns des autres.}
+
+        \item{\textbf{S} Le code doit rapporter les métriques nécéssaires à l'analyse des performances de l'algorithme: 
+        le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels 
+        et le nombre de mesure.} Ces cinq métriques sont faciles d'accès et figurent dans les résultats. 
+
+        \item{\textbf{W} Le code pourrait permettre l'utilisation de différents simulateurs, ou vrai ordinateurs quantiques affiliés à Qiskit.}
+        Les fonctionnalités nécéssitant les résultats d'un circuit quantique pourraient prendre en entrée n'importe quel outil et des tests unitaires utilisents
+        aux moins deux interfaces différentes.
+
+        \item{\textbf{W} Le code pourrait permettre l'appliquation de différentes techniques de mitigation d'erreurs (ex: ZNE) 
+        afin d'augmenter l'optimalité des réponses.} Les fonctionnalités nécéssitant les résultats d'un circuit quantique pourraient
+        prendre en entré un boolean spécifiant si on applique les techniques.
+
     \end{enumerate}
-
-
 
 \subsection{Spécifications non fonctionnelles}
 
@@ -43,6 +66,25 @@ obtenue en diagonalisant le hamiltonien \cite{mcardle2020}.
         
         \item{\textbf{Accessibilité}En tant que product owner, je veux un tutoriel Jupyter stable qui présente le fonctionnement et l'idée du projet afin d'offrir un outil facilitant la compréhension du produit.}
         Critère d'acceptation : Le cahier s'exécute sans erreur. 
+    \begin{enumerate}
+        \item{\textbf{M} Le code doit être écrit en Python et utiliser Qiskit pour les
+        circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires.} 
+        Le fichier de dépendances liste ces bibliothèques et le code les utilise. 
+        
+        \item{\textbf{M} Toutes les dépendances doivent être figées à une version exacte dans un fichier
+        \texttt{requirements.txt}.} 
+        
+        \item{\textbf{M} Le code doit être bien documenté.} Chaques fonctionnalités doit être accompagnées d'une description (\textit{docstring}) avec
+        les types d'entrées, les types de sorties et une briève explication.
+        
+        \item{\textbf{M} Le tutoriel Jupyter doit s'exécuter de bout en bout sans erreur.} Le GitHub final affiche complètement le cahier,
+        avec les résultats de chaques capsules.
+
+        \item{\textbf{S} Chaque figure et chaque tableau du rapport doit pouvoir être régénéré. }
+        Le \texttt{README.md} explique quelle partie du code la génère, et comment la reproduire.
+
+        \item{\textbf{S} Le code doit être organisé en modules indépendants. }Chaque module est importé et testé seul. 
+        
         
     \end{enumerate}
     
