@@ -9,40 +9,40 @@ obtenue en diagonalisant le hamiltonien \cite{mcardle2020}.
 
 
 \subsection{Spécifications fonctionnelles}
-    \begin{enumerate}
-        \item{Le système doit accepter en entrée une molécule définie par ses atomes, sa géométrie, et sa base d'orbitales atomiques}.
-        Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. 
+    \begin{enumerate}[label=SF\,\arabic*, wide=0pt, leftmargin=*]
+        \item{\textbf{Entrées du programme}En tant qu'utilisateur, je veux que le système accepte en entrée une molécule définie par ses atomes, sa géométrie, et sa base d'orbitales atomiques afin que le programme puisse me retourner de l'information sur l'instance du problème voulu}.
+        Critère d'acceptation : un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. 
 
-        \item{Le code doit construire l'Hamiltonien en seconde quantification avec l'encodage Jordan-Wigner.}
-        Pour H$_2$ en base STO-3G : 4~qubits, Hamiltonien hermitien, et plus petite valeur propre égale
+        \item{\textbf{Contraintes d'implémentation}En tant que developpeur, je souhaite que le code construise l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner afin de faire un compromis entre la précision et la possibilité d'exécution d'un problème de plus grande envergure.}
+        Critère d'acceptation : H$_2$ en base STO-3G : 4~qubits, Hamiltonien hermitien, et plus petite valeur propre égale
         à l'énergie FCI de PySCF à $\epsilon$Ha près. 
 
-        \item{Le code doit rapporter : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT,
-        le nombre de paramètres variationnels et le nombre de mesure.}
-        Ces cinq métriques figurent dans les résultats. 
+        \item{\textbf{Sorties du programme}En tant que scrum master, je souhaite que le code rapporte : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesure afin de mettre sur pied un rapport présentant les métriques servant à la comparaison de notre algorithme à ceux préexistant.}
+        Critère d'acceptation : Ces cinq métriques figurent dans les résultats. 
     \end{enumerate}
 
 
 
 \subsection{Spécifications non fonctionnelles}
 
-    \begin{enumerate}
-        \item{Le code doit être écrit en Python et utiliser Qiskit pour les
-        circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires.} 
-        Le fichier de dépendances liste ces bibliothèques et le code s'exécute avec elles. 
+    \begin{enumerate}[label=SNF\,\arabic*, wide=0pt, leftmargin=*]
+        \item{\textbf{Outils utilisés} En tant qu'utilisateur, le code doit être écrit en Python et utiliser Qiskit pour les circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires afin de se conformer au code déja présent dans notre environnement.} 
+        Critère d'acceptation : Le fichier de dépendances liste ces bibliothèques et le code s'exécute avec elles. 
         
-        \item{Toutes les dépendances doivent être figées à une version exacte dans un fichier
-        \texttt{requirements.txt}.}
-        Chaque ligne du fichier utilise l'opérateur \texttt{==}. 
         
-        \item{Chaque figure et chaque tableau du rapport doit pouvoir être régénéré.} 
-        Le \texttt{README.md} associe chaque figure à sa commande, qui s'exécute sans
+        \item{\textbf{Version des outils}En tant qu'utilisateur, toutes les dépendances doivent être figées à une version exacte dans un fichier
+        \texttt{requirements.txt} afin d'éviter les problèmes de compatibilité sur différentes machines.}
+        Critère d'acceptation : Chaque ligne du fichier utilise l'opérateur \texttt{==} et le fichier est présent dans le dépot du projet. 
+        
+        \item{\textbf{Reproductibilité}En tant que scrum master, chaque figure et chaque tableau du rapport doit pouvoir être régénéré afin de permettre la réutilisation du code.} 
+        Critère d'acceptation : Le \texttt{README.md} associe chaque figure à sa commande, qui s'exécute sans
         erreur.
         
-        \item{Le code doit être organisé en modules indépendants} 
-        Revue du dépôt : chaque module peut être importé et testé seul. 
+        \item{\textbf{Modularité}Le code doit être organisé en modules indépendants afin de facilité sa maintenance.} 
+        Critère d'acceptation : Revue du dépôt : chaque module peut être importé et testé seul. 
         
-        \item{Le tutoriel Jupyter doit s'exécuter de bout en bout sans erreur}
-        Exécuter complètement le cahier. 
+        \item{\textbf{Accessibilité}En tant que product owner, je veux un tutoriel Jupyter stable qui présente le fonctionnement et l'idée du projet afin d'offrir un outil facilitant la compréhension du produit.}
+        Critère d'acceptation : Le cahier s'exécute sans erreur. 
         
     \end{enumerate}
+    
