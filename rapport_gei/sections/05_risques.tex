@@ -1,12 +1,13 @@
 % Responsable : Amarey
 \section{Risques}
 \itemize{}
-\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la surcharge de la fin de session.
-\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou Les circuits utilisés soient trop profond pour simuler sur un ordi classique. 
-\item les mesures manqueraient de cohérence sur un ordinateur quantique.
-\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
-\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
-\item Il est possible qu'il y ait des incompatibilités dans le code.
+\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres, qui est un risque peu probable avec des conséquences variable dépendant de la tâche, donc des conséquences moyenne, et la surcharge de la fin de session, qui est un risque à conséquence élevé et à probabilité très élevés. .
+\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou les circuits utilisés soient trop profonds pour simuler sur un ordi classique. Ce risque a des conséquences très élevés, car s'il se réalise, il peut rendre notre projet impossible, mais étant donné que la molécule que l'on simule n'est pas trop grande, il a une probabilité faible.
+\item Le dernier risque peut mener au manque de cohérence chez les mesures sur un ordinateur quantique. Pour notre projet, il n'est pas primordiale pour avoir des résultats sur un vrai ordinateur quantique, alors les conséquences sont très faible et la probabilité de risque est faible.
+\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible. 
+Les conséquences de ce risque sont très élevés, mais la probabilité qu'il se réalise est faible étant donné que l'algorithme que l'on implémente est conçus pour avoir moins de porte et parce le système que l'on simule n'est pas trop grand.
+\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ou bâtit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
+\item Il est possible qu'il y ait des incompatibilités dans le code. Ce risque est probable, car les erreurs de communications sont communes, et les conséquences sont élevés, car le projet manquerait de cohérence et l'implémentation ne fonctionnera pas.
 Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
 
 \section{Mitigations des risques}
