@@ -1,10 +1,17 @@
 % Responsable : Amarey
 \section{Risques}
 \section{Risques thecniques}
-\begin{itemize}
-\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou Les circuits utilisés soient trop profond pour simuler sur un ordi classique. 
-\item les mesures manqueraient de cohérence sur un ordinateur quantique.
-\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
+\itemize{}
+\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres, qui est un risque peu probable, et la surcharge de la fin de session, qui est à probabilité très élevés, car il est inévitable que l'on a d'autre travaux à remettre.
+\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou les circuits utilisés soient trop profonds pour simuler sur un ordi classique. Étant donné que la molécule que l'on simule n'est pas trop grande et que la méthode choisi utilise moins de portes à deux qubits, il a une probabilité de réalisation faible.
+\item Le dernier risque peut mener au manque de cohérence chez les mesures sur un ordinateur quantique. La probabilité que le risque se réalise est moyenne, car le bruit est un facteur très présent dans la réalité comparer à la simulation.
+\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible. 
+La probabilité que le réalise soit réalisé est faible étant donné que l'algorithme que l'on implémente est conçus pour avoir moins de porte et parce le système que l'on simule n'est pas trop grand.
+\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ou bâtit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz. Ce risque est faible parce qu'on bâtit notre ansatz de manière itérative.
+\item Il est possible qu'il y ait des incompatibilités dans le code. Ce risque est probable, car les erreurs de communications sont communes. Par exemple, si la génération du hamiltonien et la construction du Ansatz sont 
+développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
+
+
 \end{itemize}
 
 \section{Risques de gestion de projet}
