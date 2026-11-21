@@ -1,9 +1,9 @@
-% Responçable V1: Nathan
-% Responçable V2: Laurier
+% Responsable V1: Nathan
+% Responsable V2: Laurier
 \section{Spécifications des exigences}
 Chaque exigence est \textit{atomique}, \textit{mesurable}, \textit{vérifiable} et \textit{identifiée} \cite{exigences}.
-Afin de classer les exigences, on utilise la méthode MoSCow \cite{moscow}: 
-\textbf{M}-Indispensable \qquad \textbf{S}-Important \qquad \textbf{C}-Souhaitable, \qquad \textbf{W}-Pas nécéssaire 
+Afin de classer les exigences, on utilise la méthode MoSCoW \cite{moscow}: 
+\textbf{M}-Indispensable \qquad \textbf{S}-Important \qquad \textbf{C}-Souhaitable \qquad \textbf{W}-Pas nécessaire 
 
 \subsection{Spécifications fonctionnelles}
     \begin{enumerate}[label=SF\,\arabic*, wide=0pt, leftmargin=*]
@@ -11,12 +11,12 @@ Afin de classer les exigences, on utilise la méthode MoSCow \cite{moscow}:
         
         \hspace{0,5cm}Critère d'acceptation : un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. 
 
-        \item{\textbf{Contraintes d'implémentation - M}\\En tant que developpeur, je souhaite que le code construise l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner afin de faire un compromis entre la précision et la possibilité d'exécution d'un problème de plus grande envergure.}
+        \item{\textbf{Contraintes d'implémentation - M}\\En tant que développeur, je souhaite que le code construise l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner afin de faire un compromis entre la précision et la possibilité d'exécution d'un problème de plus grande envergure.}
         
         \hspace{0,5cm}Critère d'acceptation : H$_2$ en base STO-3G : 4~qubits, Hamiltonien hermitien, et plus petite valeur propre égale
         à l'énergie FCI de PySCF à $\epsilon$Ha près. 
 
-        \item{\textbf{Sorties du programme - S}\\En tant que scrum master, je souhaite que le code rapporte : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesure afin de mettre sur pied un rapport présentant les métriques servant à la comparaison de notre algorithme à ceux préexistant.}
+        \item{\textbf{Sorties du programme - S}\\En tant que scrum master, je souhaite que le code rapporte : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesures afin de mettre sur pied un rapport présentant les métriques servant à la comparaison de notre algorithme à ceux préexistants.}
         
         \hspace{0,5cm}Critère d'acceptation : Ces cinq métriques figurent dans les résultats. 
             
@@ -26,31 +26,31 @@ Afin de classer les exigences, on utilise la méthode MoSCow \cite{moscow}:
         
         \hspace{0,5cm}Critère d'acceptation : Cela est fait.
 
-        \item{\textbf{Modularité-S}\\Le code doit permettre d'utiliser toutes les étapes de l'algorithme idépendaments les unes des autres en les découpant en module.
+        \item{\textbf{Modularité-S}\\Le code doit permettre d'utiliser toutes les étapes de l'algorithme indépendamment les unes des autres en les découpant en modules.
         
-        \hspace{0,5cm}Critère d'acceptation : Des tests unitaires s'assurent que chaques modules peut etre importé et fonctionne indépendament des autres.}
+        \hspace{0,5cm}Critère d'acceptation : Des tests unitaires s'assurent que chaque module peut être importé et fonctionne indépendamment des autres.}
 
-        \item{\textbf{Polyvalence - W}\\En tant que developpeur, je voudrais permettre l'utilisation de différents simulateurs, ou d'un vrai ordinateurs quantiques affiliés à Qiskit afin de permettre une plus grande liberté de genre de mesure.} 
+        \item{\textbf{Polyvalence - W}\\En tant que développeur, je voudrais permettre l'utilisation de différents simulateurs, ou d'un vrai ordinateur quantique affilié à Qiskit afin de permettre une plus grande liberté de genre de mesure.} 
         
-        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécéssitant les résultats d'un circuit quantique pourraient prendre en entrée n'importe quel outil et des tests unitaires utilisents aux moins deux interfaces différentes.
+        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient prendre en entrée n'importe quel outil et des tests unitaires utilisent au moins deux interfaces différentes.
 
-        \item{\textbf{Amélioration - W}\\En tant que developpeur, je voudrais permettre l'appliquation de différentes techniques de mitigation d'erreurs (ex: ZNE) afin d'augmenter l'optimalité des réponses.}
+        \item{\textbf{Amélioration - W}\\En tant que développeur, je voudrais permettre l'application de différentes techniques de mitigation d'erreurs (ex: ZNE) afin d'augmenter l'optimalité des réponses.}
         
-        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécéssitant les résultats d'un circuit quantique pourraient
-        prendre en entré un booléen spécifiant si on applique les techniques.
+        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient
+        prendre en entrée un booléen spécifiant si on applique les techniques.
 
     \end{enumerate}
 
 \subsection{Spécifications non fonctionnelles}
 
     \begin{enumerate}[label=SNF\,\arabic*, wide=0pt, leftmargin=*]
-        \item{\textbf{Outils utilisés - M}\\En tant qu'utilisateur, le code doit être écrit en Python et utiliser Qiskit pour les circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires afin de se conformer au code déja présent dans notre environnement.} 
+        \item{\textbf{Outils utilisés - M}\\En tant qu'utilisateur, le code doit être écrit en Python et utiliser Qiskit pour les circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires afin de se conformer au code déjà présent dans notre environnement.} 
         
         
         \item{\textbf{Version des outils - S}\\En tant qu'utilisateur, toutes les dépendances doivent être figées à une version exacte dans un fichier
         \texttt{requirements.txt} afin d'éviter les problèmes de compatibilité sur différentes machines.}
         
-        \hspace{0,5cm}Critère d'acceptation : Chaque ligne du fichier utilise l'opérateur «\texttt{==}» et le fichier est présent dans le dépot du projet. 
+        \hspace{0,5cm}Critère d'acceptation : Chaque ligne du fichier utilise l'opérateur «\texttt{==}» et le fichier est présent dans le dépôt du projet. 
         
         \item{\textbf{Reproductibilité - S}\\En tant que scrum master, chaque figure et chaque tableau du rapport doit pouvoir être régénéré afin de permettre la réutilisation du code.} 
         
@@ -64,13 +64,13 @@ Afin de classer les exigences, on utilise la méthode MoSCow \cite{moscow}:
 
         \item{\textbf{Maintenabilité - M}\\En tant que mainteneur, je veux que le code soit bien documenté.} 
         
-        \hspace{0,5cm}Critère d'acceptation : Chaques fonctionnalités doit être accompagnées d'une description (\textit{docstring}) avec
-        les types d'entrées, les types de sorties et une briève explication.
+        \hspace{0,5cm}Critère d'acceptation : Chaque fonctionnalité doit être accompagnée d'une description (\textit{docstring}) avec
+        les types d'entrées, les types de sorties et une brève explication.
         
         \item{\textbf{Accessibilité technique - M}\\En tant qu'utilisateur, je veux que le tutoriel Jupyter s'exécute de bout en bout sans erreur.}
         
         \hspace{0,5cm}Critère d'acceptation : Le GitHub final affiche complètement le cahier,
-        avec les résultats de chaques capsules.
+        avec les résultats de chaque capsule.
 
     \end{enumerate}
     
