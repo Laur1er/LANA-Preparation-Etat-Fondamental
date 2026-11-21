@@ -20,11 +20,11 @@ Afin de classer les exigences, on utilise la méthode MoSCoW \cite{moscow}:
         
         \hspace{0,5cm}Critère d'acceptation : Ces cinq métriques figurent dans les résultats. 
             
-        \item{\textbf{Algorithme - C}\\Le code doit implémenter l'algorithme CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien,
+        \item{\textbf{Algorithme - M}\\Le code doit implémenter l'algorithme CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien,
         tel que décrit dans \cite{CEO_ADAPT_VQE}.} Une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne
         un circuit quantique permettant de préparer l'état fondamental ainsi que l'énergie de l'état fondamental.
         
-        \hspace{0,5cm}Critère d'acceptation : Cela est fait.
+        \hspace{0,5cm}Critère d'acceptation : pour H$_2$ en base STO-3G, \textit{CEO\_ADAPT} converge vers l'énergie FCI de PySCF à $\epsilon$~Ha près, et le circuit retourné prépare un état dont l'énergie mesurée correspond à l'énergie retournée.
 
         \item{\textbf{Modularité-S}\\Le code doit permettre d'utiliser toutes les étapes de l'algorithme indépendamment les unes des autres en les découpant en modules.
         

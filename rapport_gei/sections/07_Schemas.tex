@@ -1,5 +1,6 @@
-\section{Schéma}
-Le schéma présente la structure de notre implémentation actuelle, et sera modifié en cours de route.\\
+\section{Schémas}
+Le schéma suivant présente la structure de notre implémentation actuelle, et sera modifié en cours de route. Il représente
+répartition des fichiers.
 
     \begin{forest}
     for tree={
@@ -48,3 +49,13 @@ Le schéma présente la structure de notre implémentation actuelle, et sera mod
             [requirements.txt]
         ],
     \end{forest}
+
+Comme nous souhaitons faire une implémentation modulaire, nous avons opté pour la programmation orientée objet (POO).
+De simples objets ont été mis en place pour isolé les attributs. Le schéma suivant décrit le pool d'opérateurs et ses composantes dans
+le CEO-ADAPT-VQE:
+    \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{uml.png}
+    \caption{Diagramme UML initial}
+    \label{fig:uml}
+\end{figure}
