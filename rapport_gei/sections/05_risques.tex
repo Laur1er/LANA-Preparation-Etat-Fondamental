@@ -1,43 +1,74 @@
 % Responsable : Amarey
 \section{Risques}
-\section{Risques thecniques}
-\begin{itemize}
-\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou Les circuits utilisés soient trop profond pour simuler sur un ordi classique. 
-\item les mesures manqueraient de cohérence sur un ordinateur quantique.
-\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
-\end{itemize}
+Chaque risque est présenté avec sa mitigation, qu'elle soit préventive (réduire la probabilité que le risque survienne)
+ou corrective (limiter ses conséquences s'il survient). Aussi, chaque risque est noté sur une échelle de 1 à 5 de probabilité ainsi
+que de conséquences.
 
-\section{Risques de gestion de projet}
-\begin{itemize}
-\item le plus grand risque de gestion qu'on n'a est celui de ne pas planifier pour la surcharge de la fin de session.
-\end{itemize}
+% \evaluation{probabilité}{conséquences}, chacune sur 5
+\providecommand{\evaluation}[2]{\hfill\textit{Probabilité : #1/5 \quad Conséquences : #2/5}\par}
 
+    \subsection{Risques techniques}
+        \begin{enumerate}[label=R\arabic*, wide=0pt, leftmargin=*, series=risques]
+            \item \textbf{Ressources trop coûteuses.} \evaluation{3}{3}
+            La méthode choisie pourrait être trop coûteuse en qubits, ou les circuits utilisés trop profonds,
+            pour être simulés sur un ordinateur classique.
 
-\section{Risques externes}
-\begin{itemize}
-\item l'indisponibiliter d'un des membres de l'équipe
-\end{itemize}
+            \textit{Mitigation :} changer de molécule afin de simplifier le problème et d'obtenir au moins
+            un résultat fonctionnel.
 
+            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}
+            Sur un ordinateur quantique réel, les mesures pourraient manquer de cohérence.
 
-\section{Risques organisationnels}
-\begin{itemize}
-\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
-\item Il est possible qu'il y ait des incompatibilités dans le code.
-Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
-\end{itemize}
+            \textit{Mitigation :} effectuer d'abord les calculs sur simulateur, puis limiter la profondeur
+            des circuits exécutés sur du matériel réel.
 
-\section{Mitigations des risques}
-En ce qui concerne l'indisponibiliter d'un memebre et la surcharge de fin de session, nos options prévetive consite sourtous a se laisser un peu temps d'avance sur l'horaire et de se familiariser avec le travaille des autres membres. 
-En terme de mesures correctrices on peut enlever plusieur fonctionnaliter moins éssentielle et focuser un peut plus sur ce cours au détriment des autres (si li y a des parite moins essentielle dans ces cours). 
-j'assume dans ces mesures correctrices que la solution de prendre du temps de sont temps libre a déja été fait. 
+            \item \textbf{Plateaux stériles.} \evaluation{2}{4}
+            Une profondeur excessive peut mener à des plateaux stériles (\textit{barren plateaus}) :
+            le paysage de coût devient plat et les gradients s'annulent de manière exponentielle
+            avec la taille du système, ce qui rend la recherche de l'état fondamental impossible.
 
-Dans le cas ou les ressource nécéssaire ou la profondeur du circuit sont trop grands peut changer de molucles pour simplifier le probrème afin d'avoir au moins queleque chose qui marche.
+            \textit{Mitigation :} changer de molécule ou modifier le bassin (\textit{pool}) d'opérateurs.
 
-Si la profondeur excessive du circuit mène a des plateaux stériles, il vas soit falloir changer de molécule ou la pool d'opérateur. 
+            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}
+            Le circuit paramétré (ansatz) pourrait ne pas contenir l'état fondamental, en raison d'une
+            rigidité structurelle.
 
-Si l'ansatz est mal choisie et ne contient pas l'état fondamental, il faut soit changer de molécule ou tenter de changer la pool d'opérateur. 
-Puisque l'ansatz est construit dynamiquement on n'a pas vraiment d'autre choix.   
+            \textit{Mitigation :} changer de molécule ou modifier le bassin d'opérateurs. Puisque l'ansatz
+            est construit dynamiquement, ce sont les seuls leviers disponibles.
+        \end{enumerate}
 
- 
+    \subsection{Risques de gestion de projet}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}
+            Le plus grand risque de gestion est de ne pas prévoir la surcharge de travail de la fin de session.
 
-finalement dans le cas où nos codes serait incompatibles il faudrait comparer nos fonction et restructurer le code pour s'assurer que tous marche ou péventivement juste bien annotter les entrés, sortie et fonctionement de chaque fonction.
+            \textit{Mitigation préventive :} prendre de l'avance sur l'échéancier et se familiariser avec
+            le travail des autres membres.
+
+            \textit{Mitigation corrective :} retirer certaines fonctionnalités moins essentielles et consacrer
+            davantage de temps à ce cours, au détriment des parties moins essentielles des autres cours.
+            On suppose ici que l'équipe a déjà investi du temps libre supplémentaire.
+        \end{enumerate}
+
+    \subsection{Risques externes}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Indisponibilité d'un membre.} \evaluation{2}{3}
+            Un membre de l'équipe pourrait devenir indisponible.
+
+            \textit{Mitigation :} mêmes mesures que pour R5 ; se familiariser avec le travail des autres
+            permet à un membre de reprendre les tâches d'un collègue absent.
+        \end{enumerate}
+
+    \subsection{Risques organisationnels}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}
+            Des modules développés séparément pourraient ne pas fonctionner ensemble. Par exemple, la génération
+            de l'hamiltonien et la construction de l'ansatz, développées par deux personnes différentes,
+            pourraient être incompatibles une fois combinées.
+
+            \textit{Mitigation préventive :} bien documenter les entrées, les sorties et le fonctionnement
+            de chaque fonction.
+
+            \textit{Mitigation corrective :} comparer les fonctions et restructurer le code afin que
+            l'ensemble fonctionne.
+        \end{enumerate}
