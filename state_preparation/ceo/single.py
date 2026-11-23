@@ -4,8 +4,8 @@ from qiskit.circuit.library import PauliEvolutionGate
 
 
 from .base_block import BaseSupportBlock
-from .ceo_gates import make_parameter
 from ..operators.qubit_excitation import simple_qubit_excitation_operator
+from ..utils import make_parameter
 
 
 class SingleExcitationSupportBlock(BaseSupportBlock):

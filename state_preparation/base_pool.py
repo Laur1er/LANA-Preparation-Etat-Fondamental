@@ -6,12 +6,13 @@ from qiskit.quantum_info import SparsePauliOp
 
 
 class BasePool(ABC):
-    pass
 
+    @abstractmethod
     def get_commutators(self) -> list[SparsePauliOp]:
-        pass
+        raise NotImplementedError("Method hasn't been implemented yet")
 
+    @abstractmethod
     def improve_ansatz(
         self, ansatz: QuantumCircuit, energie_gradients: np.ndarray
     ) -> tuple[QuantumCircuit, int]:
-        pass
+        raise NotImplementedError("Method hasn't been implemented yet")

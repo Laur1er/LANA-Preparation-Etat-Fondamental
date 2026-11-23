@@ -3,7 +3,7 @@ import numpy as np
 
 from qiskit.quantum_info import SparsePauliOp
 
-from state_preparation.ceo_adapt import ground_state_with_CEO_ADAPT_VQE
+from state_preparation.adapt_vqe import ADAPT_VQE
 
 
 # Ici, on devrai mettre des hamiltoniens.

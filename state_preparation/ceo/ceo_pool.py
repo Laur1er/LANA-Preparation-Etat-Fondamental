@@ -8,10 +8,10 @@ from qiskit import QuantumCircuit
 from ..base_pool import BasePool
 
 # Importation des Opérateurs du Pool
-from .base_block import BaseSupportOp
-from .single import SingleSupportOp
-from .double_diff_spin import DoubleDifferentSpinSupportOp
-from .double_same_spin import DoubleSameSpinSupportOp
+from .base_block import BaseSupportBlock
+from .single import SingleExcitationSupportBlock
+from .double_diff_spin import DoubleExcitationDifferentSpinSupportBlock
+from .double_same_spin import DoubleExcitationSameSpinSupportBlock
 
 
 class CEOPool(BasePool):
@@ -19,7 +19,7 @@ class CEOPool(BasePool):
 
     # Attributs
     commutators: list[SparsePauliOp]
-    operators: list[BaseSupportOp]
+    operators: list[BaseSupportBlock]
     nb_params: int
 
     def __init__(self, hamiltonian: SparsePauliOp):
@@ -47,7 +47,7 @@ class CEOPool(BasePool):
         for support in combinations(up, 2):
 
             # Creation du block operator
-            block_op = SingleSupportOp(support, num_qubit)
+            block_op = SingleExcitationSupportBlock(support, num_qubit)
             self.operators.append(block_op)
 
             # Calcul du commutateur, seulement 1 seuls qes
@@ -60,7 +60,7 @@ class CEOPool(BasePool):
         for support in combinations(down, 2):
 
             # Creation du block operator
-            block_op = SingleSupportOp(support, num_qubit)
+            block_op = SingleExcitationSupportBlock(support, num_qubit)
             self.operators.append(block_op)
 
             # Calcul du commutateur, seulement 1 seul qes
@@ -77,7 +77,7 @@ class CEOPool(BasePool):
             )
         ]
         for support in supports:
-            block_op = DoubleDifferentSpinSupportOp(support, num_qubit)
+            block_op = DoubleExcitationDifferentSpinSupportBlock(support, num_qubit)
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 2.
@@ -88,7 +88,7 @@ class CEOPool(BasePool):
 
         # Operateurs d'excitation double pour support de même spin up.
         for support in combinations(up, 4):
-            block_op = DoubleSameSpinSupportOp(support, num_qubit)
+            block_op = DoubleExcitationSameSpinSupportBlock(support, num_qubit)
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 3.
@@ -98,7 +98,7 @@ class CEOPool(BasePool):
 
         # Operateurs d'excitation double pour support de même spin DOWN.
         for support in combinations(down, 4):
-            block_op = DoubleSameSpinSupportOp(support, num_qubit)
+            block_op = DoubleExcitationSameSpinSupportBlock(support, num_qubit)
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 3.
@@ -116,10 +116,6 @@ class CEOPool(BasePool):
         On choisit le support avec l'OVP-CEO qui a le plus grand gradient.
         Comme gradients est la liste des valeurs moyennes de QE, on doit retrouver
         quels QE appartient à quel BaseSupportOp.
-
-        Comme commutators contient 3 opérateurs par BaseSupportOp, mais que certain n'ont
-        pas 3 QE sur leur support alors on y a attribué des opérateurs nuls, alors on doit
-        trouver les deux QE avec le plus grand gradient afin d'avoir
 
         Returns:
             L'ansatz modifié et le nombre de paramètres ajoutés.
