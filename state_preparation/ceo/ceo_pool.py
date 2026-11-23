@@ -21,6 +21,7 @@ class CEOPool(BasePool):
     commutators: list[SparsePauliOp]
     operators: list[BaseSupportBlock]
     nb_params: int
+    num_qubits: int
 
     def __init__(self, hamiltonian: SparsePauliOp):
         """
@@ -36,18 +37,18 @@ class CEOPool(BasePool):
         Construction du pool d'opérateurs consitué de BaseSupportOp, les opérateurs d'excitations
         de qubits agissant sur le même support.
         """
-        num_qubit = hamiltonian.num_qubits
+        self.num_qubits = hamiltonian.num_qubits
 
-        up = range(0, num_qubit, 2)
-        down = range(1, num_qubit, 2)
+        up = range(0, self.num_qubits, 2)
+        down = range(1, self.num_qubits, 2)
 
-        null_operator = SparsePauliOp(["I" * num_qubit], [0j])
+        null_operator = SparsePauliOp(["I" * self.num_qubits], [0j])
 
-        # Opérateurs excitation pour spin-orbitales up
+        # Opérateurs excitation simple pour spin-orbitales up
         for support in combinations(up, 2):
 
             # Creation du block operator
-            block_op = SingleExcitationSupportBlock(support, num_qubit)
+            block_op = SingleExcitationSupportBlock(support, self.num_qubits)
             self.operators.append(block_op)
 
             # Calcul du commutateur, seulement 1 seuls qes
@@ -60,7 +61,7 @@ class CEOPool(BasePool):
         for support in combinations(down, 2):
 
             # Creation du block operator
-            block_op = SingleExcitationSupportBlock(support, num_qubit)
+            block_op = SingleExcitationSupportBlock(support, self.num_qubits)
             self.operators.append(block_op)
 
             # Calcul du commutateur, seulement 1 seul qes
@@ -77,7 +78,9 @@ class CEOPool(BasePool):
             )
         ]
         for support in supports:
-            block_op = DoubleExcitationDifferentSpinSupportBlock(support, num_qubit)
+            block_op = DoubleExcitationDifferentSpinSupportBlock(
+                support, self.num_qubits
+            )
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 2.
@@ -88,7 +91,7 @@ class CEOPool(BasePool):
 
         # Operateurs d'excitation double pour support de même spin up.
         for support in combinations(up, 4):
-            block_op = DoubleExcitationSameSpinSupportBlock(support, num_qubit)
+            block_op = DoubleExcitationSameSpinSupportBlock(support, self.num_qubits)
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 3.
@@ -98,7 +101,7 @@ class CEOPool(BasePool):
 
         # Operateurs d'excitation double pour support de même spin DOWN.
         for support in combinations(down, 4):
-            block_op = DoubleExcitationSameSpinSupportBlock(support, num_qubit)
+            block_op = DoubleExcitationSameSpinSupportBlock(support, self.num_qubits)
             self.operators.append(block_op)
 
             # Ajout des commutateurs, devrait en avoir 3.
@@ -128,7 +131,10 @@ class CEOPool(BasePool):
         operator = self.operators[support_ix]
 
         new_ansatz, nb_added = operator.improve_ansatz(
-            ansatz, gradients[support_ix][: len(operator.qes)], self.nb_params
+            ansatz,
+            gradients[support_ix][: len(operator.qes)],
+            self.nb_params,
+            self.num_qubits,
         )
         self.nb_params += nb_added
         return new_ansatz, nb_added

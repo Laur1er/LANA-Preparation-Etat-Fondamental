@@ -21,21 +21,26 @@ class BaseSupportBlock(ABC):
 
     support: tuple[int, ...]
     qes: list[SparsePauliOp]
+    num_qubits: int
 
-    def __init__(self, support: tuple[int, ...]):
+    def __init__(self, support: tuple[int, ...], num_qubits: int):
         """
         Constructeur basique, le support est l'élément central de l'objet.
         """
         self.support = support
+        self.num_qubits = num_qubits
         self.qes = [
-            SparsePauliOp(["I"], [0]),
-            SparsePauliOp(["I"], [0]),
-            SparsePauliOp(["I"], [0]),
+            SparsePauliOp(["I" * num_qubits], [0]),
+            SparsePauliOp(["I" * num_qubits], [0]),
+            SparsePauliOp(["I" * num_qubits], [0]),
         ]
 
     @abstractmethod
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+        self,
+        ansatz: QuantumCircuit,
+        gradients: list[float],
+        param_ix: int,
     ) -> tuple[QuantumCircuit, int]:
         """
         Améliore l'ansatz selon les règles de CEO-ADAPT-VQE grâce aux
