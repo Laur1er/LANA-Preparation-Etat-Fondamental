@@ -4,17 +4,18 @@ from itertools import product, combinations
 from qiskit.quantum_info import SparsePauliOp
 from qiskit import QuantumCircuit
 
-# Importation internes
-from .support_block import (
-    BaseSupportOp,
-    SingleSupportOp,
-    DoubleSameSpinSupportOp,
-    DoubleDifferentSpinSupportOp,
-)
+# Importation Pool
+from ..base_pool import BasePool
+
+# Importation des Opérateurs du Pool
+from .base_block import BaseSupportOp
+from .single import SingleSupportOp
+from .double_diff_spin import DoubleDifferentSpinSupportOp
+from .double_same_spin import DoubleSameSpinSupportOp
 
 
-class CEOPool:
-    """Pool object for the CEO-ADAPT-VQE protocol."""
+class CEOPool(BasePool):
+    """L'objet pool de l'algorithme CEO-ADAPT-VQE."""
 
     # Attributs
     commutators: list[SparsePauliOp]
@@ -23,7 +24,7 @@ class CEOPool:
 
     def __init__(self, hamiltonian: SparsePauliOp):
         """
-        Build the list of BaseSupportOp
+        Instanciation de l'objet Pool nécéssaire au CEO-ADAPT-VQE.
         """
         self.nb_params = 0
         self.operators = []
@@ -31,6 +32,10 @@ class CEOPool:
         self._construct_pool(hamiltonian)
 
     def _construct_pool(self, hamiltonian: SparsePauliOp):
+        """
+        Construction du pool d'opérateurs consitué de BaseSupportOp, les opérateurs d'excitations
+        de qubits agissant sur le même support.
+        """
         num_qubit = hamiltonian.num_qubits
 
         up = range(0, num_qubit, 2)
@@ -106,19 +111,28 @@ class CEOPool:
 
     def improve_ansatz(
         self, ansatz: QuantumCircuit, gradients: list[float]
-    ) -> QuantumCircuit:
-        gradients = np.asarray(gradients).reshape(-1, 3)
+    ) -> tuple[QuantumCircuit, int]:
+        """
+        On choisit le support avec l'OVP-CEO qui a le plus grand gradient.
+        Comme gradients est la liste des valeurs moyennes de QE, on doit retrouver
+        quels QE appartient à quel BaseSupportOp.
 
-        # Ici, je devrais seulement trouver la sommes des deux plus grands gradients.
-        gradients_support = np.sum(np.abs(gradients), axis=1) - np.min(
-            np.abs(gradients), axis=1
-        )
+        Comme commutators contient 3 opérateurs par BaseSupportOp, mais que certain n'ont
+        pas 3 QE sur leur support alors on y a attribué des opérateurs nuls, alors on doit
+        trouver les deux QE avec le plus grand gradient afin d'avoir
+
+        Returns:
+            L'ansatz modifié et le nombre de paramètres ajoutés.
+        """
+        gradients = np.asarray(gradients).reshape(-1, 3)
+        abs_gradients = np.sort(np.abs(gradients), axis=1)
+        gradients_support = abs_gradients[:, -1] + abs_gradients[:, -2]
 
         support_ix = int(np.argmax(gradients_support))
+        operator = self.operators[support_ix]
 
-        # Ici, on pourrait appliquer tetris.
-        new_ansatz = self.operators[support_ix].improve_ansatz(
-            ansatz, gradients[support_ix], self.nb_params
+        new_ansatz, nb_added = operator.improve_ansatz(
+            ansatz, gradients[support_ix][: len(operator.qes)], self.nb_params
         )
-        self.nb_params += 1
-        return new_ansatz
+        self.nb_params += nb_added
+        return new_ansatz, nb_added

@@ -2,7 +2,7 @@ import pytest
 
 import numpy as np
 
-from state_preparation.qubit_excitation import qubit_annihilation
+from state_preparation.operators.qubit_annihilation import qubit_annihilation
 
 
 def test_qubit_annihilation_operators():
