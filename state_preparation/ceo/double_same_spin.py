@@ -40,7 +40,7 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
         ), "Nécessite 4 éléments dans le support pour un DoubleExcitationSameSpinSupportBlock."
 
         super().__init__(support, num_qubits)
-        self.qes = self._build_qes(support, self.num_qubits)
+        self.qes = self._build_qes(support)
 
     def _build_qes(self, support: tuple[int, ...]) -> list[SparsePauliOp]:
         """
@@ -60,39 +60,40 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
         param_ix: int,
     ) -> tuple[QuantumCircuit, int]:
         """
+        Ajoute un CEO à l'ansatz selon les gradients des 3 QEs du support:
+
+            - Un seul QE avec un gradient non-nul: OVP-CEO (1 paramètre, 9 CNOTs).
+            - Plusieurs QEs avec un gradient non-nul: MVP-CEO avec un paramètre
+              par QE non-nul (2 ou 3 paramètres, 13 CNOTs).
+
         Retourne l'ansatz modifié et le nombre de paramètres ajoutés.
         """
-        source_orbs = [
-            [self.support[0], self.support[1]],
-            [self.support[0], self.support[3]],
-            [self.support[0], self.support[2]],
-        ]
-        target_orbs = [
-            [self.support[2], self.support[3]],
-            [self.support[1], self.support[2]],
-            [self.support[1], self.support[3]],
-        ]
+        s = self.support
 
-        # Si un seul QE est non-nul, ajouter le OVP-CEO max.
-        if len(np.nonzero(np.asarray(gradients))) == 1:
-            param = make_parameter(param_ix)
+        source_orbs = [[s[0], s[1]], [s[0], s[2]], [s[0], s[3]]]
+        target_orbs = [[s[2], s[3]], [s[1], s[3]], [s[1], s[2]]]
 
-            sign = "diff" if gradients[0] * gradients[1] < 0 else "sum"
-            ansatz.compose(
-                ovp_ceo_circuit(source_orbs, target_orbs, param, self.num_qubits, sign),
-                inplace=True,
+        active = [i for i, g in enumerate(gradients) if not np.isclose(g, 0.0)]
+
+        if len(active) <= 1:
+            i = active[0] if active else 0
+            j = (i + 1) % 3
+            params = [make_parameter(param_ix)]
+            circuit = ovp_ceo_circuit(
+                [source_orbs[i], source_orbs[j]],
+                [target_orbs[i], target_orbs[j]],
+                params[0],
+                self.num_qubits,
+                "sum",
             )
-            return ansatz, 1
-
-        # Sinon, on ajoute un MVP avec deux paramètres
         else:
-            params = [
-                make_parameter(param_ix),
-                make_parameter(param_ix + 1),
-                make_parameter(param_ix + 1),
-            ]
-            ansatz.compose(
-                mvp_ceo_circuit(source_orbs, target_orbs, params, self.num_qubits),
-                inplace=True,
+            params = [make_parameter(param_ix + k) for k in range(len(active))]
+            circuit = mvp_ceo_circuit(
+                [source_orbs[i] for i in active],
+                [target_orbs[i] for i in active],
+                params,
+                self.num_qubits,
             )
-            return ansatz, 2
+
+        ansatz.compose(circuit, inplace=True)
+        return ansatz, len(params)

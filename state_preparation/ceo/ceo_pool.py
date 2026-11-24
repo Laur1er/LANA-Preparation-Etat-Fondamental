@@ -134,7 +134,6 @@ class CEOPool(BasePool):
             ansatz,
             gradients[support_ix][: len(operator.qes)],
             self.nb_params,
-            self.num_qubits,
         )
         self.nb_params += nb_added
         return new_ansatz, nb_added
