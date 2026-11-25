@@ -1,0 +1,43 @@
+% Responsable : Laurier
+\section{Implémentation et cas d'usage : itération 2}
+La deuxième partie du projet consiste à implémenter la méthode choisie et à définir clairement le cas d'usage.
+Cette partie devrait durer 2 semaines, soit du 2 novembre au 16 novembre.
+
+    \subsection{Rôles}
+    L'affectation des rôles peut être modifiée en tout temps.
+    \begin{itemize}
+        \item Product Owner: Laurier Perron
+        \item Scrum Master: Amarey Hajouji Idrissi Rios
+        \item Développeurs: Anthony Dubeau et Nathan Gingras
+    \end{itemize}
+
+    \subsection{Tâches}
+    Cette section fait l'ébauche des tâches à effectuer pour l'itération 2. Elle peut comprendre des user stories
+    ou bien des exigences. Chaque tâche est accompagnée d'un pointage (pts), d'un identifiant (ID) et d'un statut.
+
+        % \tache{pts}{ID}{Titre}{Description}{Critère d'acceptation}{Priorité}{Statut}
+        \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
+        {\footnotesize
+        \renewcommand{\arraystretch}{1.25}
+        \begin{xltabular}{\textwidth}{@{}c l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
+            \toprule
+            \textbf{Pts} & \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
+            \midrule
+            \endhead
+
+                \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{En cours}
+                \tache{5}{SF-2}{Contraintes d'implémentation}{Construire l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner.}{H$_2$ en STO-3G : 4~qubits, hamiltonien hermitien, plus petite valeur propre égale à l'énergie FCI de PySCF à $\epsilon$~Ha près.}{Haute}{En cours}
+                \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Moyenne}{En cours}
+                \tache{10}{SF-4}{Algorithme}{Implémenter CEO-ADAPT-VQE : une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne le circuit et l'énergie de l'état fondamental.}{Pour H$_2$ en STO-3G, \textit{CEO\_ADAPT} converge vers l'énergie FCI de PySCF à $\epsilon$~Ha près et le circuit retourné prépare un état dont l'énergie mesurée correspond à l'énergie retournée.}{Haute}{En cours}
+                \tache{5}{US-08}{Justification du cas d'usage}{Justifier le cas d'usage, le système simplifié et le protocole d'évaluation.}{Le projet apporte une méthode plus efficace ou une solution nouvelle ; le problème simplifié n'est pas trivial.}{Moyenne}{En cours}
+                \tache{4}{US-12}{Compréhension initiale}{En tant que développeur, je veux comprendre l'algorithme CEO-ADAPT-VQE afin de pouvoir l'implémenter.}{Chaque développeur peut expliquer les étapes de l'algorithme à l'équipe.}{Haute}{En cours}
+                \tache{6}{US-13}{Modulation}{En tant que développeur, je veux que le code soit bien séparé en modules afin que chaque étape puisse être développée et testée indépendamment.}{Chaque module s'importe et fonctionne seul ; des tests unitaires le vérifient.}{Haute}{En cours}
+                \tache{3}{US-14}{VQE solver}{En tant que développeur, je veux un solveur VQE afin d'optimiser les paramètres d'un ansatz donné.}{Pour un ansatz fixé, le solveur retourne les paramètres optimaux et l'énergie associée.}{Haute}{En cours}
+                \tache{1}{US-15}{Opérateurs}{En tant que développeur, je veux les opérateurs de création et d'annihilation qubit ainsi que les excitations qubit afin de construire le bassin d'opérateurs.}{Les opérateurs sont construits et vérifiés par des tests unitaires.}{Moyenne}{En cours}
+                \tache{8}{US-16}{Pool}{En tant que développeur, je veux relier les opérateurs au bassin (\textit{pool}) d'opérateurs afin que l'algorithme puisse y choisir les opérateurs à ajouter.}{Le bassin est généré à partir des opérateurs et utilisable par le pipeline CEO-ADAPT.}{Haute}{En cours}
+                \tache{3}{US-17}{Mesures}{En tant que développeur, je veux regrouper tout ce qui touche à la simulation et aux mesures afin d'évaluer l'énergie et les gradients.}{Les valeurs mesurées sur simulateur correspondent aux valeurs exactes à la précision statistique près.}{Moyenne}{En cours}
+                \tache{9}{US-18}{CEO-ADAPT}{En tant que développeur, je veux le pipeline complet de CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien.}{Le pipeline s'exécute de bout en bout sur H$_2$ et satisfait le critère de SF-4.}{Haute}{En cours}
+                \tache{1}{US-19}{Ansatz}{En tant que développeur, je veux améliorer la construction de l'ansatz afin de réduire le coût des circuits.}{L'ansatz amélioré réduit la profondeur ou le nombre de CNOT sans perte de précision.}{Basse}{En cours}
+            \bottomrule
+        \end{xltabular}
+        }
