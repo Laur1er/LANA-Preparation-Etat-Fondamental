@@ -2,15 +2,17 @@ import pytest
 import numpy as np
 
 from qiskit.quantum_info import SparsePauliOp
+from qiskit.primitives import StatevectorEstimator
 
-from state_preparation.adapt_vqe import ADAPT_VQE
+from state_preparation import ADAPT_VQE
+from state_preparation.ceo import CEOPool
 
 
 # Ici, on devrai mettre des hamiltoniens.
 @pytest.mark.parametrize(
-    "hamiltonian",
+    ["hamiltonian", "num_electrons"],
     [
-        (
+        [
             SparsePauliOp(
                 [
                     "IIII",
@@ -48,20 +50,23 @@ from state_preparation.adapt_vqe import ADAPT_VQE
                 ],
             ),
             2,
-        )
+        ]
     ],
 )
-def test_with_h2(hamiltonian: tuple[SparsePauliOp, int]):
+def test_with_h2(hamiltonian: SparsePauliOp, num_electrons: int):
     "Compare the ground energie obtained with CEO-ADAPT-VQE with the real value using diagonalisation."
 
-    # On ne cherche pas l'état fondamental du Hamiltonien, mais l'état fondamental avec num_electrons.
-    hamiltonian, num_electrons = hamiltonian
-    idx = [
+    # On ne cherche pas l'état fondamental du Hamiltonien, mais l'état fondamental avec le bon nombre d'électrons.
+    ix = [
         i
         for i in range(2**hamiltonian.num_qubits)
         if bin(i).count("1") == num_electrons
     ]
-    e_exact = np.linalg.eigvalsh(hamiltonian.to_matrix()[np.ix_(idx, idx)])[0]
-    _, _, energie = ground_state_with_CEO_ADAPT_VQE(hamiltonian, num_electrons)
+    e_exact = np.linalg.eigvalsh(hamiltonian.to_matrix()[np.ix_(ix, ix)])[0]
+
+    # Maintenant utilise l'algo.
+    quantum_estimator = StatevectorEstimator()
+    adapt = ADAPT_VQE(hamiltonian, num_electrons, CEOPool)
+    _, _, energie = adapt.run(quantum_estimator)
 
     assert np.allclose(e_exact, energie)

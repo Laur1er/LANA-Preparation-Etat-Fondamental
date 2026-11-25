@@ -4,11 +4,7 @@ from qiskit.quantum_info import SparsePauliOp
 from qiskit.circuit import QuantumCircuit
 
 from .base_block import BaseSupportBlock
-from ..operators.qubit_excitation import (
-    double_qubit_excitation_operator_01_23,
-    double_qubit_excitation_operator_02_13,
-    double_qubit_excitation_operator_03_21,
-)
+from ..operators.qubit_excitation import double_qubit_excitation_operator
 from .ceo_gates import ovp_ceo_circuit, mvp_ceo_circuit
 from ..utils import make_parameter
 
@@ -47,11 +43,15 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
         Contructs the 3 double qubit excitation operators for a support of same sign spin-orbitals.
         """
 
-        qe_01_23 = double_qubit_excitation_operator_01_23(support, self.num_qubits)
-        qe_02_13 = double_qubit_excitation_operator_02_13(support, self.num_qubits)
-        qe_03_12 = double_qubit_excitation_operator_03_21(support, self.num_qubits)
+        qe_01_23 = double_qubit_excitation_operator(support, self.num_qubits)
 
-        return [qe_01_23, qe_02_13, qe_03_12]
+        other_support = [support[0], support[3], support[2], support[1]]
+        qe_03_21 = double_qubit_excitation_operator(other_support, self.num_qubits)
+
+        other_support = [support[0], support[2], support[1], support[3]]
+        qe_02_13 = double_qubit_excitation_operator(other_support, self.num_qubits)
+
+        return [qe_01_23, qe_02_13, qe_03_21]
 
     def improve_ansatz(
         self,

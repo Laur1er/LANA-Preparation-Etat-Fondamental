@@ -6,8 +6,7 @@ from qiskit.circuit import QuantumCircuit
 from .base_block import BaseSupportBlock
 from ..utils import make_parameter
 from ..operators.qubit_excitation import (
-    double_qubit_excitation_operator_01_23,
-    double_qubit_excitation_operator_03_21,
+    double_qubit_excitation_operator,
 )
 
 from .ceo_gates import ovp_ceo_circuit, mvp_ceo_circuit
@@ -32,16 +31,18 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
         ), "Nécessite 4 éléments dans le support pour un DoubleExcitationDifferentSpinSupportBlock."
 
         super().__init__(support, num_qubits)
-        self.qes = self._build_qes(support, self.num_qubits)
+        self.qes = self._build_qes(support)
 
     def _build_qes(self, support: tuple[int, ...]) -> list[SparsePauliOp]:
         """
         Construit les deux opérateurs d'excitation qui conservent le spin total.
         """
-        qe_01_23 = double_qubit_excitation_operator_01_23(support, self.num_qubits)
-        qe_03_12 = double_qubit_excitation_operator_03_21(support, self.num_qubits)
+        qe_01_23 = double_qubit_excitation_operator(support, self.num_qubits)
 
-        return [qe_01_23, qe_03_12]
+        support = [support[0], support[3], support[2], support[1]]
+        qe_03_21 = double_qubit_excitation_operator(support, self.num_qubits)
+
+        return [qe_01_23, qe_03_21]
 
     def improve_ansatz(
         self,
@@ -62,7 +63,7 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
         ]
 
         # Si un seul QE est non-nul, ajouter le OVP-CEO max.
-        if len(np.count_nonzero(np.asarray(gradients))) == 1:
+        if np.count_nonzero(np.asarray(gradients)) == 1:
             param = make_parameter(param_ix)
             sign = "diff" if gradients[0] * gradients[1] < 0 else "sum"
             ansatz.compose(

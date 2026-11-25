@@ -27,7 +27,7 @@ class ADAPT_VQE:
         hamiltonian: SparsePauliOp,
         num_electron: int,
         pool_class: Type[BasePool],
-        output_dir: str,
+        output_dir: str | None = None,
         max_iter: int = 50,
         threshold: float = 1e-4,
     ):

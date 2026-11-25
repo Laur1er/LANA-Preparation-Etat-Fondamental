@@ -31,7 +31,7 @@ class SingleExcitationSupportBlock(BaseSupportBlock):
             len(support) == 2
         ), "Nécessite 2 éléments dans le support pour un SingleExcitationSupportBlock."
 
-        super().__init__(support)
+        super().__init__(support, num_qubit)
         self.qes[0] = simple_qubit_excitation_operator(support, num_qubit)
 
     def improve_ansatz(

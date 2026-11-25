@@ -21,7 +21,7 @@ import numpy as np
 
 from qiskit.circuit import QuantumCircuit, Parameter, ParameterExpression
 
-from ..operators.qubit_excitation import double_qubit_excitation_operator_01_23
+from ..operators.qubit_excitation import double_qubit_excitation_operator
 
 ParamLike = Union[Parameter, ParameterExpression, float]
 
@@ -203,7 +203,7 @@ def _mvp_signs(
         local[target[0]],
         local[target[1]],
     )
-    op = double_qubit_excitation_operator_01_23(local_support, 4).simplify()
+    op = double_qubit_excitation_operator(local_support, 4).simplify()
 
     # Qiskit: le label est little-endian, le caractère k de nos chaînes agit sur le qubit local k.
     coeffs = {label[::-1]: coeff for label, coeff in op.to_list()}
