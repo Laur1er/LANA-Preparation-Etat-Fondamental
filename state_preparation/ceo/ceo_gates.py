@@ -1,5 +1,5 @@
 """
-Ici, j'ai fait affaire avec Claude pour l'instant.
+Ici, j'ai fait affaire avec Claude pour l'instant en attendant de comprendre les code de grey.
 
 Ce fichier contient les circuits minimaux en CNOT pour l'exponentiation des CEOs (OVP et MVP).
 Les circuits proviennent de https://github.com/mafaldaramoa/ceo-adapt-vqe, le projet du papier original,
