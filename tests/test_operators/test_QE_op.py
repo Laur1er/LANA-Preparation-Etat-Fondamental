@@ -11,8 +11,9 @@ from state_preparation import (
     ["support", "num_qubits"], [[(0, 1), 2], [(3, 4), 6], [(4, 5), 7], [(0, 1), 4]]
 )
 def test_single_qe_op(support, num_qubits):
-    """Test donc je suis assez fier. Je sais que j'aurai pu utiliser les chaînes de Paulis, mais c'est beaucoup plus hot comme ça."""
-
+    """Un test dont je suis assez fier. Je compare les qe avec leur représentation en somme
+    de projecteurs. Je sais que j'aurai pu utiliser les chaînes de Paulis, mais c'est beaucoup plus
+    hot comme ça."""
     exp = np.zeros((2**num_qubits, 2**num_qubits), dtype=np.complex128)
 
     bina = np.array(
@@ -43,7 +44,9 @@ def test_single_qe_op(support, num_qubits):
     [[(0, 1, 2, 3), 4], [(1, 2, 3, 4), 6], [(4, 5, 0, 1), 7], [(4, 0, 3, 1), 5]],
 )
 def test_double_qe_op(support, num_qubits):
-    """Encore un test dont je suis assez fier. Je sais que j'aurai pu utiliser les chaînes de Paulis, mais c'est beaucoup plus hot comme ça."""
+    """Encore un test dont je suis assez fier. Je compare les qe avec leur représentation en somme
+    de projecteurs. Je sais que j'aurai pu utiliser les chaînes de Paulis, mais c'est beaucoup plus
+    hot comme ça."""
     exp = np.zeros((2**num_qubits, 2**num_qubits), dtype=np.complex128)
 
     states = np.array(
@@ -74,5 +77,4 @@ def test_double_qe_op(support, num_qubits):
     exp[ix_final_state, ix_init_state] += 1
 
     qe = double_qubit_excitation_operator(support, num_qubits)
-    breakpoint()
     assert np.all(qe.to_matrix() == exp)

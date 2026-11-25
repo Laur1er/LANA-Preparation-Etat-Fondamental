@@ -23,7 +23,7 @@ class SingleExcitationSupportBlock(BaseSupportBlock):
 
     """
 
-    def __init__(self, support: tuple[int, ...], num_qubit: int):
+    def __init__(self, support: tuple[int, ...], num_qubits: int):
         """
         Constructeur pour le SingleExcitationSupportBlock.
         """
@@ -31,8 +31,8 @@ class SingleExcitationSupportBlock(BaseSupportBlock):
             len(support) == 2
         ), "Nécessite 2 éléments dans le support pour un SingleExcitationSupportBlock."
 
-        super().__init__(support, num_qubit)
-        self.qes[0] = simple_qubit_excitation_operator(support, num_qubit)
+        super().__init__(support, num_qubits)
+        self.qes[0] = simple_qubit_excitation_operator(support, num_qubits)
 
     def improve_ansatz(
         self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
@@ -42,5 +42,5 @@ class SingleExcitationSupportBlock(BaseSupportBlock):
         """
         theta = make_parameter(param_ix)
         gate = PauliEvolutionGate((1j * self.qes[0]).simplify(), time=theta)
-        ansatz.append(gate, list(self.support))
+        ansatz.compose(gate, inplace=True)
         return ansatz, 1

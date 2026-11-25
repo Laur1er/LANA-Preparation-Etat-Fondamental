@@ -4,7 +4,7 @@ from .qubit_annihilation import qubit_annihilation
 
 
 def simple_qubit_excitation_operator(
-    support: tuple[int, ...], num_qubit: int
+    support: tuple[int, ...], num_qubits: int
 ) -> SparsePauliOp:
     """
     Construit l'opérateur d'excitation de qubit simple T_{a->b} où a est
@@ -14,8 +14,8 @@ def simple_qubit_excitation_operator(
         len(support) == 2
     ), "Une excitation simple nécessite 2 éléments dans le support."
 
-    Q_0 = qubit_annihilation(support[0], num_qubit)
-    Qt_1 = qubit_annihilation(support[1], num_qubit).adjoint()
+    Q_0 = qubit_annihilation(support[0], num_qubits)
+    Qt_1 = qubit_annihilation(support[1], num_qubits).adjoint()
 
     generator = Qt_1 @ Q_0
     qe = generator - generator.adjoint()
@@ -24,7 +24,7 @@ def simple_qubit_excitation_operator(
 
 
 def double_qubit_excitation_operator(
-    support: tuple[int, ...], num_qubit: int
+    support: tuple[int, ...], num_qubits: int
 ) -> SparsePauliOp:
     """
     Construit l'opérateur d'excitation de qubit double T_{ab->cd}
@@ -36,10 +36,10 @@ def double_qubit_excitation_operator(
         len(set(support)) == 4
     ), "Une excitation double nécessite 4 éléments dans le support, et aucun doublon."
 
-    Q_a = qubit_annihilation(support[0], num_qubit)
-    Q_b = qubit_annihilation(support[1], num_qubit)
-    Qt_c = qubit_annihilation(support[2], num_qubit).adjoint()
-    Qt_d = qubit_annihilation(support[3], num_qubit).adjoint()
+    Q_a = qubit_annihilation(support[0], num_qubits)
+    Q_b = qubit_annihilation(support[1], num_qubits)
+    Qt_c = qubit_annihilation(support[2], num_qubits).adjoint()
+    Qt_d = qubit_annihilation(support[3], num_qubits).adjoint()
 
     generator = Q_a @ Q_b @ Qt_c @ Qt_d
     qe = generator - generator.adjoint()

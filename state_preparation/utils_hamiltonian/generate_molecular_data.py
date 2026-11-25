@@ -2,7 +2,6 @@
 from pyscf import gto, scf
 
 import numpy as np
-import os
 
 
 def create_molecule(mol: str, charge=0, basis="sto-3g") -> gto.M:
@@ -19,7 +18,7 @@ def create_molecule(mol: str, charge=0, basis="sto-3g") -> gto.M:
     return molecule
 
 
-def generate_data(molecule: gto.M) -> tuple:
+def generate_molecule_data(molecule: gto.M) -> tuple:
     """Generates nuclear energie, and the one and two body integrals for a specified molecule."""
 
     # Calcul des tenseurs en base d'orbitales atomiques
@@ -66,19 +65,3 @@ def generate_data(molecule: gto.M) -> tuple:
     two_body_mo_spin[1::2, 1::2, 1::2, 1::2] = two_body_mo
 
     return nuclear_energy, one_body_mo_spin, two_body_mo_spin
-
-
-def export(data: tuple, output_dir: str, filename) -> None:
-    """Exports data onto an .npz file."""
-
-    # Créer le dossier de sortie s'il n'existe pas
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
-
-    # Création du path
-    filepath = os.path.join(output_dir, filename)
-
-    # Sauvegarder avec open() pour garder la structure exacte
-    with open(filepath, "wb") as f:
-        for items in data:
-            np.save(f, items)

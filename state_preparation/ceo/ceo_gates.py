@@ -100,6 +100,10 @@ def _ovp_core(qc: QuantumCircuit, a: int, b: int, c: int, d: int, theta: ParamLi
 
     qc.rz(-np.pi / 2, b)
 
+    # Les rz de Qiskit (exp(-iφZ/2)) introduisent une phase globale de e^{iπ/4}: on la retire
+    # pour que le circuit soit exactement l'exponentielle de l'opérateur.
+    qc.global_phase -= np.pi / 4
+
 
 def ovp_ceo_circuit(
     source_orbs: Sequence[Sequence[int]],
@@ -187,6 +191,9 @@ def _mvp_core(
     qc.cx(a, c)
     qc.cx(a, d)
     qc.rz(np.pi / 2, c)
+
+    # Même correction de phase globale que pour _ovp_core.
+    qc.global_phase -= np.pi / 4
 
 
 def _mvp_signs(
