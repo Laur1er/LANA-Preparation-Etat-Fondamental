@@ -1,12 +1,50 @@
 % Responsable : Amarey
 \section{Risques}
+\section{Risques thecniques}
 \itemize{}
-\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la surcharge de la fin de session.
-\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou Les circuits utilisés soient trop profond pour simuler sur un ordi classique. 
-\item les mesures manqueraient de cohérence sur un ordinateur quantique.
-\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
+\item Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres, qui est un risque peu probable, et la surcharge de la fin de session, qui est à probabilité très élevés, car il est inévitable que l'on a d'autre travaux à remettre.
+\item D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits ou les circuits utilisés soient trop profonds pour simuler sur un ordi classique. Étant donné que la molécule que l'on simule n'est pas trop grande et que la méthode choisi utilise moins de portes à deux qubits, il a une probabilité de réalisation faible.
+\item Le dernier risque peut mener au manque de cohérence chez les mesures sur un ordinateur quantique. La probabilité que le risque se réalise est moyenne, car le bruit est un facteur très présent dans la réalité comparer à la simulation.
+\item La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible. 
+La probabilité que le réalise soit réalisé est faible étant donné que l'algorithme que l'on implémente est conçus pour avoir moins de porte et parce le système que l'on simule n'est pas trop grand.
+\item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ou bâtit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz. Ce risque est faible parce qu'on bâtit notre ansatz de manière itérative.
+\item Il est possible qu'il y ait des incompatibilités dans le code. Ce risque est probable, car les erreurs de communications sont communes. Par exemple, si la génération du hamiltonien et la construction du Ansatz sont 
+développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
+
+
+\end{itemize}
+
+\section{Risques de gestion de projet}
+\begin{itemize}
+\item le plus grand risque de gestion qu'on n'a est celui de ne pas planifier pour la surcharge de la fin de session.
+\end{itemize}
+
+
+\section{Risques externes}
+\begin{itemize}
+\item l'indisponibiliter d'un des membres de l'équipe
+\end{itemize}
+
+
+\section{Risques organisationnels}
+\begin{itemize}
 \item Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
 \item Il est possible qu'il y ait des incompatibilités dans le code.
 Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
+\end{itemize}
 
 \section{Mitigations des risques}
+En ce qui concerne l'indisponibiliter d'un memebre et la surcharge de fin de session, nos options prévetive consite sourtous a se laisser un peu temps d'avance sur l'horaire et de se familiariser avec le travaille des autres membres. 
+En terme de mesures correctrices on peut enlever plusieur fonctionnaliter moins éssentielle et focuser un peut plus sur ce cours au détriment des autres (si li y a des parite moins essentielle dans ces cours). 
+j'assume dans ces mesures correctrices que la solution de prendre du temps de sont temps libre a déja été fait. 
+
+Dans le cas ou les ressource nécéssaire ou la profondeur du circuit sont trop grands peut changer de molucles pour simplifier le probrème afin d'avoir au moins queleque chose qui marche.
+
+Si la profondeur excessive du circuit mène a des plateaux stériles, il vas soit falloir changer de molécule ou la pool d'opérateur. 
+
+Si l'ansatz est mal choisie et ne contient pas l'état fondamental, il faut soit changer de molécule ou tenter de changer la pool d'opérateur. 
+Puisque l'ansatz est construit dynamiquement on n'a pas vraiment d'autre choix.   
+
+ 
+
+finalement dans le cas où nos codes serait incompatibles il faudrait comparer nos fonction et restructurer le code pour s'assurer que tous marche ou péventivement juste bien annotter les entrés, sortie et fonctionement de chaque fonction.
