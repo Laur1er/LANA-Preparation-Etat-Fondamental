@@ -1,10 +1,36 @@
 % Responsable : Amarey
-\subsubsection{VQE \cite{VQE}}
-De manière générale, VQE, ou le \textit{variational quantum eigensolver}, est un algorithme utilisé pour préparer l'état
-fondamental d'une molécule. Pour ce faire, l'algorithme prend comme paramètres d'entrée un hamiltonien moléculaire et
-un circuit paramétré préparant l'état de la molécule. Nous préparons un état initial, ou candidat, avec le circuit ansatz
-à l'aide de paramètres $\theta$. On cherche l'état dépendant de $\theta$, noté $\ket{\psi(\theta)}$, qui minimise la valeur moyenne de
-l'hamiltonien, soit $\bra{\psi(\theta)} H \ket{\psi(\theta)}$. L'optimisation de $\theta$ se fait par un optimiseur classique, tandis qu'un ordinateur
-quantique sert à évaluer la fonction de coût, ce qui nous permet de calculer la valeur moyenne et le gradient à chaque étape d'optimisation.
-Grâce au principe variationnel, nous savons que la valeur moyenne ne peut être que supérieure ou égale à l'énergie minimale du système, qui
-est attribuée à l'état fondamental.
+\subsection{VQE}
+    Le \textit{variational quantum eigensolver}, introduit par Alberto Peruzzo en 2014 \cite{first_vqe}, est un algorithme qui cherche à préparer
+    l'état fondamental d'un hamiltonien en utilisant le principe variationnel. Le principe variationnel stipule que lorsqu'on mesure l'énergie de notre 
+    état, elle ne peut être que supérieure ou égale à l'énergie minimale du système, qui est l'énergie de l'état fondamental:
+    \begin{equation}
+        \bra{\psi} \hat{H}_e \ket{\psi} \geq E_0
+    \end{equation}
+    Pour trouver cette énergie, on commence à un état de référence classique (souvent Hartee-Fock), puis on paramétrise notre état à l'aide un circuit paramétré: l'ansatz.
+    L'ansatz nous permet d'explorer l'espace d'Hilbert de notre état en faisant varier ses paramètres. Il existe plusieurs ansatz, inspirés ou non de la physique,
+    qui permette l'exploration de sous-espace plus propices à une meilleure configuration électronique. Parmi ceux-ci, UCCSD est l'un des plus populaire
+    puisqu'il s'inspire des excitations fermioniques \cite{uccsd}. Ensuite on utilise le principe variationnel comme fonction
+    de coût à minimiser à l'aide d'un optimisateur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparer
+    l'état fondamental \cite{VQE}:
+    \begin{algorithm}
+        \caption{Variational Quantum Eigensolver}
+        \begin{algorithmic}
+            \Function{VQE}{}
+                \State Preparer l'état de référence.
+                \State Ajouter l'ansatz, avec les paramètres nuls initiallement.
+                \While{L'énergie n'a pas convergé}
+                    \State Mesurer l'énergie du hamiltonien.
+                    \State Optimiser les paramètres avec l'optimisateur classique.
+                \EndWhile
+                \Return Le circuit optimisé.
+            \EndFunction
+        \end{algorithmic}
+    \end{algorithm}
+    \\
+    \paragraph{Avantages et limites:}
+    Malgré l'élégance de l'algorithme, certains problèmes adviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système.
+    Dans ce cas, le paysage d’optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{barren_plateaus}.
+
+
+
+

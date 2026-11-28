@@ -1,29 +1,34 @@
 % Responsable : Laurier
-\subsubsection{CEO-ADAPT-VQE \cite{CEO_ADAPT_VQE}}
-CEO-ADAPT-VQE s'inspire de QEB-ADAPT-VQE, mais utilise un \textit{pool} formé de combinaisons linéaires
-d'excitations de qubits \eqref{eq:qubit_excitation} agissant sur le même ensemble de spin-orbitales.
-Alors qu'une excitation de qubit n'échange qu'une seule paire d'états d'occupation possible, un CEO peut réaliser
-simultanément tous les échanges qui conservent le nombre de particules et le spin. Pour une excitation de qubits, on appelle support
-les spin-orbitales affectées. Dans le cas d'une double excitation, le support est formé de 4 orbitales.
-Il y en a deux pour un support de spins opposés, et trois pour un support de même spin.
-Soit $\alpha$ et $\beta$ deux valeurs de spin, des exemples de celles-ci seraient :
-\begin{equation}
-    T_{\alpha_1 \alpha_2 \rightarrow \alpha_3 \alpha_4}^{(\text{QE})}
-    \qquad
-    T_{\alpha_1 \beta_2 \rightarrow \alpha_2 \beta_1}^{(\text{QE})}
-    \qquad
-    T_{\alpha_1 \beta_1 \rightarrow \alpha_2 \beta_2}^{(\text{QE})}
-\end{equation}
-On distingue deux familles. Les MVP-CEO (\textit{Multiple Variational
-Parameters}) attribuent un paramètre indépendant à chaque excitation,
-\begin{equation}
-    \hat{T}^{\text{MVP}} = \sum_i \theta_i \hat{T}_i^{(\text{QE})},
-\end{equation}
-tandis que les OVP-CEO (\textit{One Variational Parameter}) imposent un
-paramètre commun à une paire d'excitations,
-\begin{equation}
-    \hat{T}^{\text{OVP},\pm} = \theta\left(\hat{T}_1^{(\text{QE})}
-                            \pm \hat{T}_2^{(\text{QE})}\right).
-\end{equation}
-Comme les excitations d'un même support commutent, leur évolution
-s'implémente exactement.
+\subsection{CEO-ADAPT-VQE}
+    CEO-ADAPT-VQE s'inspire de QEB-ADAPT-VQE, mais utilise un \textit{pool} formé de combinaisons linéaires
+    d'excitations de qubits \eqref{eq:qubit_excitation} agissant sur le même ensemble de spin-orbitales.
+    Alors qu'une excitation de qubit n'échange qu'une seule paire d'états d'occupation possible, un CEO peut réaliser
+    simultanément tous les échanges qui conservent le nombre de particules et le spin \cite{CEO_ADAPT_VQE}. Pour une excitation de qubits, on appelle support
+    les spin-orbitales affectées. Dans le cas d'une double excitation, le support est formé de 4 orbitales.
+    Il y en a deux pour un support de spins opposés, et trois pour un support de même spin.
+    Soit $\alpha$ et $\beta$ deux valeurs de spin, des exemples de celles-ci seraient :
+    \begin{equation}
+        T_{\alpha_1 \alpha_2 \rightarrow \alpha_3 \alpha_4}^{(\text{QE})}
+        \qquad
+        T_{\alpha_1 \beta_2 \rightarrow \alpha_2 \beta_1}^{(\text{QE})}
+        \qquad
+        T_{\alpha_1 \beta_1 \rightarrow \alpha_2 \beta_2}^{(\text{QE})}
+    \end{equation}
+    On distingue deux familles. Les MVP-CEO (\textit{Multiple Variational
+    Parameters}) attribuent un paramètre indépendant à chaque excitation,
+    \begin{equation}
+        \hat{T}^{\text{MVP}} = \sum_i \theta_i \hat{T}_i^{(\text{QE})},
+    \end{equation}
+    tandis que les OVP-CEO (\textit{One Variational Parameter}) imposent un
+    paramètre commun à une paire d'excitations,
+    \begin{equation}
+        \hat{T}^{\text{OVP},\pm} = \theta\left(\hat{T}_1^{(\text{QE})}
+                                \pm \hat{T}_2^{(\text{QE})}\right).
+    \end{equation}
+    Comme les excitations d'un même support commutent, leur évolution
+    s'implémente exactement.
+
+    \paragraph{Avantages et limites:}
+    L'avantage de cet algorithme vient de l'optimalité d'implémentation des évolutions de CEO. En effet, les ressources quantiques
+    nécéssaires sont réduite par rapport aux autres algorithmes. Cependant, l'interprétation des CEO est un petit peu plus nébuleuse.
+

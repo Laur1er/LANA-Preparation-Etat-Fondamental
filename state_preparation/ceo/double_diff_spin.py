@@ -61,7 +61,7 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
             [self.support[2], self.support[3]],
             [self.support[1], self.support[2]],
         ]
-        # Si un seul QE est non-nul, ajouter le OVP-CEO max.
+        # Si un seul QE est non-nul, ajouter le OVP-CEO max. Ici, problème.
         if np.count_nonzero(np.asarray(gradients)) == 1:
             param = make_parameter(param_ix)
             sign = "diff" if gradients[0] * gradients[1] < 0 else "sum"

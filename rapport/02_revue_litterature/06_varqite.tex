@@ -1,14 +1,14 @@
 % Responsable : Anthony
 
-\subsubsection{Évolution en temps imaginaire}
-La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentielle complexe de la solution
-de l'équation de Schrödinger en exponentielle réelle. Cette transformation est nommée \textit{rotation de Wick}. Elle change le comportement oscillatoire de l'exponentielle complexe
-en un comportement décroissant provenant de l'exponentielle réelle. Considérons un état quantique quelconque représenté dans la base propre de l'hamiltonien. Puisque l'énergie propre de l'état fondamental est la plus
-petite et qu'elle est dans l'argument de l'exponentielle réelle, l'amplitude de probabilité devant l'état propre associé décroît moins rapidement que les amplitudes devant les états propres d'énergies plus élevées.
-On obtient donc, après cette évolution, un état qui est principalement, voire complètement, dans l'état fondamental. Toutefois, l'opérateur d'évolution n'est pas une transformation unitaire
-et est donc impossible à implémenter directement sur une architecture quantique.
+\subsection{Évolution en temps imaginaire}
+    La méthode d'évolution en temps imaginaire est un tour de passe-passe mathématique qui a pour but de transformer l'exponentielle complexe de la solution
+    de l'équation de Schrödinger en exponentielle réelle. Cette transformation est nommée \textit{rotation de Wick}. Elle change le comportement oscillatoire de l'exponentielle complexe
+    en un comportement décroissant provenant de l'exponentielle réelle. Considérons un état quantique quelconque représenté dans la base propre de l'hamiltonien. Puisque l'énergie propre de l'état fondamental est la plus
+    petite et qu'elle est dans l'argument de l'exponentielle réelle, l'amplitude de probabilité devant l'état propre associé décroît moins rapidement que les amplitudes devant les états propres d'énergies plus élevées.
+    On obtient donc, après cette évolution, un état qui est principalement, voire complètement, dans l'état fondamental. Toutefois, l'opérateur d'évolution n'est pas une transformation unitaire
+    et est donc impossible à implémenter directement sur une architecture quantique.
 
-\subsubsection{VarQITE}
-C'est une méthode hybride d'évolution en temps imaginaire. Elle utilise des circuits paramétrés afin de chercher l'état fondamental.
-Son fonctionnement repose principalement sur la transformation d'un problème d'évolution de système quantique en une mise à jour
-itérative des paramètres d'un circuit quantique \cite{Var_QITE}.
+\subsection{VarQITE}
+    C'est une méthode hybride d'évolution en temps imaginaire. Elle utilise des circuits paramétrés afin de chercher l'état fondamental.
+    Son fonctionnement repose principalement sur la transformation d'un problème d'évolution de système quantique en une mise à jour
+    itérative des paramètres d'un circuit quantique \cite{Var_QITE}.

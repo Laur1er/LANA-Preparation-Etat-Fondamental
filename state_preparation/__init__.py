@@ -9,3 +9,4 @@ from .operators.qubit_excitation import (
 )
 
 from .adapt_vqe import ADAPT_VQE
+from .ceo.ceo_pool import CEOPool

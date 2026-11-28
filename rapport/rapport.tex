@@ -1,5 +1,6 @@
 % Rapport du projet 2 BSQ201
 \documentclass{article}
+\usepackage[margin=2.5cm]{geometry}
 
 % Langue et encodage
 \usepackage[T1]{fontenc}
@@ -9,6 +10,37 @@
 % Paquets
 \usepackage{physics}
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{quantikz}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usetikzlibrary{babel}
+
+
+
+%Create a new minipage environment where paragraphs have indents
+\newlength{\currentparindent}
+\newenvironment{minipageparindent}[2][c]
+  {\setlength{\currentparindent}{\parindent}% save the value
+   \noindent\begin{minipage}[#1]{#2}% open the minipage
+   \setlength{\parindent}{\currentparindent}% restore the value
+  }
+  {\end{minipage}}
+
+%Create an environment that creates a paragraph with a picture next to it, both being aligned at the top.
+\newenvironment{pictureparagraph}[1]    %argument is an 'includegraphics' command
+    {\newcommand\picturetoplace{#1}     % using variable directly gives an error
+    \begin{minipageparindent}[t]{0.7\textwidth} %
+    \vspace{0pt}    %Make sure that the top base is at the absolute top
+    }   
+    {
+    \end{minipageparindent}
+    \begin{minipage}[t]{0.3\textwidth}
+    \vspace{12pt}    %Make sure that the top base is at the absolute top of the minipage
+    \picturetoplace
+    \end{minipage}\\}
+
 
 
 \begin{document}
@@ -35,22 +67,23 @@
 \end{titlepage}
 
 % ----- Introduction -----
-\input{01_introduction/introduction}
+\input{01_introduction/01_introduction}
+\input{01_introduction/02_description_sys.tex}
+\input{01_introduction/03_problematique.tex}
 
 % ----- Revue de littérature : 2 novembre -----
-\section{Revue de littérature}
+\input{02_revue_litterature/00_intro.tex}
+\input{02_revue_litterature/01_vqe}            
+\input{02_revue_litterature/02_adapt}          
+\input{02_revue_litterature/03_qubit_adapt}    
+\input{02_revue_litterature/04_qeb_adapt}      
+\input{02_revue_litterature/05_ceo_adapt}      
+\input{02_revue_litterature/06_varqite}        
+\input{02_revue_litterature/07_qite}           
+\input{02_revue_litterature/08_comparaison}    
 
-    \subsection{Méthodes quantiques}
-        \input{02_revue_litterature/01_vqe}            
-        \input{02_revue_litterature/02_adapt}          
-        \input{02_revue_litterature/03_qubit_adapt}    
-        \input{02_revue_litterature/04_qeb_adapt}      
-        \input{02_revue_litterature/05_ceo_adapt}      
-        \input{02_revue_litterature/06_varqite}        
-        \input{02_revue_litterature/07_qite}           
-
-    \input{02_revue_litterature/08_comparaison}        
-
+% ----- Méthode -----
+\input{03_methode/01_notions.tex}
 % ----- Références -----
 \bibliographystyle{unsrt}
 \bibliography{references}

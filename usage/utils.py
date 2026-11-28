@@ -9,10 +9,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
-from qiskit import QuantumCircuit
-from qiskit.quantum_info import Pauli, Statevector
-from qiskit.visualization import plot_bloch_vector
 
 
 @dataclass

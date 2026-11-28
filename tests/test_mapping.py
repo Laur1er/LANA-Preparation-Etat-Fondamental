@@ -4,7 +4,7 @@ Tests mapping.py using pytest
 
 from qiskit.quantum_info import SparsePauliOp, anti_commutator
 
-from state_preparation.utils_hamiltonian.mapping import (
+from usage.utils_hamiltonian.mapping import (
     annihilation_operators_with_jordan_wigner,
 )
 

@@ -19,7 +19,7 @@ def create_molecule(mol: str, charge=0, basis="sto-3g") -> gto.M:
 
 
 def generate_molecule_data(molecule: gto.M) -> tuple:
-    """Generates nuclear energie, and the one and two body integrals for a specified molecule."""
+    """Generates nuclear energie, the one and two body integrals, and the energie computed by Hartree-Fock for a specified molecule."""
 
     # Calcul des tenseurs en base d'orbitales atomiques
     one_body_ao = molecule.intor("int1e_kin") + molecule.intor(
@@ -34,7 +34,10 @@ def generate_molecule_data(molecule: gto.M) -> tuple:
 
     # Calcul des orbitales moléculaires avec SCF
     mean_field = scf.RHF(molecule).run()
+    if not mean_field.converged:
+        raise RuntimeError("Le calcul RHF n'a pas convergé.")
     coefficients_ao = mean_field.mo_coeff
+    energy_hf = mean_field.e_tot
 
     # Transformer les tenseurs en base MO
     one_body_mo = np.einsum(
@@ -64,4 +67,4 @@ def generate_molecule_data(molecule: gto.M) -> tuple:
     two_body_mo_spin[1::2, 0::2, 1::2, 0::2] = two_body_mo
     two_body_mo_spin[1::2, 1::2, 1::2, 1::2] = two_body_mo
 
-    return nuclear_energy, one_body_mo_spin, two_body_mo_spin
+    return nuclear_energy, one_body_mo_spin, two_body_mo_spin, energy_hf
