@@ -9,13 +9,32 @@
 
 % Paquets
 \usepackage{physics}
-\usepackage[colorlinks=true, allcolors=blue]{hyperref}
 \usepackage{quantikz}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
+\usepackage{caption}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
 \usetikzlibrary{babel}
+
+% Pseudo-codes en français
+\floatname{algorithm}{Algorithme}
+\renewcommand{\listalgorithmname}{Liste des algorithmes}
+\algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\(\triangleright\) \textit{#1}}
 
 
 
@@ -83,8 +102,16 @@
 \input{02_revue_litterature/08_comparaison}    
 
 % ----- Méthode -----
+\input{03_methode/00_intro.tex}
 \input{03_methode/01_notions.tex}
+
+% ----- Implémentation -----
+\input{04_implementation/00_intro.tex}
+\newpage
+\input{04_implementation/01_implementation.tex}
+
 % ----- Références -----
+\newpage
 \bibliographystyle{unsrt}
 \bibliography{references}
 

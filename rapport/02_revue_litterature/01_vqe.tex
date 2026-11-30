@@ -1,35 +1,38 @@
 % Responsable : Amarey
 \subsection{VQE}
-    Le \textit{variational quantum eigensolver}, introduit par Alberto Peruzzo en 2014 \cite{first_vqe}, est un algorithme qui cherche à préparer
+    Le \textit{variational quantum eigensolver}, introduit par Alberto Peruzzo en 2014 \cite{peruzzo_variational_2014}, est un algorithme qui cherche à préparer
     l'état fondamental d'un hamiltonien en utilisant le principe variationnel. Le principe variationnel stipule que lorsqu'on mesure l'énergie de notre 
     état, elle ne peut être que supérieure ou égale à l'énergie minimale du système, qui est l'énergie de l'état fondamental:
     \begin{equation}
         \bra{\psi} \hat{H}_e \ket{\psi} \geq E_0
     \end{equation}
-    Pour trouver cette énergie, on commence à un état de référence classique (souvent Hartee-Fock), puis on paramétrise notre état à l'aide un circuit paramétré: l'ansatz.
+    Pour trouver cette énergie, on commence à un état de référence classique (souvent Hartree-Fock), puis on paramétrise notre état à l'aide d'un circuit paramétré: l'ansatz.
     L'ansatz nous permet d'explorer l'espace d'Hilbert de notre état en faisant varier ses paramètres. Il existe plusieurs ansatz, inspirés ou non de la physique,
-    qui permette l'exploration de sous-espace plus propices à une meilleure configuration électronique. Parmi ceux-ci, UCCSD est l'un des plus populaire
-    puisqu'il s'inspire des excitations fermioniques \cite{uccsd}. Ensuite on utilise le principe variationnel comme fonction
-    de coût à minimiser à l'aide d'un optimisateur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparer
-    l'état fondamental \cite{VQE}:
-    \begin{algorithm}
+    qui permettent l'exploration de sous-espaces plus propices à une meilleure configuration électronique. Parmi ceux-ci, UCCSD est l'un des plus populaires
+    puisqu'il s'inspire des excitations fermioniques \cite{tilly_variational_2022}. Ensuite on utilise le principe variationnel comme fonction
+    de coût à minimiser à l'aide d'un optimisateur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparé
+    l'état fondamental \cite{gran_brief_2020}:
+    \begin{algorithm}[h!]
         \caption{Variational Quantum Eigensolver}
-        \begin{algorithmic}
-            \Function{VQE}{}
-                \State Preparer l'état de référence.
-                \State Ajouter l'ansatz, avec les paramètres nuls initiallement.
-                \While{L'énergie n'a pas convergé}
-                    \State Mesurer l'énergie du hamiltonien.
-                    \State Optimiser les paramètres avec l'optimisateur classique.
+        \label{algo:vqe}
+        \begin{algorithmic}[1]
+            \Require hamiltonien $\hat{H}_e$, état de référence $\ket{\psi_0}$, ansatz $U(\vec{\theta})$, paramètres initiaux $\vec{\theta}_{\text{init}}$
+            \Ensure paramètres optimisés $\vec{\theta}$ et énergie $E(\vec{\theta}) \approx E_0$
+            \Function{VQE}{$\hat{H}_e$, $\ket{\psi_0}$, $U$, $\vec{\theta}_{\text{init}}$}
+                \State $\vec{\theta} \gets \vec{\theta}_{\text{init}}$ \Comment{souvent nuls initialement}
+                \While{l'énergie n'a pas convergé}
+                    \State Préparer $\ket*{\psi(\vec{\theta})} = U(\vec{\theta})\ket{\psi_0}$
+                    \State Mesurer $E(\vec{\theta}) = \bra*{\psi(\vec{\theta})}\hat{H}_e\ket*{\psi(\vec{\theta})}$
+                    \State Mettre à jour $\vec{\theta}$ avec l'optimisateur classique
                 \EndWhile
-                \Return Le circuit optimisé.
+                \State \Return $\vec{\theta}$, $E(\vec{\theta})$
             \EndFunction
         \end{algorithmic}
     \end{algorithm}
     \\
     \paragraph{Avantages et limites:}
     Malgré l'élégance de l'algorithme, certains problèmes adviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système.
-    Dans ce cas, le paysage d’optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{barren_plateaus}.
+    Dans ce cas, le paysage d’optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{larocca_barren_2025}.
 
 
 
