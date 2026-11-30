@@ -18,9 +18,6 @@ class QUEPool():
         ansatz.append(qiskit.quantum_info.operators.exponentials.exponential(QUEPool.operators[max_index], energy_gradients[max_index]), ansatz.qubits)
         #pas sur si c'est la bonne chose.
 
-        #ansatz.exp(energy_gradients[max_index])
-        #energy_gradients
-        #qiskit.quantum_info.polyexponetial()
-        #qiskit.quantum_info.exponetial()
+
 
             
