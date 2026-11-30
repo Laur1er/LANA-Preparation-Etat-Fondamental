@@ -12,41 +12,52 @@ novembre.
         \item Développeurs: Anthony Dubeau et Nathan Gingras
     \end{itemize}
 
-    \subsection{User story}
+    \subsection{Tâches}
+    Cette section fait l'ébauche des tâches à effectuer pour l'itération 1. Elle peut comprendre des user stories
+    ou bien des exigences. Chaque tâche est accompagnée d'un pointage (pts), d'un identifiant (ID) et d'un statut.
 
-        \newcommand{\tache}[6]{#1 & #2 & #3 & #4 & #5 & #6 \\}
+        % \tache{pts}{ID}{Titre}{Description}{Critère d'acceptation}{Priorité}{Statut}
+        \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
         {\footnotesize
         \renewcommand{\arraystretch}{1.25}
-        \begin{xltabular}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
+        \begin{xltabular}{\textwidth}{@{}c l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
             \toprule
-            \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
+            \textbf{Pts} & \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
             \midrule
             \endhead
-            \tache{US-01}{Méthodes connues}{Identifier les familles de méthodes de préparation d'état fondamental.}{Au moins 3 familles identifiées, chacune appuyée par au moins 2 sources fiables.}{Haute}{\textcolor{green}{Terminé}}
-            \tache{US-02}{Résumé}{Une fiche synthèse par méthode (principe, ressources, avantages, limites).}{Une fiche d'une page maximum par méthode, relue par un autre membre.}{Haute}{\textcolor{red}{Annulé}}
-            \tache{US-03}{Compatibilité}{Évaluer quelles méthodes sont réalisables avec Qiskit.}{Chaque méthode classée « réalisable », « partiellement réalisable » ou « non réalisable », avec justification.}{Haute}{\textcolor{red}{Annulé}}
-            \tache{US-04}{Comparaison des méthodes}{Tableau comparatif selon des critères communs.}{Tableau complet, critères validés par le Product Owner.}{Moyenne}{\textcolor{green}{Terminé}}
-            \tache{US-05}{Recommandation}{Recommander une ou deux méthodes à implémenter.}{Recommandation présentée à l'équipe et approuvée par le Product Owner.}{Moyenne}{\textcolor{green}{Terminé}}
-            \tache{US-06}{Rédaction de la revue}{Rédiger la revue de littérature avec bibliographie complète.}{Texte relu par l'équipe, références uniformes et toutes citées.}{Moyenne}{\textcolor{green}{Terminé}}
-            \tache{US-07}{Choix officiel de la méthode}{Consensus sur la méthode retenue et description de son fonctionnement.}{Toute l'équipe de développement connaît l'algorithme ; la revue sur cette méthode est annotée et comprise.}{Haute}{\textcolor{green}{Terminé}}
-            \tache{US-08}{Justification du cas d'usage}{Justifier le cas d'usage, le système simplifié et le protocole d'évaluation.}{Le projet apporte une méthode plus efficace ou une solution nouvelle ; le problème simplifié n'est pas trivial.}{Moyenne}{\textcolor{orange}{Reportée}}
-            \tache{US-09}{Dépôt de remise organisé}{Dépôt GitHub propre et bien structuré.}{Aucune métadonnée (LaTeX, Jupyter) ; fichiers aux noms et fonctions clairs.}{Basse}{\textcolor{green}{Terminé}}
-            \tache{US-10}{Squelette d'implémentation}{Ébauche des principales fonctions et composantes du code.}{Fonctions principales implémentées à l'aide de sous-fonctions pas forcément implémentées.}{Moyenne}{\textcolor{green}{Terminé}}
-            \tache{US-11}{Étapes restantes}{Définir clairement les fonctions restantes à implémenter.}{Fonctions restantes identifiées ; les développeurs comprennent leur but et leur fonctionnement.}{Basse}{\textcolor{green}{Terminé}}
+            \tache{3}{US-01}{Méthodes connues}{Identifier les familles de méthodes de préparation d'état fondamental.}{Au moins 3 familles identifiées, chacune appuyée par au moins 2 sources fiables.}{Haute}{\textcolor{green}{Terminée}}
+            \tache{5}{US-02}{Résumé}{Une fiche synthèse par méthode (principe, ressources, avantages, limites).}{Une fiche d'une page maximum par méthode, relue par un autre membre.}{Haute}{\textcolor{red}{Annulée}}
+            \tache{3}{US-03}{Compatibilité}{Évaluer quelles méthodes sont réalisables avec Qiskit.}{Chaque méthode classée « réalisable », « partiellement réalisable » ou « non réalisable », avec justification.}{Haute}{\textcolor{red}{Annulée}}
+            \tache{5}{US-04}{Comparaison des méthodes}{Tableau comparatif selon des critères communs.}{Tableau complet, critères validés par le Product Owner.}{Moyenne}{\textcolor{green}{Terminée}}
+            \tache{2}{US-05}{Recommandation}{Recommander une ou deux méthodes à implémenter.}{Recommandation présentée à l'équipe et approuvée par le Product Owner.}{Moyenne}{\textcolor{green}{Terminée}}
+            \tache{8}{US-06}{Rédaction de la revue}{Rédiger la revue de littérature avec une bibliographie complète.}{Texte relu par l'équipe, références uniformes et toutes citées.}{Moyenne}{\textcolor{green}{Terminée}}
+            \tache{3}{US-07}{Choix officiel de la méthode}{Consensus sur la méthode retenue et description de son fonctionnement.}{Toute l'équipe de développement connaît l'algorithme ; la revue sur cette méthode est annotée et comprise.}{Haute}{\textcolor{green}{Terminée}}
+            \tache{5}{US-08}{Justification du cas d'usage}{Justifier le cas d'usage, le système simplifié et le protocole d'évaluation.}{Le projet apporte une méthode plus efficace ou une solution nouvelle ; le problème simplifié n'est pas trivial.}{Moyenne}{\textcolor{orange}{Reportée}}
+            \tache{2}{US-09}{Dépôt de remise organisé}{Dépôt GitHub propre et bien structuré.}{Aucune métadonnée (LaTeX, Jupyter) ; fichiers aux noms et aux fonctions clairs.}{Basse}{\textcolor{green}{Terminée}}
+            \tache{8}{US-10}{Squelette d'implémentation}{Ébauche des principales fonctions et composantes du code.}{Fonctions principales implémentées à l'aide de sous-fonctions pas forcément implémentées.}{Moyenne}{\textcolor{green}{Terminée}}
+            \tache{2}{US-11}{Étapes restantes}{Définir clairement les fonctions restantes à implémenter.}{Fonctions restantes identifiées ; les développeurs comprennent leur but et leur fonctionnement.}{Basse}{\textcolor{green}{Terminée}}
             \bottomrule
         \end{xltabular}
         }
 
+    \subsection{Definition of DONE}
+        Afin qu'une tâche soit considérée comme terminée, elle peut être :
+        \begin{itemize}
+            \item vérifiée par un autre membre de l'équipe ;
+            \item testée à l'aide de tests unitaires.
+        \end{itemize}
+
     \subsection{Révision}
-        La plus part des tâches plannifiée ont étée exécutée avec succès. Cependant, certaines ont été annulé puisque leur valeur 
-        à été recalculée et jugé non-nécessaire. Par exemple, US-02 et US-03 n'ont finalement pas été nécessaire pour la réalisation
-        de la revue de littérature. Aussi, par manque de temps, US-08 à étée reportée à la prochaine itération puisqu'elle n'était pas primordiale
+        La plupart des tâches planifiées ont été exécutées avec succès. Cependant, certaines ont été annulées puisque leur valeur
+        a été réévaluée et jugée non nécessaire. Par exemple, US-02 et US-03 n'ont finalement pas été nécessaires à la réalisation
+        de la revue de littérature. Aussi, par manque de temps, US-08 a été reportée à la prochaine itération puisqu'elle n'était pas primordiale
         à la revue de littérature.
 
-    \subsection{Rencontres}[label=Rencontre\;\,\arabic*, wide=0pt]
-    \begin{itemize}
-        \item : 29 octobre pendant 2h asyncrone (semaine de relache)
-        \item : 2 novembre pendant 2h en classe
-    \end{itemize}
+    \subsection{Rencontres}
+    Liste des rencontres avec objectif de l'itération 1
+        \begin{itemize}
+            \item : 29 octobre pendant 2h asynchrone (semaine de relâche)
+            \item : 2 novembre pendant 2h en classe
+        \end{itemize}
     
     
