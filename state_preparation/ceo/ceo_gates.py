@@ -91,18 +91,14 @@ def _ovp_core(qc: QuantumCircuit, a: int, b: int, c: int, d: int, theta: ParamLi
 
     qc.h(d)
 
-    qc.rz(np.pi / 2, a)
+    qc.p(np.pi / 2, a)
     qc.ry(-np.pi / 2, b)
-    qc.rz(-np.pi / 2, b)
+    qc.p(-np.pi / 2, b)
 
     qc.cx(a, b)
     qc.cx(c, d)
 
-    qc.rz(-np.pi / 2, b)
-
-    # Les rz de Qiskit (exp(-iφZ/2)) introduisent une phase globale de e^{iπ/4}: on la retire
-    # pour que le circuit soit exactement l'exponentielle de l'opérateur.
-    qc.global_phase -= np.pi / 4
+    qc.p(-np.pi / 2, b)
 
 
 def ovp_ceo_circuit(

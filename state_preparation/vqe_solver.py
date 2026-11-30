@@ -1,17 +1,23 @@
 from typing import Callable
 
 from qiskit import QuantumCircuit
+from qiskit.primitives import BaseSamplerV2
 from qiskit.primitives import BaseEstimatorV2
 from qiskit.quantum_info import SparsePauliOp
 from scipy.optimize import OptimizeResult
+
+from advanced_estimator.commutation.base_commutation import BaseCommutation
+from advanced_estimator import estimate_operators_expectation_values
 
 
 def minimize_expectation_value(
     observable: SparsePauliOp,
     ansatz: QuantumCircuit,
     starting_params: list,
-    estimator: BaseEstimatorV2,
     minimizer: Callable,
+    sampler: BaseSamplerV2,
+    commutation_module: BaseCommutation,
+    shots_budget: int,
 ) -> OptimizeResult:
     """
     Uses the minimizer to search for the minimal expection value of the observable for the state that the ansatz can produce.
@@ -29,11 +35,12 @@ def minimize_expectation_value(
 
     def cost_function(params):
 
-        ansataz_parametrized = ansatz.assign_parameters(
+        ansatz_parametrized = ansatz.assign_parameters(
             dict(zip(ansatz.parameters, params))
         )
-        job = estimator.run([(ansataz_parametrized, observable)])
-        cost = job.result()[0].data.evs
+        cost = estimate_operators_expectation_values(
+            [observable], ansatz_parametrized, sampler, commutation_module, shots_budget
+        )[0]
 
         return cost
 

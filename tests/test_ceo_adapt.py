@@ -2,10 +2,11 @@ import pytest
 import numpy as np
 
 from qiskit.quantum_info import SparsePauliOp
-from qiskit.primitives import StatevectorEstimator
 
 from state_preparation import ADAPT_VQE
 from state_preparation.ceo import CEOPool
+from state_preparation.exact_sampler import ExactSampler
+from advanced_estimator.commutation import GeneralCommutation
 
 
 # Ici, on devrai mettre des hamiltoniens.
@@ -56,6 +57,9 @@ from state_preparation.ceo import CEOPool
 def test_with_h2(hamiltonian: SparsePauliOp, num_electrons: int):
     "Compare the ground energie obtained with CEO-ADAPT-VQE with the real value using diagonalisation."
 
+    # Sampler exact (sans bruit de shots) pour un test déterministe.
+    sampler = ExactSampler()
+
     # On ne cherche pas l'état fondamental du Hamiltonien, mais l'état fondamental avec le bon nombre d'électrons.
     ix = [
         i
@@ -65,8 +69,7 @@ def test_with_h2(hamiltonian: SparsePauliOp, num_electrons: int):
     e_exact = np.linalg.eigvalsh(hamiltonian.to_matrix()[np.ix_(ix, ix)])[0]
 
     # Maintenant utilise l'algo.
-    quantum_estimator = StatevectorEstimator()
     adapt = ADAPT_VQE(hamiltonian, num_electrons, CEOPool)
-    _, _, energie = adapt.run(quantum_estimator)
+    _, _, energie = adapt.run(GeneralCommutation(), sampler, 3500)
 
     assert np.allclose(e_exact, energie)

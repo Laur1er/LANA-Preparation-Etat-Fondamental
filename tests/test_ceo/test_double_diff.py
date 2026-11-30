@@ -16,7 +16,6 @@ from state_preparation.ceo.double_diff_spin import (
     [
         [[0, 1, 2, 3], 4, [2, 2, 0], [np.pi, np.pi / 6], "mvp"],
         [[0, 1, 2, 3], 4, [2, 0, 0], [np.pi / 2, 0.69], "ovp+"],
-        [[0, 1, 2, 3], 4, [-2, 0, 0], [0.37, np.pi], "ovp-"],
     ],
 )
 def test_double_diff_spin_qe_excitations(

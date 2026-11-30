@@ -2,16 +2,18 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+from qiskit_aer import AerSimulator
 from state_preparation import ADAPT_VQE, CEOPool
+from advanced_estimator.commutation import GeneralCommutation
 
 from ..utils_hamiltonian.hamiltonian import build_qubit_hamiltonian
 from ..utils_hamiltonian.mapping import annihilation_operators_with_jordan_wigner
 
-from qiskit.primitives import StatevectorEstimator
-
 data = []
 
 NUM_ELECTRONS = 4
+
+SAMPLER = AerSimulator()
 
 # Retrouver tout les données.
 directory = "data/lih"
@@ -41,9 +43,8 @@ for exp in data:
     )
 
     # Résolution à l'aide de CEO
-    estimator = StatevectorEstimator()
     ceo_adapt = ADAPT_VQE(hamiltonian, NUM_ELECTRONS, CEOPool)
-    ansatz, parameters, energie = ceo_adapt.run(estimator)
+    ansatz, parameters, energie = ceo_adapt.run(GeneralCommutation(), SAMPLER, 5000)
 
     energy_ceo.append(energie + e_nuc)
     distances.append(dist)
