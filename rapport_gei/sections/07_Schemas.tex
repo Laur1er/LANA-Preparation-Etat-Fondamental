@@ -1,7 +1,8 @@
+\newpage
 \section{Schémas}
 Le schéma suivant présente la structure de notre implémentation actuelle, et sera modifié en cours de route. Il représente
 répartition des fichiers.
-
+\begin{figure}[H]
     \begin{forest}
     for tree={
         font=\ttfamily,
@@ -47,9 +48,11 @@ répartition des fichiers.
             ]
             [README.MD]
             [requirements.txt]
-        ],
+        ]
     \end{forest}
-
+    \caption{Diagramme de la structure du code}
+\end{figure}
+\newpage
 Comme nous souhaitons faire une implémentation modulaire, nous avons opté pour la programmation orientée objet (POO).
 De simples objets ont été mis en place pour isolé les attributs. Le schéma suivant décrit le pool d'opérateurs et ses composantes dans
 le CEO-ADAPT-VQE:

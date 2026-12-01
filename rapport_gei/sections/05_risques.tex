@@ -72,3 +72,85 @@ que de conséquences.
             \textit{Mitigation corrective :} comparer les fonctions et restructurer le code afin que
             l'ensemble fonctionne.
         \end{enumerate}
+
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+
+% Taille des cellules
+\def\cellsize{1.5}
+
+% Matrice 5x5
+\foreach \x in {1,...,5} {
+    \foreach \y in {1,...,5} {
+
+        % Score du risque
+        \pgfmathtruncatemacro{\score}{\x*\y}
+
+        % Détermination de la couleur
+        \ifnum\score<5
+            \def\cellcolor{lowrisk}
+        \else
+            \ifnum\score<10
+                \def\cellcolor{mediumrisk}
+            \else
+                \ifnum\score<16
+                    \def\cellcolor{highrisk}
+                \else
+                    \def\cellcolor{criticalrisk}
+                \fi
+            \fi
+        \fi
+
+        % Dessin de la cellule
+        \filldraw[
+            fill=\cellcolor,
+            draw=black
+        ]
+        ({(\x-1)*\cellsize},{(\y-1)*\cellsize})
+        rectangle
+        ({\x*\cellsize},{\y*\cellsize});
+
+        % Contenu de la cellule
+        \node at ({(\x-0.5)*\cellsize},
+                  {(\y-0.5)*\cellsize}) {};
+
+    }
+}
+
+% Axes
+\draw[->, thick] (0,0) -- (8.5,0)
+    node[right] {Probabilité};
+
+\draw[->, thick] (0,0) -- (0,8.5)
+    node[above] {Impact};
+
+% Valeurs des axes
+\foreach \x in {1,...,5} {
+    \node[below] at ({(\x-0.5)*\cellsize},0) {\x};
+    \node[left] at (0,{(\x-0.5)*\cellsize}) {\x};
+}
+
+\node at ({2.5*\cellsize,2.5*\cellsize}) {\textbf{R1,R7}};
+\node at ({3.5*\cellsize,1.5*\cellsize}) {\textbf{R2}};
+\node at ({1.5*\cellsize,3.5*\cellsize}) {\textbf{R3,R4}};
+\node at ({3.5*\cellsize,3.5*\cellsize}) {\textbf{R5}};
+\node at ({1.5*\cellsize,2.5*\cellsize}) {\textbf{R6}};
+
+% Ajouter les autres risques avec :
+% \node at ({(P-0.5)*\cellsize},
+%           {(I-0.5)*\cellsize}) {\textbf{R2}}; SANS LES PARENTHESES
+
+\end{tikzpicture}
+\begin{center}
+\begin{tabular}{cccc}
+    \colorbox{lowrisk}{\makebox[1.5cm][c]{Faible}} &
+    \colorbox{mediumrisk}{\makebox[1.5cm][c]{Modéré}} &
+    \colorbox{highrisk}{\makebox[1.5cm][c]{Élevé}} &
+    \colorbox{criticalrisk}{\makebox[1.5cm][c]{Critique}}
+\end{tabular}
+\end{center}
+\caption{Matrice d'évaluation des risques}
+\end{figure}

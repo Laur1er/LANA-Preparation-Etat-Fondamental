@@ -14,7 +14,17 @@
 \graphicspath{{figures/}}
 \usepackage{booktabs, array, xltabular, enumitem, forest} 
 \usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{xcolor}
 \usepackage{hyperref}   % fournit \url (utilisé dans references.bib) ; doit rester en dernier
+
+%Couleur matrice des risques
+\definecolor{lowrisk}{RGB}{146,208,80}
+\definecolor{mediumrisk}{RGB}{255,255,0}
+\definecolor{highrisk}{RGB}{255,192,0}
+\definecolor{criticalrisk}{RGB}{255,80,80}
+
 
 % Métadonnées
 \title{Cahier de spécification des exigences.}
@@ -32,9 +42,9 @@
 \input{sections/03_exigences}           % Nathan
 \input{sections/04_considerations}      % Laurier
 \input{sections/05_risques}             % Amarey
-\input{sections/06_revue_litterature}   % Laurier
+\input{sections/06_revue_litterature_it1}   % Laurier
 \input{sections/07_Schemas}
-\input{sections/08_implementation} 
+\input{sections/08_implementation_it2} 
 \input{sections/09_rencontre}
 \input{sections/10_Sprint.tex}  
 
