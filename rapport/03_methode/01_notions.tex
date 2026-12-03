@@ -1,0 +1,278 @@
+\subsection{Support}
+    Pour commencer, il est nécessaire de comprendre la notion de support, une notion centrale de l'algorithme.
+    Un support est un sous-ensemble des spin-orbitales moléculaires de notre molécule. Ici, on note
+    les orbitales de spin up $\alpha$ et down $\beta$. Pour une molécule à $n$ orbitales moléculaires, 
+    on a donc besoin de 2$n$ qubits (1 par spin-orbitale):
+    \begin{equation}
+        \ket{q_{2n-1},q_{2n-2},...,q_2,q_1,q_0} \rightarrow \ket{\beta_{n-1},\alpha_{n-1},...,\beta_1,\alpha_1,\beta_0,\alpha_0}
+    \end{equation} 
+    Du côté droit, les indices signifient le numéro de l'orbitale moléculaire, tandis qu'à gauche, c'est le numéro du qubit.
+    Lorsqu'on prendra un support, la traduction naturelle en qubit sera 
+    les qubits associés à ces orbitales. Exemple:
+    \begin{equation}
+        \{\alpha_0, \beta_0, \alpha_1, \beta_1 \} 
+        \qquad
+        \text{équivaut à} 
+        \qquad
+        \{q_0, q_1, q_2, q_3\}
+    \end{equation}
+
+\subsection{Opérateurs} 
+
+    \subsubsection{Création et annihilation de qubit}
+
+        Afin de mimiquer les opérateurs de création et d'annihilation d'électron sur une orbitale moléculaire ($a_i$ et $a_i^\dagger$),
+        tout en optimisant leur implémentation sur un ordinateur quantique, on développe les opérateurs de création
+        et d'annihilation de qubits:
+        \begin{equation}
+            \hat{Q_i^\dagger} = \frac{1}{2}\left(X_i - iY_i\right)
+            \qquad
+            \text{et}
+            \qquad
+            \hat{Q_i} = \frac{1}{2}\left(X_i + iY_i\right)
+        \end{equation}
+        Dans le but de réduire leur coût d'implémentation, ces opérateurs diffèrent un peu de $a_i$ et $a_i^\dagger$ puisqu'ils ne
+        respectent pas les relations d'anti-commutation $\{a_i, a_j\} = 0$. En effet, pour ajouter
+        cette caractéristique, on devrait ajouter des chaînes de Pauli $\hat{Z}$ sur tous les qubits représentant les orbitales moléculaires
+        de plus petit indice que $i$, soit ceux à droite de $q_i$, comme l'encodage Jordan-Wigner le fait. Cependant, les expériences démontrent
+        que le respect de ces relations n'importe pas, lorsqu'on les utilise dans la construction de l'ansatz.
+        
+        \paragraph{Effet:}
+            Lorsqu'on applique ces opérateurs sur un qubit, on voit facilement qu'ils ont le bon effet 
+            sur les qubits représentant la présence d'un électron ou non sur l'orbitale moléculaire associée:
+            \begin{equation}
+                Q^\dagger\ket{0} = \ket{1}
+                \qquad
+                Q^\dagger\ket{1} = 0
+                \qquad
+                Q\ket{0} = 0
+                \qquad
+                Q\ket{1} = \ket{0}
+            \end{equation}
+
+    \subsubsection{Excitation de qubit}
+        Ensuite, on introduit l'équivalent des opérateurs d'excitation fermioniques, les opérateurs
+        d'excitation de qubits. Tout comme leurs homologues fermioniques, ils ont pour but de transférer
+        des électrons d'une spin-orbitale à une autre. Il en existe une infinité, mais nous ne nous 
+        attarderons seulement à deux catégories: les excitations à un corps et les excitations à deux corps.
+        Ces opérateurs transportent un et deux électrons respectivement. 
+
+        \paragraph{Sur un corps}
+            Les opérateurs d'excitation de qubit à un corps ont pour effet de prendre un électron sur
+            une spin-orbitale moléculaire, puis de le transférer sur une autre spin-orbitale moléculaire
+            de même signe. Ils utilisent donc un support de 2 éléments. 
+            Soit $\mu$ le signe du spin des spin-orbitales (qui peut être $\alpha$ ou $\beta$), on a:
+            \begin{equation}
+                T_{\mu_i \rightarrow \mu_j} = Q^\dagger_{\mu_j}Q_{\mu_i} - Q^\dagger_{\mu_i}Q_{\mu_j} 
+            \end{equation}
+            Commençons par les exprimer en chaînes de Pauli. Comme $i \neq j$, alors les Pauli commutent entre eux:
+            \begin{align*}
+                T_{\mu_i \rightarrow \mu_j} &= \frac{1}{2}\left(\hat{X}_{\mu_j} - i\hat{Y}_{\mu_j}\right) \frac{1}{2}\left(\hat{X}_{\mu_i} + i\hat{Y}_{\mu_i}\right) -\frac{1}{2}\left(\hat{X}_{\mu_i} - i\hat{Y}_{\mu_i}\right)\frac{1}{2}\left(\hat{X}_{\mu_j} + i\hat{Y}_{\mu_j}\right)\\
+                &= \frac{1}{4}\left(\hat{X}_{\mu_j}\hat{X}_{\mu_i} + i\hat{X}_{\mu_j}\hat{Y}_{\mu_i} - i\hat{Y}_{\mu_j}\hat{X}_{\mu_i} + \hat{Y}_{\mu_j}\hat{Y}_{\mu_i}\right)
+                - \frac{1}{4}\left(\hat{X}_{\mu_i}\hat{X}_{\mu_j} + i\hat{X}_{\mu_i}\hat{Y}_{\mu_j} - i\hat{Y}_{\mu_i}\hat{X}_{\mu_j} + \hat{Y}_{\mu_i}\hat{Y}_{\mu_j}\right)\\
+                &= \frac{i}{4}\left(\hat{X}_{\mu_j}\hat{Y}_{\mu_i} + \hat{Y}_{\mu_i}\hat{X}_{\mu_j} - \hat{Y}_{\mu_j}\hat{X}_{\mu_i} - \hat{X}_{\mu_i}\hat{Y}_{\mu_j}\right)\\
+                &= \frac{i}{2}\left(\hat{Y}_{\mu_j}\hat{X}_{\mu_i} - \hat{X}_{\mu_j}\hat{Y}_{\mu_i}\right)
+            \end{align*}
+            On peut remarquer que tous les termes de la combinaison linéaire commutent entre eux, puisqu'il y a un nombre pair de termes qui anti-commutent!
+            Ce fait sera utile plus tard, lorsqu'on implémentera l'évolution d'excitation de qubits.
+
+        \paragraph{Sur deux corps}
+            Les opérateurs d'excitation de qubit à deux corps ont pour effet de prendre deux électrons sur
+            deux spin-orbitales moléculaires, puis de les transférer sur deux autres spin-orbitales moléculaires
+            de même signe. Cependant, contrairement aux opérateurs d'excitation à un corps, ces opérateurs utilisent un support de 4 éléments.
+            Afin de conserver le spin total, on ne peut pas transférer les électrons sur n'importe quelles spin-orbitales. Il y a seulement 2 types
+            de support qui permettent de conserver le spin total:
+            \\
+            \begin{enumerate}
+                \item Support de deux spin-orbitales de chaque signe: $\{\alpha_i, \alpha_j, \beta_k, \beta_l\}$ avec $i \neq j$ et $k \neq l$
+                \item Support entièrement de même signe: $\{\mu_i, \mu_j, \mu_k, \mu_l\}$ avec $i \neq j \neq k \neq l$ et $\mu \in \{\alpha, \beta\}$
+            \end{enumerate}
+            
+            \paragraph{Support 1}
+                Sur un support mixte, on peut voir qu'il y a deux manières de transférer les paires d'électrons puisque les deux autres manières se retrouvent simplement
+                en inversant les indices des spin-orbitales, ce qui revient à multiplier par -1 les opérateurs:
+                \begin{enumerate}
+                    \item Transférer les électrons de $\alpha_i$ et $\beta_j$ vers $\alpha_k$ et $\beta_l$: $T_{\alpha_i \beta_j \rightarrow \alpha_k \beta_l} = -T_{\alpha_k \beta_l \rightarrow \alpha_i \beta_j}$
+                    \item Transférer les électrons de $\alpha_i$ et $\beta_l$ vers $\alpha_k$ et $\beta_j$: $T_{\alpha_i \beta_l \rightarrow \alpha_k \beta_j} = -T_{\alpha_k \beta_j \rightarrow \alpha_i \beta_l}$
+                \end{enumerate} 
+    
+                On obtient ensuite les définitions suivantes:
+                \begin{equation}
+                    T_{\alpha_i \beta_j \rightarrow \alpha_k \beta_l} = Q^\dagger_{\alpha_k}Q^\dagger_{\beta_l}Q_{\beta_j}Q_{\alpha_i} - Q^\dagger_{\alpha_i}Q^\dagger_{\beta_j}Q_{\beta_l}Q_{\alpha_k}
+                    \qquad
+                    T_{\alpha_i \beta_l \rightarrow \alpha_k \beta_j} = Q^\dagger_{\alpha_k}Q^\dagger_{\beta_j}Q_{\beta_l}Q_{\alpha_i} - Q^\dagger_{\alpha_i}Q^\dagger_{\beta_l}Q_{\beta_j}Q_{\alpha_k}
+                \end{equation}
+                
+                Ensuite, exprimons l'opérateur $T_{\alpha_i \beta_j \rightarrow \alpha_k \beta_l}$ en combinaison linéaire de chaînes de Pauli.
+                La démarche complète devrait être disponible en annexe.
+                Ici, prenons la base $\ket{\beta_l,\alpha_k, \beta_j,\alpha_i}$, j'omettrai les indices des spin-orbitales pour alléger la notation en respectant l'ordre.
+                \begin{align*}
+                    T_{q_0 q_1 \rightarrow q_2 q_3} &= Q^\dagger Q^\dagger Q Q - Q\ Q\ Q^\dagger Q^\dagger \quad \text{\textit{Effet:} $\ket{0011}$ devient $\ket{1100}$} \\
+                    &= \frac{i}{8}\Big( \hat{X}\hat{X}\hat{Y}\hat{X} + \hat{X}\hat{X}\hat{X}\hat{Y} + \hat{X}\hat{Y}\hat{Y}\hat{Y} + \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{X}\hat{Y}\hat{X}\hat{X} - \hat{Y}\hat{Y}\hat{X}\hat{Y} - \hat{Y}\hat{Y}\hat{Y}\hat{X} \Big)\\
+                    T_{q_0 q_3 \rightarrow q_2 q_1} &= Q^\dagger Q\ Q\ Q^\dagger - Q\ Q^\dagger Q^\dagger Q \quad \text{\textit{Effet:} $\ket{1001}$ devient $\ket{0110}$}\\
+                    &= \frac{i}{8}\Big( \hat{X}\hat{Y}\hat{X}\hat{X} + \hat{X}\hat{X}\hat{Y}\hat{X} + \hat{X}\hat{Y}\hat{Y}\hat{Y} + \hat{Y}\hat{Y}\hat{Y}\hat{X} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{X}\hat{X}\hat{X}\hat{Y} - \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{Y}\hat{X}\hat{Y} \Big)
+                \end{align*}
+                On peut encore une fois remarquer que tous les 8 termes de la combinaison linéaire commutent entre eux, puisqu'il y a un nombre pair de termes qui anti-commutent!
+                Aussi, les excitations conservent le nombre de particules et le spin total. Elles sont donc bien justifiées physiquement.
+            
+            \paragraph{Support 2}
+                En utilisant la base $\ket{\mu_3,\mu_2, \mu_1,\mu_0}$, on peut voir qu'il y a trois manières de transférer les paires d'électrons puisque les trois autres manières se retrouvent simplement
+                en inversant les indices des spin-orbitales, ce qui revient à multiplier par -1 les opérateurs.
+                \begin{enumerate}
+                    \item Transférer les électrons de $\mu_0$ et $\mu_1$ vers $\mu_2$ et $\mu_3$: $T_{\mu_0 \mu_1 \rightarrow \mu_2 \mu_3} = -T_{\mu_2 \mu_3 \rightarrow \mu_0 \mu_1}$
+                    \item Transférer les électrons de $\mu_0$ et $\mu_3$ vers $\mu_2$ et $\mu_1$: $T_{\mu_0 \mu_3 \rightarrow \mu_2 \mu_1} = -T_{\mu_2 \mu_1 \rightarrow \mu_0 \mu_3}$
+                    \item Transférer les électrons de $\mu_0$ et $\mu_2$ vers $\mu_1$ et $\mu_3$: $T_{\mu_0 \mu_2 \rightarrow \mu_1 \mu_3} = -T_{\mu_k \mu_j \rightarrow \mu_i \mu_l}$
+                \end{enumerate} 
+                On s'aperçoit naturellement que les deux premiers sont les mêmes transformations qu'avec le support 1, et que la seule différence est qu'on peut faire la dernière en conservant le spin total:
+                \begin{align*}
+                    T_{q_0 q_1 \rightarrow q_2 q_3} &= Q^\dagger Q^\dagger Q Q - Q\ Q\ Q^\dagger Q^\dagger \quad \text{\textit{Effet:} $\ket{0011}$ devient $\ket{1100}$} \\
+                    &= \frac{i}{8}\Big( \hat{X}\hat{X}\hat{Y}\hat{X} + \hat{X}\hat{X}\hat{X}\hat{Y} + \hat{X}\hat{Y}\hat{Y}\hat{Y} + \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{X}\hat{Y}\hat{X}\hat{X} - \hat{Y}\hat{Y}\hat{X}\hat{Y} - \hat{Y}\hat{Y}\hat{Y}\hat{X} \Big)\\
+                    T_{q_0 q_3 \rightarrow q_2 q_1} &= Q^\dagger Q\ Q\ Q^\dagger - Q\ Q^\dagger Q^\dagger Q \quad \text{\textit{Effet:} $\ket{1001}$ devient $\ket{0110}$}\\
+                    &= \frac{i}{8}\Big( \hat{X}\hat{Y}\hat{X}\hat{X} + \hat{X}\hat{X}\hat{Y}\hat{X} + \hat{X}\hat{Y}\hat{Y}\hat{Y} + \hat{Y}\hat{Y}\hat{Y}\hat{X} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{X}\hat{X}\hat{X}\hat{Y} - \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{Y}\hat{X}\hat{Y} \Big)\\
+                    T_{q_0 q_2 \rightarrow q_1 q_3} &= Q^\dagger Q\ Q^\dagger Q - Q\ Q^\dagger Q\ Q^\dagger \quad \text{\textit{Effet:} $\ket{0101}$ devient $\ket{1010}$}\\
+                    &= \frac{i}{8}\Big( \hat{X}\hat{Y}\hat{X}\hat{X} + \hat{X}\hat{X}\hat{X}\hat{Y} + \hat{X}\hat{Y}\hat{Y}\hat{Y} + \hat{Y}\hat{Y}\hat{X}\hat{Y} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{X}\hat{X}\hat{Y}\hat{X} - \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{Y}\hat{Y}\hat{X} \Big)
+                \end{align*}
+                On peut encore une fois remarquer que tous les 8 termes de la combinaison linéaire commutent entre eux, puisqu'il y a un nombre pair de termes qui anti-commutent!
+                Aussi, toutes les transformations conservent le spin total ainsi que le nombre de particules.
+            
+            \paragraph{Ressemblance:}
+                Un aspect qui sera important pour la suite est de remarquer que tous les opérateurs d'excitation sur un même support, lorsqu'exprimés en
+                combinaisons linéaires de chaînes de Pauli, comportent les mêmes chaînes de Pauli à un signe près! Cet aspect sera la raison principale de
+                ce qui suivra: les combinaisons linéaires d'opérateurs d'excitation sur un même support.
+
+\subsection{CEO-ADAPT-VQE}
+Maintenant que la mise en place est terminée, passons directement à l'algorithme CEO-ADAPT-VQE. Cette version introduit les Coupled Exchange Operator (CEO) 
+comme opérateur du pool, ainsi que de nouvelles règles de sélection du meilleur opérateur à ajouter.
+
+    \subsubsection{Coupled Exchange Operator}
+    Les opérateurs d'excitation couplée sont des combinaisons linéaires d'opérateurs d'excitation de qubit agissant sur le même support. Ils peuvent partager
+    un seul paramètre, on les appellera alors les One Variational Parameter CEO (OVP-CEO), ou bien être paramétrés indépendamment, qu'on nomme les Multi Variational
+    Parameter CEO (MVP-CEO). Contrairement aux opérateurs d'excitation de qubit, ces opérateurs sont capables d'échanger plusieurs états en même temps. 
+
+        \paragraph{OVP-CEO:}
+            Un OVP-CEO est la somme ou la différence de deux opérateurs d'excitation de qubit agissant sur le même support,
+            multipliée par un seul paramètre variationnel $\theta$. Pour les supports à deux spin-orbitales, il n'y a qu'un seul opérateur d'excitation 
+            $T_{\mu_i \rightarrow \mu_j}$. Alors, le OVP est lui-même. Pour les supports à 4 spin-orbitales, là les combinaisons linéaires sont possibles. 
+            Pour alléger la notation, on note:
+            \begin{equation}
+                T_1 = T_{q_0 q_1 \rightarrow q_2 q_3}
+                \qquad
+                T_2 = T_{q_0 q_3 \rightarrow q_2 q_1}
+                \qquad
+                T_3 = T_{q_0 q_2 \rightarrow q_1 q_3}
+            \end{equation}
+            L'OVP-CEO est alors défini comme:
+            \begin{equation}
+                A^{\pm}_{ab}(\theta) = \theta\left(T_a \pm T_b\right)
+                \qquad
+                a \neq b
+            \end{equation}
+            et c'est l'unitaire $e^{A^{\pm}_{ab}(\theta)}$ qu'on ajoute à l'ansatz. Selon le support, on a accès à différentes combinaisons:
+            \begin{enumerate}
+                \item Support 1 $\{\alpha_i, \beta_j, \alpha_k, \beta_l\}$: seuls $T_1$ et $T_2$ conservent le spin total, on a donc deux OVP-CEO, $\theta(T_1 + T_2)$ et $\theta(T_1 - T_2)$.
+                \item Support 2 $\{\mu_0, \mu_1, \mu_2, \mu_3\}$: les trois opérateurs $T_1$, $T_2$ et $T_3$ sont permis, on peut donc former trois paires
+                $(T_1,T_2)$, $(T_1,T_3)$ et $(T_2,T_3)$, chacune avec un signe $+$ ou $-$, pour un total de six OVP-CEO.
+            \end{enumerate}
+
+            \paragraph{Chaînes de Pauli:}
+                C'est ici que la ressemblance entre les opérateurs d'excitation sur un même support devient utile. Puisque $T_1$, $T_2$ et $T_3$ comportent
+                les mêmes 8 chaînes de Pauli à un signe près, exactement la moitié de ces chaînes ont le même signe dans les deux opérateurs, et l'autre moitié
+                ont un signe opposé. En faisant la somme ou la différence, la moitié des termes s'annulent et l'autre moitié doublent. Exemple:
+                \begin{align*}
+                    T_1 + T_2 &= \frac{i}{4}\Big( \hat{X}\hat{X}\hat{X}\hat{Y} - \hat{X}\hat{Y}\hat{X}\hat{X} + \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{Y}\hat{Y}\hat{X} \Big)\\
+                \end{align*}
+                Un OVP-CEO ne comporte donc que 4 chaînes de Pauli, soit deux fois moins qu'un seul opérateur d'excitation de qubit, tout en
+                agissant sur deux fois plus d'états! Comme ces 4 chaînes forment un sous-ensemble des 8 chaînes d'origine, elles commutent toujours toutes entre elles,
+                ce qui permet de faire l'évolution exacte sans avoir recours à la trotterisation.
+
+            \paragraph{Effet sur les états:}
+                Comme chaque opérateur d'excitation à deux corps n'agit que sur une paire d'états de base et annule tous les autres, alors la combinaison linéaire
+                fait tous les effets en simultané:
+                \begin{align*}
+                    T_1 + T_2 = Q^\dagger Q^\dagger Q Q - Q\ Q\ Q^\dagger Q^\dagger + Q^\dagger Q\ Q\ Q^\dagger - Q\ Q^\dagger Q^\dagger Q \\
+                    \text{\textit{Effet:} $\ket{0011}$ devient $\ket{1100}$ et $\ket{1001}$ devient $\ket{0110}$}
+                \end{align*}
+                Un OVP-CEO effectue donc \emph{simultanément} deux rotations de même angle $\theta$, une dans chaque paire d'états. Le signe $\pm$ détermine seulement
+                le sens de la deuxième rotation: $+\theta$ pour $T_a + T_b$ et $-\theta$ pour $T_a - T_b$.
+
+
+        \paragraph{MVP-CEO:}
+            Un MVP-CEO est lui aussi une combinaison linéaire des opérateurs d'excitation de qubit agissant sur un même support, mais chaque opérateur
+            possède cette fois son propre paramètre variationnel. On prend tous les opérateurs d'excitation à deux corps qui conservent le spin total sur le support:
+            \begin{enumerate}
+                \item Support 1 $\{\alpha_i, \beta_j, \alpha_k, \beta_l\}$: deux paramètres,
+                \begin{equation*}
+                    A(\theta_1, \theta_2) = \theta_1 T_1 + \theta_2 T_2
+                \end{equation*}
+                \item Support 2 $\{\mu_0, \mu_1, \mu_2, \mu_3\}$: trois paramètres,
+                \begin{equation*}
+                    A(\theta_1, \theta_2, \theta_3) = \theta_1 T_1 + \theta_2 T_2 + \theta_3 T_3
+                \end{equation*}
+            \end{enumerate}
+            Il n'y a donc qu'un seul MVP-CEO par support, contrairement aux OVP-CEO. On remarque que les OVP-CEO sont des cas particuliers
+            des MVP-CEO: en posant $\theta_2 = \pm\theta_1$ (et $\theta_3 = 0$), on retrouve $\theta_1(T_1 \pm T_2)$. Le MVP-CEO est donc plus expressif, au prix
+            de paramètres supplémentaires à optimiser.
+
+            \paragraph{Chaînes de Pauli:}
+                En réécrivant $\theta_1 T_1 + \theta_2 T_2$ à l'aide des combinaisons de la section précédente,
+                \begin{equation}
+                    \theta_1 T_1 + \theta_2 T_2 = \frac{\theta_1 + \theta_2}{2}\left(T_1 + T_2\right) + \frac{\theta_1 - \theta_2}{2}\left(T_1 - T_2\right)
+                \end{equation}
+                on obtient:
+                \begin{align*}
+                    \theta_1 T_1 + \theta_2 T_2 = &\ \frac{i(\theta_1 + \theta_2)}{8}\Big( \hat{X}\hat{X}\hat{X}\hat{Y} - \hat{X}\hat{Y}\hat{X}\hat{X} + \hat{Y}\hat{X}\hat{Y}\hat{Y} - \hat{Y}\hat{Y}\hat{Y}\hat{X} \Big)\\
+                    + &\ \frac{i(\theta_1 - \theta_2)}{8}\Big( \hat{X}\hat{X}\hat{Y}\hat{X} + \hat{X}\hat{Y}\hat{Y}\hat{Y} - \hat{Y}\hat{X}\hat{X}\hat{X} - \hat{Y}\hat{Y}\hat{X}\hat{Y} \Big)
+                \end{align*}
+                Contrairement à l'OVP-CEO, on retrouve les 8 chaînes de Pauli: aucune ne s'annule puisque $\theta_1$ et $\theta_2$ sont indépendants. Leurs coefficients, par contre,
+                ne prennent que deux valeurs distinctes. Encore une fois, les 8 chaînes commutent entre elles, donc l'évolution peut s'écrire comme un produit exact
+                de 8 exponentielles. Pour le support 2, on ajoute $\theta_3 T_3$, qui comporte les mêmes 8 chaînes, ce qui ne change que les coefficients.
+
+            \paragraph{Effet sur les états:}
+                Comme les paires d'états de $T_1$, $T_2$ et $T_3$ sont disjointes, les opérateurs commutent toujours. Cependant, contrairement
+                aux OVP-CEOs, les transformations sont indépendantes les unes des autres puisqu'elles ont chacune leur paramètre affecté.
+                Le MVP-CEO effectue donc une rotation \emph{indépendante} dans chacune des paires d'états. Là où l'OVP-CEO impose que les deux échanges se
+                fassent avec le même angle (au signe près), le MVP-CEO laisse l'optimiseur choisir l'amplitude de chaque échange séparément.
+    
+    \subsubsection{Construction du pool}
+        Dans cet algorithme, le pool est simplement constitué de tous les OVP-CEOs. Il y a ceux à deux qubits, qui sont seulement les opérateurs d'excitation à
+        un corps, puis les combinaisons linéaires des excitations à deux corps.
+
+    \subsubsection{Construction de l'ansatz}
+        Comme dans ADAPT-VQE classique, on mesure les commutateurs de l'hamiltonien avec chacun des opérateurs de notre pool puis on sélectionne l'opérateur avec
+        le gradient le plus grand (algorithme~\ref{algo:adapt_vqe}). Cependant, contrairement aux autres ADAPT, on ne fait pas simplement qu'ajouter l'exponentiation de cet opérateur à notre ansatz.
+        Une fois qu'on a trouvé l'OVP avec le gradient maximal, on regarde ensuite tous les opérateurs d'excitation présents sur le même support.
+        Si une seule excitation de qubit (T) est non-nulle, alors on ajoute simplement l'OVP à l'ansatz.  Cependant, si plusieurs excitations n'ont pas de gradients nuls, 
+        on ajoute alors un MVP-CEO avec tous les T dont le gradient est non-nul.
+        L'algorithme~\ref{algo:ceo_ameliorer_ansatz} résume cette règle.
+        \begin{algorithm}[h!]
+            \caption{Amélioration de l'ansatz selon l'OVP-CEO au plus grand gradient}
+            \label{algo:ceo_ameliorer_ansatz}
+            \begin{algorithmic}[1]
+                \Require gradients $g_T$ des excitations de qubits, OVP-CEO $A^*$ au plus grand gradient, ansatz $U(\vec{\theta})$
+                \Ensure ansatz $U(\vec{\theta})$ amélioré
+                \Function{AméliorerAnsatz}{$\vec{g}$, $A^*$, $U$}
+                    \State $\mathcal{S} \gets$ support de $A^*$
+                    \State $\mathcal{T} \gets \{\, T \text{ agissant sur } \mathcal{S} \;:\; g_T \neq 0 \,\}$ \Comment{excitations au gradient non nul}
+                    \If{$\abs{\mathcal{T}} = 1$}
+                        \State $U(\vec{\theta}) \gets e^{\theta A^*}\, U(\vec{\theta})$ \Comment{OVP-CEO : un seul paramètre}
+                    \Else
+                        \State $U(\vec{\theta}) \gets e^{\sum_{T \in \mathcal{T}} \theta_T T}\, U(\vec{\theta})$ \Comment{MVP-CEO : un paramètre par excitation}
+                    \EndIf
+                    \State \Return $U(\vec{\theta})$
+                \EndFunction
+            \end{algorithmic}
+        \end{algorithm}
+
+    \subsubsection{Circuits}
+        Les OVP-CEOs et les MVP-CEOs se font à un coût de minimiser de CNOT grâce à des optimisations locales. Entre autres, au lieu de directement utiliser les
+        chaînes de Pauli, on utilise une méthode qui se base sur l'effet voulu: échanger des états de base. On utilise des portes Ry multi-contrôlées
+        afin de mimiquer les projecteurs. Afin de réduire le nombre de CNOTs, on commence par réorganiser les états afin qu'ils ne diffèrent que d'un seul
+        qubit à l'aide de code de Gray \cite{yordanov_efficient_2020}. D'autres optimisations sont possibles en organisant efficacement les projections. Au final, 
+        tous les MVP-CEOs utilisent 13 CNOTs, et tous les OVP-CEOs utilisent 9 CNOTs. 
+        L'exemple suivant (figure~\ref{fig:ovp_circuit}) illustre le circuit affilié au OVP-CEO $T_1 + T_2$:
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\textwidth]{figures/ovp_circuit.png}
+            \caption{Circuit de l'OVP-CEO $T_1 + T_2$ avec 9 CNOTs}
+            \label{fig:ovp_circuit}
+        \end{figure}

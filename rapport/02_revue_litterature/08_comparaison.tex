@@ -1,12 +1,12 @@
 % Responsable : Laurier
 \subsection{Comparaison}
-Les méthodes étudiées jusqu'ici offrent chacune leurs avantages et inconvénients. Dans le cas des VQE \cite{VQE}-\cite{CEO_ADAPT_VQE},
-les algorithmes ont été présentés en ordre croissant d'optimalité \cite{CEO_ADAPT_VQE}. En effet, les différents opérateurs nécessitent
+Les méthodes étudiées jusqu'ici offrent chacune leurs avantages et inconvénients. Dans le cas des VQE \cite{gran_brief_2020}-\cite{ramoa_reducing_2025},
+les algorithmes ont été présentés en ordre croissant d'optimalité \cite{ramoa_reducing_2025}. En effet, les différents opérateurs nécessitent
 de moins en moins de portes contrôlées et produisent des circuits de moins en moins profonds (deux métriques importantes pour les ordinateurs NISQ).
 Cependant, la complexité d'implémentation des algorithmes augmente avec leur optimalité.
 
-Un autre avantage des méthodes basées sur ADAPT-VQE \cite{ADAPT_VQE} est la possibilité d'implémenter des sous-routines additionnelles pour
-augmenter l'efficacité du circuit ou réduire le nombre de mesures. Parmi celles-ci figurent TETRIS et le recyclage de la hessienne \cite{CEO_ADAPT_VQE}.
+Un autre avantage des méthodes basées sur ADAPT-VQE \cite{grimsley_adaptive_2019} est la possibilité d'implémenter des sous-routines additionnelles pour
+augmenter l'efficacité du circuit ou réduire le nombre de mesures. Parmi celles-ci figurent TETRIS et le recyclage de la hessienne \cite{ramoa_reducing_2025}.
 
 Les algorithmes basés sur l'évolution en temps imaginaire offrent aussi des avantages, mais leur plus grand désavantage est l'application de
 l'exponentielle, une opération non unitaire qui engendre des coûts non négligeables en profondeur de circuit.
