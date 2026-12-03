@@ -5,31 +5,31 @@ ou corrective (limiter ses conséquences s'il survient). Aussi, chaque risque es
 que de conséquences.
 
 % \evaluation{probabilité}{conséquences}, chacune sur 5
-\providecommand{\evaluation}[2]{\hfill\textit{Probabilité : #1/5 \quad Conséquences : #2/5}\par}
+\providecommand{\evaluation}[3]{\hfill\textit{Responsable : #3 \quad Probabilité : #1/5 \quad Conséquences : #2/5}\par}
 
     \subsection{Risques techniques}
         \begin{enumerate}[label=R\arabic*, wide=0pt, leftmargin=*, series=risques]
-            \item \textbf{Ressources trop coûteuses.} \evaluation{3}{3}
+            \item \textbf{Ressources trop coûteuses.} \evaluation{3}{3}{Product Owner}
             La méthode choisie pourrait être trop coûteuse en qubits, ou les circuits utilisés trop profonds,
             pour être simulés sur un ordinateur classique.
 
             \textit{Mitigation :} changer de molécule afin de simplifier le problème et d'obtenir au moins
             un résultat fonctionnel.
 
-            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}
+            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}{Développeurs}
             Sur un ordinateur quantique réel, les mesures pourraient manquer de cohérence.
 
             \textit{Mitigation :} effectuer d'abord les calculs sur simulateur, puis limiter la profondeur
             des circuits exécutés sur du matériel réel.
 
-            \item \textbf{Plateaux stériles.} \evaluation{2}{4}
+            \item \textbf{Plateaux stériles.} \evaluation{2}{4}{Développeurs}
             Une profondeur excessive peut mener à des plateaux stériles (\textit{barren plateaus}) :
             le paysage de coût devient plat et les gradients s'annulent de manière exponentielle
             avec la taille du système, ce qui rend la recherche de l'état fondamental impossible.
 
             \textit{Mitigation :} changer de molécule ou modifier le bassin (\textit{pool}) d'opérateurs.
 
-            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}
+            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}{Développeur}
             Le circuit paramétré (ansatz) pourrait ne pas contenir l'état fondamental, en raison d'une
             rigidité structurelle.
 
@@ -39,7 +39,7 @@ que de conséquences.
 
     \subsection{Risques de gestion de projet}
         \begin{enumerate}[resume*=risques]
-            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}
+            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}{Tous}
             Le plus grand risque de gestion est de ne pas prévoir la surcharge de travail de la fin de session.
 
             \textit{Mitigation préventive :} prendre de l'avance sur l'échéancier et se familiariser avec
@@ -52,7 +52,7 @@ que de conséquences.
 
     \subsection{Risques externes}
         \begin{enumerate}[resume*=risques]
-            \item \textbf{Indisponibilité d'un membre.} \evaluation{2}{3}
+            \item \textbf{Indisponibilité d'un membre.} \evaluation{2}{3}{Scrum Master}
             Un membre de l'équipe pourrait devenir indisponible.
 
             \textit{Mitigation :} mêmes mesures que pour R5 ; se familiariser avec le travail des autres
@@ -61,7 +61,7 @@ que de conséquences.
 
     \subsection{Risques organisationnels}
         \begin{enumerate}[resume*=risques]
-            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}
+            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}{Développeurs}
             Des modules développés séparément pourraient ne pas fonctionner ensemble. Par exemple, la génération
             de l'hamiltonien et la construction de l'ansatz, développées par deux personnes différentes,
             pourraient être incompatibles une fois combinées.

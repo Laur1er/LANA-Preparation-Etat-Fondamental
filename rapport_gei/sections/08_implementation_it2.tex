@@ -19,13 +19,11 @@ Cette partie devrait durer 2 semaines, soit du 2 novembre au 16 novembre.
     Finalement, déterminer un cas d'usage prendra un temps maximal d'une heure. Nous avons attribué des points sur une échelle de 1 à 10, 
     les détails sont présentés dans la section des "user stories". Bref, nous avons 8h de compréhension totale à faire,
     en tant qu'équipe, un total de 14h d'implémentation et 1h pour la détermination d'un cas d'usage. Ceci dit, ce plan n'est qu'une prévision.
-    \newpage
-
+    
     \subsection{Tâches}
     Cette section fait l'ébauche des tâches à effectuer pour l'itération 2. Elle peut comprendre des user stories
     ou bien des exigences. Chaque tâche est accompagnée d'un pointage (pts), d'un identifiant (ID) et d'un statut.
 
-    \begin{figure}[H]
         % \tache{pts}{ID}{Titre}{Description}{Critère d'acceptation}{Priorité}{Statut}
         \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
         {\footnotesize
@@ -36,12 +34,12 @@ Cette partie devrait durer 2 semaines, soit du 2 novembre au 16 novembre.
             \midrule
             \endhead
 
-                \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{En cours}
+                \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{Reportée}
                 \tache{5}{SF-2}{Contraintes d'implémentation}{Construire l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner.}{H$_2$ en STO-3G : 4~qubits, hamiltonien hermitien, plus petite valeur propre égale à l'énergie FCI de PySCF à $\epsilon$~Ha près.}{Haute}{\textcolor{green}{Terminée}}
-                \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Moyenne}{En cours}
+                \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Moyenne}{Reportée}
                 \tache{10}{SF-4}{Algorithme}{Implémenter CEO-ADAPT-VQE : une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne le circuit et l'énergie de l'état fondamental.}{Pour H$_2$ en STO-3G, \textit{CEO\_ADAPT} converge vers l'énergie FCI de PySCF à $\epsilon$~Ha près et le circuit retourné prépare un état dont l'énergie mesurée correspond à l'énergie retournée.}{Haute}{\textcolor{green}{Terminée}}
                 \tache{5}{US-08}{Justification du cas d'usage}{Justifier le cas d'usage, le système simplifié et le protocole d'évaluation.}{Le projet apporte une méthode plus efficace ou une solution nouvelle ; le problème simplifié n'est pas trivial.}{Moyenne}{\textcolor{green}{Terminée}}
-                \tache{4}{US-12}{Compréhension initiale}{En tant que développeur, je veux comprendre l'algorithme CEO-ADAPT-VQE afin de pouvoir l'implémenter.}{Chaque développeur peut expliquer les étapes de l'algorithme à l'équipe.}{Haute}{En cours}
+                \tache{4}{US-12}{Compréhension initiale}{En tant que développeur, je veux comprendre l'algorithme CEO-ADAPT-VQE afin de pouvoir l'implémenter.}{Chaque développeur peut expliquer les étapes de l'algorithme à l'équipe.}{Haute}{Reportée}
                 \tache{6}{US-13}{Modulation}{En tant que développeur, je veux que le code soit bien séparé en modules afin que chaque étape puisse être développée et testée indépendamment.}{Chaque module s'importe et fonctionne seul ; des tests unitaires le vérifient.}{Haute}{\textcolor{green}{Terminée}}
                 \tache{3}{US-14}{VQE solver}{En tant que développeur, je veux un solveur VQE afin d'optimiser les paramètres d'un ansatz donné.}{Pour un ansatz fixé, le solveur retourne les paramètres optimaux et l'énergie associée.}{Haute}{\textcolor{green}{Terminée}}
                 \tache{1}{US-15}{Opérateurs}{En tant que développeur, je veux les opérateurs de création et d'annihilation qubit ainsi que les excitations qubit afin de construire le bassin d'opérateurs.}{Les opérateurs sont construits et vérifiés par des tests unitaires.}{Moyenne}{\textcolor{green}{Terminée}}
@@ -50,10 +48,15 @@ Cette partie devrait durer 2 semaines, soit du 2 novembre au 16 novembre.
                 \tache{9}{US-18}{CEO-ADAPT}{En tant que développeur, je veux le pipeline complet de CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien.}{Le pipeline s'exécute de bout en bout sur H$_2$ et satisfait le critère de SF-4.}{Haute}{\textcolor{green}{Terminée}}
                 \tache{1}{US-19}{Ansatz}{En tant que développeur, je veux améliorer la construction de l'ansatz afin de réduire le coût des circuits.}{L'ansatz amélioré réduit la profondeur ou le nombre de CNOT sans perte de précision.}{Basse}{\textcolor{green}{Terminée}}
             \bottomrule
+            \caption{Tableau des tâches de l'itération 2}
         \end{xltabular}
     }
-    \caption{Tableau des tâches de l'itération 2}
-\end{figure}
+    \subsection{Definition of DONE}
+        Afin qu'une tâche soit considérée comme terminée, elle peut être :
+        \begin{itemize}
+            \item vérifiée par un autre membre de l'équipe ;
+            \item testée à l'aide de tests unitaires.
+        \end{itemize}
 \subsection{Historique des rencontres}
 \begin{enumerate}[label=Rencontre\;\,\arabic*, wide=0pt]
     
@@ -70,13 +73,12 @@ Cette partie devrait durer 2 semaines, soit du 2 novembre au 16 novembre.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Burndown_sprint1}
+    \includegraphics[width=0.8\textwidth]{burndown_2.png}
     \caption{Burndown chart de l'itération 2}
-    \label{fig:burndown_sprint1}
+    \label{fig:Diagramme burndown de l'itération 2}
 \end{figure}
 
   \subsection{Réalité du sprint}
         Il semble que la compréhension a pris un peu plus de temps que prévu. Entre les différentes étapes de l'implémentation, nous avons dû
         prendre des pauses pour mettre plus de temps sur la compréhension. De manière uniforme, il y a eu une addition d'environ 4h pour chaque
-        personne dans l'équipe pour la compréhension du projet. Ces 16h supplémentaires est la raison derrière la variation de la courbe réelle, mais nous avons fini dans le délai de 14 jours.
-
+        personne dans l'équipe pour la compréhension du projet. Ces 16h supplémentaires est la raison derrière la variation de la courbe réelle, mais nous avons fini dans le délai de 14 jours. Nous avons aussi rencontré un problème au niveau de la génération de résultats et donc les tâches liées aux spécifications des résultats ont été reportées à la prochaine itération.

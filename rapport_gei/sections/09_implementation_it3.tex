@@ -1,12 +1,13 @@
 \section{Implémentation, cas d'usage et présentation}
-\subsection{Rôles}
-    L'affectation des rôles peut être modifiée en tout temps.
-    \begin{itemize}
-        \item Product Owner: Laurier Perron
-        \item Scrum Master: Amarey Hajouji Idrissi Rios
-        \item Développeurs: Anthony Dubeau et Nathan Gingras
-    \end{itemize}
-    \subsection{Planification du TBD sprint}
+    \subsection{Rôles}
+        L'affectation des rôles peut être modifiée en tout temps.
+        \begin{itemize}
+            \item Product Owner: Laurier Perron
+            \item Scrum Master: Amarey Hajouji Idrissi Rios
+            \item Développeurs: Anthony Dubeau et Nathan Gingras
+        \end{itemize}
+    \subsection{Planification du sprint 3}
+    \subsection{Planification}
         La grande priorité de ce sprint est la préparation pour la présentation orale du 7 décembre 2026. L'équipe doit séparer les tâches 
         équitablement puis ensuite préparer un support visuel pour aider le public à comprendre la matière et pour aider la personne qui 
         présente à se situé. La préparation orale est fortement nécessaire aussi. On ne demmande pas à chacun de rédiger et apprendre un texte
@@ -19,26 +20,47 @@
         nous voulons terminer le tout pour la présentation le 7 décembre, idéalement.        
     
     \subsection{Tâches}
-
-        \begin{figure}[I]
         % \tache{pts}{ID}{Titre}{Description}{Critère d'acceptation}{Priorité}{Statut}
-            \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
-            {\footnotesize
-            \renewcommand{\arraystretch}{1.25}
-            \begin{xltabular}{\textwidth}{@{}c l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
-                \toprule
-                \textbf{Pts} & \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
-                \midrule
-                \endhead
+        \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
+        {\footnotesize
+        \renewcommand{\arraystretch}{1.25}
+        \begin{xltabular}{\textwidth}{@{}c l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
+            \toprule
+            \textbf{Pts} & \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
+            \midrule
+            \endhead
 
-                    \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{En cours}
-                    \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Haute}{En cours}
-                    \tache{9}{TBD}{Jupyter-Préparation d'état}{Créer un tutoriel pour l'implémentation de CEO-ADAPT sur un Jupyter notebook.}{À la fin du tutoriel, l'utilisateur sera capable de préparer l'état fondamental de la molécule en implémentant CEO-ADAPT VQE}{Moyenne}{En cours}
-                    \tache{6}{TBD}{Création du support visuelle}{Conceptualiser et compléter le support visuel pour la présentation orale du projet le 7 décembre.}{Le support visuelle est revue par toute l'équipe et contient toute le matériel nécessaire pour la présentation.}{Haute}{En cours}
-                    \tache{4}{TBD}{Préparation Orale}{Préparation et maîtrise du contenu du projet pour la préparation orale}{Chaque membre doit bien maîtriser son sujet à un niveau élevé pour être à l'aise de présenter en avant d'un public, les membres de l'équipes réviserons les capacités de chacun.}{Haute}{En cours}
-                    \tache{3}{US-17}{Mesures}{En tant que développeur, je veux regrouper tout ce qui touche à la simulation et aux mesures afin d'évaluer l'énergie et les gradients.}{Les valeurs mesurées sur simulateur correspondent aux valeurs exactes à la précision statistique près.}{Haute}{E cours}
-                \bottomrule
-        \end{xltabular}
-        }
-            \caption{Tableau des tâches de l'itération TBD}
-        \end{figure}
+                \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{En cours}
+                \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Haute}{En cours}
+                \tache{4}{US-12}{Compréhension initiale}{En tant que développeur, je veux comprendre l'algorithme CEO-ADAPT-VQE afin de pouvoir l'implémenter.}{Chaque développeur peut expliquer les étapes de l'algorithme à l'équipe.}{Haute}{En cours}
+                \tache{3}{US-17}{Mesures}{En tant que développeur, je veux regrouper tout ce qui touche à la simulation et aux mesures afin d'évaluer l'énergie et les gradients.}{Les valeurs mesurées sur simulateur correspondent aux valeurs exactes à la précision statistique près.}{Haute}{En cours}
+                \tache{9}{US-20}{Jupyter-Préparation d'état}{En tant que developpeur, je veux créer un tutoriel pour l'implémentation de CEO-ADAPT sur un Jupyter notebook afin de facilité la prise en charge du packet par l'utilisateur.}{À la fin du tutoriel, l'utilisateur sera capable de préparer l'état fondamental de la molécule en implémentant CEO-ADAPT VQE}{Moyenne}{En cours}
+                \tache{6}{US-21}{Création du support visuelle}{En tant que product owner, je souhaite conceptualiser et compléter le support visuel pour la présentation orale du projet le 7 décembre.}{Le support visuelle est revue par toute l'équipe et contient toute le matériel nécessaire pour la présentation.}{Haute}{En cours}
+                \tache{4}{US-22}{Préparation Orale}{En tant que membre de l'équipe, je veux préparer et maîtriser le contenu du projet pour la préparation orale afin de proposer une présentation professionelle.}{Chaque membre doit bien maîtriser son sujet à un niveau élevé pour être à l'aise de présenter en avant d'un public, les membres de l'équipes réviserons les capacités de chacun.}{Haute}{En cours}
+                
+            \bottomrule
+            \caption{Tableau des tâches de l'itération 3}
+    \end{xltabular}
+    }
+    \subsection{Definition of DONE}
+        Afin qu'une tâche soit considérée comme terminée, elle peut être :
+        \begin{itemize}
+            \item vérifiée par un autre membre de l'équipe ;
+            \item testée à l'aide de tests unitaires.
+        \end{itemize}
+\subsection{Historique des rencontres}
+\begin{enumerate}[label=Rencontre\;\,\arabic*, wide=0pt]
+    
+    \item : 20 novembre pendant 2h en classe
+    \item : 23 novembre pendant 1h en classe
+    \item : 26 novembre pendant 2h30 min en classe et en fin de classe 
+    \item : 30 novembre pendant 1h30 en classe
+    \item : 2 décembre pendant 1h30 en classe et en fin de classe
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{burndown_3.png}
+\caption{Burndown chart de l'itération 2}
+\label{fig:Diagramme burndown de l'itération 3}
+\end{figure}
