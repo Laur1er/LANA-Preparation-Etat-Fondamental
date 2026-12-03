@@ -42,6 +42,7 @@ class BaseSupportBlock(ABC):
         ansatz: QuantumCircuit,
         gradients: list[float],
         param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Améliore l'ansatz selon les règles de CEO-ADAPT-VQE grâce aux
@@ -51,6 +52,9 @@ class BaseSupportBlock(ABC):
             ansatz: circuit auquel on doit ajouter une amélioration.
             gradients: les gradients associés aux différentes qes. L'ordre est maintenue.
             param_ix: l'index du premier nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz et le nombre de paramètres ajoutés.

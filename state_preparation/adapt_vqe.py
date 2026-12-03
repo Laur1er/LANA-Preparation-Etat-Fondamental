@@ -143,8 +143,12 @@ class ADAPT_VQE:
         simulator = ExactSimulator(self.hamiltonian)
         generators = self.pool.get_operators()
 
-        ansatz = self._hartree_fock_circuit()
+        hartree_fock = self._hartree_fock_circuit()
+        ansatz = hartree_fock.copy()
         parameters: list[float] = []
+
+        # Générateur de chaque paramètre de l'ansatz, pour le gradient exact du VQE.
+        ansatz_generators: list[SparsePauliOp] = []
         energy = float(simulator.energy(ansatz))
         energy_history = [energy]
 
@@ -162,12 +166,17 @@ class ADAPT_VQE:
                 break
 
             ansatz, num_added = self.pool.improve_ansatz(
-                ansatz, gradients, len(parameters)
+                ansatz, gradients, len(parameters), ansatz_generators
             )
             parameters.extend([0.0] * num_added)
 
             optimization = minimize_expectation_value(
-                simulator, ansatz, parameters, minimize
+                simulator,
+                ansatz,
+                parameters,
+                minimize,
+                generators=ansatz_generators,
+                initial_state=hartree_fock,
             )
             energy = float(optimization.fun)
             parameters = optimization.x.tolist()
@@ -181,7 +190,15 @@ class ADAPT_VQE:
                 RuntimeWarning,
             )
 
-        transpiled = transpile(ansatz, basis_gates=BASIS_GATES, optimization_level=1)
+        # On transpile le circuit avec ses paramètres optimaux assignés : avec des
+        # paramètres libres, les angles des portes MVP deviennent des expressions
+        # symboliques qui grossissent à chaque porte, et transpile devient très lent.
+        bound_ansatz = ansatz.assign_parameters(
+            dict(zip(ansatz.parameters, parameters))
+        )
+        transpiled = transpile(
+            bound_ansatz, basis_gates=BASIS_GATES, optimization_level=1
+        )
 
         return ResultsADAPT(
             energy=energy,

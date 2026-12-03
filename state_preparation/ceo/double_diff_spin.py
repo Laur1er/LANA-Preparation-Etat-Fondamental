@@ -45,13 +45,14 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
         support = [support[0], support[3], support[2], support[1]]
         qe_03_21 = double_qubit_excitation_operator(support, self.num_qubits)
 
-        return [qe_01_23, qe_03_21, SparsePauliOp(["I"* self.num_qubits],[0j])]
+        return [qe_01_23, qe_03_21, SparsePauliOp(["I" * self.num_qubits], [0j])]
 
     def improve_ansatz(
         self,
         ansatz: QuantumCircuit,
         gradients: list[float],
         param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Ajoute un CEO à l'ansatz selon les gradients de T1 et T2 :
@@ -63,6 +64,9 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
             ansatz: circuit à agrandir.
             gradients: les gradients des 3 opérateurs du bloc.
             param_ix: l'index du premier nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz modifié et le nombre de paramètres ajoutés.
@@ -75,10 +79,16 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
             [self.support[2], self.support[3]],
             [self.support[1], self.support[2]],
         ]
-        # Si un seul QE est non-nul, ajouter le OVP-CEO max. Ici, problème.
+        t1, t2 = self.qes[0], self.qes[1]
+
+        # Si un seul QE est non-nul, ajouter le OVP-CEO max.
         if np.count_nonzero(np.asarray(gradients)) == 1:
             param = make_parameter(param_ix)
-            sign = "diff" if gradients[0] * gradients[1] < 0 else "sum"
+            sign = (
+                "diff" if gradients[0] * gradients[1] < 0 else "sum"
+            )  # Sera toujours la somme, puisque 1 des deux est nécessairement nul.
+            if generators is not None:
+                generators.append((t1 - t2 if sign == "diff" else t1 + t2).simplify())
             ansatz.compose(
                 ovp_ceo_circuit(source_orbs, target_orbs, param, self.num_qubits, sign),
                 inplace=True,
@@ -88,6 +98,9 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
         # Sinon, on ajoute un MVP avec deux paramètres
         else:
             params = [make_parameter(param_ix), make_parameter(param_ix + 1)]
+            # T1 et T2 commutent : exp(θ1 T1 + θ2 T2) = exp(θ1 T1) exp(θ2 T2).
+            if generators is not None:
+                generators.extend([t1, t2])
             ansatz.compose(
                 mvp_ceo_circuit(source_orbs, target_orbs, params, self.num_qubits),
                 inplace=True,

@@ -23,7 +23,11 @@ class BasePool(ABC):
 
     @abstractmethod
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, energie_gradients: np.ndarray, param_ix: int
+        self,
+        ansatz: QuantumCircuit,
+        energie_gradients: np.ndarray,
+        param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Ajoute à l'ansatz la ou les portes choisies à partir des gradients.
@@ -32,6 +36,9 @@ class BasePool(ABC):
             ansatz: circuit à agrandir.
             energie_gradients: les gradients <[H, G]>, dans l'ordre de get_operators().
             param_ix: l'index du premier nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz modifié et le nombre de paramètres ajoutés.

@@ -58,6 +58,7 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
         ansatz: QuantumCircuit,
         gradients: list[float],
         param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Ajoute un CEO à l'ansatz selon les gradients des 3 QEs du support:
@@ -70,6 +71,9 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
             ansatz: circuit à agrandir.
             gradients: les gradients des 3 opérateurs du bloc.
             param_ix: l'index du premier nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz modifié et le nombre de paramètres ajoutés.
@@ -92,6 +96,8 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
                 self.num_qubits,
                 "sum",
             )
+            if generators is not None:
+                generators.append((self.qes[i] + self.qes[j]).simplify())
         else:
             params = [make_parameter(param_ix + k) for k in range(len(active))]
             circuit = mvp_ceo_circuit(
@@ -100,6 +106,8 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
                 params,
                 self.num_qubits,
             )
+            if generators is not None:
+                generators.extend(self.qes[i] for i in active)
 
         ansatz.compose(circuit, inplace=True)
         return ansatz, len(params)

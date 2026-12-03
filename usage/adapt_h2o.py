@@ -39,6 +39,12 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--output", type=Path, default=Path("results/h2o"), help="Dossier de sortie"
     )
+    parser.add_argument(
+        "--begin",
+        type=int,
+        default=1,
+        help="Numero de fichier de départ.",
+    )
     return parser.parse_args()
 
 
@@ -46,12 +52,10 @@ def main() -> None:
     """Roule CEO- et QEB-ADAPT-VQE pour chaque distance O-H et sauvegarde les résultats."""
     args = parse_arguments()
     args.output.mkdir(parents=True, exist_ok=True)
-
     configs = load_h2o_data(args.input)
 
     # Pour chaque configurations, on cherche a faire un/des ADAPT-VQE puis sortir les données comme le nombre de CNOT, Profondeur du circuit.
-    i = 1
-    for config in tqdm(configs, f"Configuration"):
+    for config in tqdm(configs[args.begin - 1 :], f"Configuration"):
 
         # Prendre les données
         distance = float(config["distance"])
@@ -109,7 +113,6 @@ def main() -> None:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             writer.writeheader()
             writer.writerows(rows)
-        i += 1
 
 
 if __name__ == "__main__":

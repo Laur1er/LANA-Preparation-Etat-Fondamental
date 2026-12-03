@@ -132,7 +132,11 @@ class CEOPool(BasePool):
         return generators
 
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+        self,
+        ansatz: QuantumCircuit,
+        gradients: list[float],
+        param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Choisit le support dont les deux plus grands gradients, en valeur absolue,
@@ -144,6 +148,9 @@ class CEOPool(BasePool):
             ansatz: circuit à agrandir.
             gradients: les gradients <[H, T]>, dans l'ordre de get_operators().
             param_ix: l'index du premier nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz modifié et le nombre de paramètres ajoutés.
@@ -159,5 +166,6 @@ class CEOPool(BasePool):
             ansatz,
             gradients[support_ix][: len(operator.qes)],
             param_ix,
+            generators,
         )
         return new_ansatz, nb_added

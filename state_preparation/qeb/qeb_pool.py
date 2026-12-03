@@ -81,7 +81,11 @@ class QEBPool(BasePool):
         return self.operators
 
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, energy_gradients: np.ndarray, param_ix: int
+        self,
+        ansatz: QuantumCircuit,
+        energy_gradients: np.ndarray,
+        param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Ajoute exp(θ T) pour l'excitation T dont le gradient est le plus grand
@@ -91,11 +95,17 @@ class QEBPool(BasePool):
             ansatz: circuit auquel on ajoute l'excitation.
             energy_gradients: les gradients <[H, T]>, dans l'ordre de get_operators().
             param_ix: l'index du nouveau paramètre.
+            generators: liste optionnelle; si elle est donnée, on y ajoute le
+                générateur anti-hermitien de chaque nouveau paramètre, dans l'ordre
+                des paramètres (pour le gradient exact de vqe_solver).
 
         Retour:
             L'ansatz et le nombre de paramètres ajoutés (1).
         """
-        support = self.supports[int(np.argmax(np.abs(energy_gradients)))]
+        operator_ix = int(np.argmax(np.abs(energy_gradients)))
+        support = self.supports[operator_ix]
+        if generators is not None:
+            generators.append(self.operators[operator_ix])
         theta = make_parameter(param_ix)
 
         if len(support) == 2:

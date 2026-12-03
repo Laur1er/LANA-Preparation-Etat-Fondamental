@@ -34,12 +34,19 @@ class SingleExcitationSupportBlock(BaseSupportBlock):
         self.qes[0] = single_qubit_excitation_operator(support, num_qubits)
 
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
+        self,
+        ansatz: QuantumCircuit,
+        gradients: list[float],
+        param_ix: int,
+        generators: list[SparsePauliOp] | None = None,
     ) -> tuple[QuantumCircuit, int]:
         """
         Ajoute exp(θ T) à l'ansatz avec le circuit minimal à 2 CNOT.
         Retourne l'ansatz et le nombre de paramètres ajoutés (1).
+        Si generators est donnée, on y ajoute T.
         """
+        if generators is not None:
+            generators.append(self.qes[0])
         theta = make_parameter(param_ix)
         gate = single_qubit_excitation_circuit(
             tuple(self.support), theta, self.num_qubits
