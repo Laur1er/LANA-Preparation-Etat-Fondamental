@@ -15,27 +15,36 @@ from .double_same_spin import DoubleExcitationSameSpinSupportBlock
 
 
 class CEOPool(BasePool):
-    """L'objet pool de l'algorithme CEO-ADAPT-VQE."""
+    """
+    Pool de l'algorithme CEO-ADAPT-VQE.
+
+    Les excitations de qubit sont regroupées par support dans des blocs
+    (BaseSupportBlock). Chaque bloc a toujours 3 opérateurs, complétés par des
+    opérateurs nuls au besoin, pour que les gradients se lisent par groupes de 3.
+
+    Attributs:
+        operators: les blocs du pool.
+        commutators: les commutateurs [H, T] de chaque opérateur, 3 par bloc.
+        num_qubits: le nombre de qubits.
+    """
 
     # Attributs
     commutators: list[SparsePauliOp]
     operators: list[BaseSupportBlock]
-    nb_params: int
     num_qubits: int
 
     def __init__(self, hamiltonian: SparsePauliOp):
         """
-        Instanciation de l'objet Pool nécéssaire au CEO-ADAPT-VQE.
+        Construit le pool et les commutateurs [H, T] pour l'hamiltonien donné.
         """
-        self.nb_params = 0
         self.operators = []
         self.commutators = []
         self._construct_pool(hamiltonian)
 
     def _construct_pool(self, hamiltonian: SparsePauliOp):
         """
-        Construction du pool d'opérateurs consitué de BaseSupportOp, les opérateurs d'excitations
-        de qubits agissant sur le même support.
+        Construit les blocs du pool (BaseSupportBlock), qui regroupent les excitations
+        de qubits agissant sur un même support, et leurs commutateurs avec l'hamiltonien.
         """
         self.num_qubits = hamiltonian.num_qubits
 
@@ -109,18 +118,34 @@ class CEOPool(BasePool):
                 commutator = hamiltonian @ eqs - eqs @ hamiltonian
                 self.commutators.append(commutator.simplify())
 
-    def get_commutators(self):
+    def get_commutators(self) -> list[SparsePauliOp]:
+        """Retourne les commutateurs [H, T], 3 par bloc, dans l'ordre de get_operators()."""
         return self.commutators
 
+    def get_operators(self) -> list[SparsePauliOp]:
+        """
+        Retourne toutes les excitations du pool, 3 par bloc (nulles comprises).
+        """
+        generators: list[SparsePauliOp] = []
+        for operators in self.operators:
+            generators.extend(operators.qes)
+        return generators
+
     def improve_ansatz(
-        self, ansatz: QuantumCircuit, gradients: list[float]
+        self, ansatz: QuantumCircuit, gradients: list[float], param_ix: int
     ) -> tuple[QuantumCircuit, int]:
         """
-        On choisit le support avec l'OVP-CEO qui a le plus grand gradient.
-        Comme gradients est la liste des valeurs moyennes de QE, on doit retrouver
-        quels QE appartient à quel BaseSupportOp.
+        Choisit le support dont les deux plus grands gradients, en valeur absolue,
+        ont la plus grande somme (le meilleur OVP-CEO possible), puis laisse le bloc
+        de ce support agrandir l'ansatz. Les gradients sont lus par groupes de 3,
+        un groupe par bloc.
 
-        Returns:
+        Args:
+            ansatz: circuit à agrandir.
+            gradients: les gradients <[H, T]>, dans l'ordre de get_operators().
+            param_ix: l'index du premier nouveau paramètre.
+
+        Retour:
             L'ansatz modifié et le nombre de paramètres ajoutés.
         """
         gradients = np.asarray(gradients).reshape(-1, 3)
@@ -133,7 +158,6 @@ class CEOPool(BasePool):
         new_ansatz, nb_added = operator.improve_ansatz(
             ansatz,
             gradients[support_ix][: len(operator.qes)],
-            self.nb_params,
+            param_ix,
         )
-        self.nb_params += nb_added
         return new_ansatz, nb_added

@@ -14,17 +14,19 @@ from .ceo_gates import ovp_ceo_circuit, mvp_ceo_circuit
 
 class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
     """
-    Les DoubleExcitationDifferentSpinSupportBlock sont des objets qui centralisent les opérateurs d'excitation
-    de qubit agissant sur un support de 4 spin-orbitales avec 2 up et 2 down. Les 2 eqs charactéristique
-    des excitation double sur ce support {a2,b2,a1,b1} sont:
+    Les DoubleExcitationDifferentSpinSupportBlock contiennent les excitations de
+    qubit agissant sur un support de 4 spin-orbitales, 2 up (a1, a2) et 2 down
+    (b1, b2). Pour le support (a1, b1, a2, b2), les deux excitations doubles qui
+    conservent le spin sont :
 
         qes[0] = T1 : a1 b1 -> a2 b2
         qes[1] = T2 : a1 b2 -> a2 b1
+        qes[2] = 0
     """
 
     def __init__(self, support: tuple[int, ...], num_qubits: int):
         """
-        Constructeur pour le DoubleExcitationDifferentSpinSupportBlock.
+        Construit le bloc pour le support (a1, b1, a2, b2).
         """
         assert (
             len(support) == 4
@@ -35,14 +37,15 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
 
     def _build_qes(self, support: tuple[int, ...]) -> list[SparsePauliOp]:
         """
-        Construit les deux opérateurs d'excitation qui conservent le spin total.
+        Construit les deux excitations qui conservent le spin total. La liste a
+        3 opérateurs (le dernier est nul) pour rester cohérente avec les autres blocs.
         """
         qe_01_23 = double_qubit_excitation_operator(support, self.num_qubits)
 
         support = [support[0], support[3], support[2], support[1]]
         qe_03_21 = double_qubit_excitation_operator(support, self.num_qubits)
 
-        return [qe_01_23, qe_03_21]
+        return [qe_01_23, qe_03_21, SparsePauliOp(["I"* self.num_qubits],[0j])]
 
     def improve_ansatz(
         self,
@@ -51,7 +54,18 @@ class DoubleExcitationDifferentSpinSupportBlock(BaseSupportBlock):
         param_ix: int,
     ) -> tuple[QuantumCircuit, int]:
         """
-        Retourne l'ansatz modifié et le nombre de paramètres ajoutés.
+        Ajoute un CEO à l'ansatz selon les gradients de T1 et T2 :
+
+            - un seul gradient non nul : OVP-CEO exp(θ (T1 ± T2)) (1 paramètre, 9 CNOT);
+            - sinon : MVP-CEO exp(θ1 T1 + θ2 T2) (2 paramètres, 13 CNOT).
+
+        Args:
+            ansatz: circuit à agrandir.
+            gradients: les gradients des 3 opérateurs du bloc.
+            param_ix: l'index du premier nouveau paramètre.
+
+        Retour:
+            L'ansatz modifié et le nombre de paramètres ajoutés.
         """
         source_orbs = [
             [self.support[0], self.support[1]],

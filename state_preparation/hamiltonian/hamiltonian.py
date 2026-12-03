@@ -12,16 +12,19 @@ def build_one_body_qubit_hamiltonian(
     creation_operators: SparsePauliOp,
 ) -> SparsePauliOp:
     """
-    Convert a one body fermionic Hamiltonian (square matrix) into a qubit Hamiltonian (SparsePauliOp) given the annihilation and creation operators (SparsePauliOp)
-    Taken from BSQ101 VQE project.
+    Convertit l'hamiltonien fermionique à un corps (matrice carrée h_pq) en
+    hamiltonien qubit, à partir des opérateurs d'annihilation et de création.
+    Repris du projet VQE de BSQ101.
 
     Args:
-        one_body (NDArray[np.complex128]): The matrix for the one body Hamiltonian
-        annihilation_operators (SparsePauliOp): Sum of two Pauli strings
-        creation_operators (SparsePauliOp): Sum of two Pauli strings (adjoint of annihilation_operators)
+        one_body (NDArray[np.complex128]): la matrice h_pq de l'hamiltonien à un corps.
+        annihilation_operators (SparsePauliOp): les opérateurs d'annihilation, chacun
+            une somme de deux chaînes de Pauli.
+        creation_operators (SparsePauliOp): les opérateurs de création (adjoints des
+            opérateurs d'annihilation).
 
-    Returns:
-        SparsePauliOp: The one body Hamiltonian as a sum of Pauli strings
+    Retour:
+        SparsePauliOp: l'hamiltonien à un corps en somme de chaînes de Pauli.
     """
 
     num_qubits = annihilation_operators[0].num_qubits
@@ -41,16 +44,19 @@ def build_two_body_qubit_hamiltonian(
     creation_operators: SparsePauliOp,
 ) -> SparsePauliOp:
     """
-    Convert a two body fermionic Hamiltonian (four dimensions square array) into a qubit Hamiltonian (SparsePauliOp) given the annihilation and creation operators (SparsePauliOp)
-    Taken from BSQ101 VQE project.
+    Convertit l'hamiltonien fermionique à deux corps (tenseur h_pqrs à 4 indices)
+    en hamiltonien qubit, à partir des opérateurs d'annihilation et de création.
+    Repris du projet VQE de BSQ101.
 
     Args:
-        one_body (NDArray[np.complex128]): The array for the two body Hamiltonian
-        annihilation_operators (SparsePauliOp): Sum of two Pauli strings
-        creation_operators (SparsePauliOp): Sum of two Pauli strings (adjoint of annihilation_operators)
+        two_body (NDArray[np.complex128]): le tenseur h_pqrs de l'hamiltonien à deux corps.
+        annihilation_operators (SparsePauliOp): les opérateurs d'annihilation, chacun
+            une somme de deux chaînes de Pauli.
+        creation_operators (SparsePauliOp): les opérateurs de création (adjoints des
+            opérateurs d'annihilation).
 
-    Returns:
-        SparsePauliOp: The two body Hamiltonian as a sum of Pauli strings
+    Retour:
+        SparsePauliOp: l'hamiltonien à deux corps en somme de chaînes de Pauli.
     """
 
     num_qubits = annihilation_operators[0].num_qubits
@@ -77,17 +83,20 @@ def build_qubit_hamiltonian(
     creation_operators: SparsePauliOp,
 ) -> SparsePauliOp:
     """
-    Build a qubit Hamiltonian from the one body and two body fermionic Hamiltonians.
-    Taken from BSQ101 VQE project.
+    Construit l'hamiltonien qubit total à partir des hamiltoniens fermioniques
+    à un et à deux corps : H = h_pq + 1/2 h_pqrs.
+    Repris du projet VQE de BSQ101.
 
     Args:
-        one_body (NDArray[np.complex128]): The matrix for the one body Hamiltonian
-        two_body (NDArray[np.complex128]): The array for the two body Hamiltonian
-        annihilation_operators (SparsePauliOp): Sum of two Pauli strings
-        creation_operators (SparsePauliOp): Sum of two Pauli strings (adjoint of annihilation_operators)
+        one_body (NDArray[np.complex128]): la matrice h_pq de l'hamiltonien à un corps.
+        two_body (NDArray[np.complex128]): le tenseur h_pqrs de l'hamiltonien à deux corps.
+        annihilation_operators (SparsePauliOp): les opérateurs d'annihilation, chacun
+            une somme de deux chaînes de Pauli.
+        creation_operators (SparsePauliOp): les opérateurs de création (adjoints des
+            opérateurs d'annihilation).
 
-    Returns:
-        SparsePauliOp: The total Hamiltonian as a sum of Pauli strings
+    Retour:
+        SparsePauliOp: l'hamiltonien total en somme de chaînes de Pauli.
     """
 
     one_body_qubit_hamiltonian = build_one_body_qubit_hamiltonian(

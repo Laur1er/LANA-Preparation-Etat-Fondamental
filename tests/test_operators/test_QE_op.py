@@ -2,7 +2,7 @@ import pytest
 import numpy as np
 
 from state_preparation import (
-    simple_qubit_excitation_operator,
+    single_qubit_excitation_operator,
     double_qubit_excitation_operator,
 )
 
@@ -35,7 +35,7 @@ def test_single_qe_op(support, num_qubits):
     exp[ix_init_state, ix_final_state] -= 1
     exp[ix_final_state, ix_init_state] += 1
 
-    qe = simple_qubit_excitation_operator(support, num_qubits)
+    qe = single_qubit_excitation_operator(support, num_qubits)
     assert np.all(qe.to_matrix() == exp)
 
 

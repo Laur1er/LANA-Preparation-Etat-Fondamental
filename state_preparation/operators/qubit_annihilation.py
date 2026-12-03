@@ -3,7 +3,20 @@ from qiskit.quantum_info import SparsePauliOp, Pauli
 
 
 def qubit_annihilation(qubit: int, num_qubit: int):
-    """Build the qubit annhilation operator given the qubit it acts on and the number of total qubits."""
+    """
+    Construit l'opérateur d'annihilation de qubit Q = (X + iY) / 2 = |0><1|
+    sur un qubit donné.
+
+    Contrairement à l'opérateur fermionique, il n'a pas de chaîne de Z
+    (pas de Jordan-Wigner).
+
+    Args:
+        qubit: l'indice du qubit sur lequel l'opérateur agit.
+        num_qubit: le nombre total de qubits.
+
+    Retour:
+        Le SparsePauliOp de Q.
+    """
     pauli_x = np.zeros(num_qubit)
     pauli_x[qubit] += 1
 

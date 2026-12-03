@@ -1,61 +1,23 @@
-"""
-Les fonctions à compléter se trouvent dans les quatre scripts numérotés.
-"""
+import numpy as np
 
-from __future__ import annotations
-
-import argparse
 from dataclasses import dataclass
-from pathlib import Path
-
-import matplotlib.pyplot as plt
 
 
 @dataclass
-class Options:
-    """Options de la ligne de commande."""
+class MolecularData:
+    """Données nécessaires à la construction de l'hamiltonien électronique."""
 
-    no_plots: bool = False
-    maxiter: int = 40
-    shots: int = 1024
-    seed: int = 8398
-
-
-def parser(description):
-    """Parser des options de la ligne de commande."""
-    result = argparse.ArgumentParser(description=description)
-    result.add_argument(
-        "--no-plots", action="store_true", help="Exécuter sans figures."
-    )
-    result.add_argument(
-        "--maxiter", type=int, default=40, help="Budget COBYLA (laboratoire 4)."
-    )
-    result.add_argument(
-        "--shots", type=int, default=1024, help="Nombre de mesures par circuit."
-    )
-    result.add_argument("--seed", type=int, default=8398)
-    return result
-
-
-def launch(main, description):
-    """Rouler le script principal main() avec les options de la ligne de commande."""
-    options = Options(**vars(parser(description).parse_args()))
-    try:
-        main(options)
-    except NotImplementedError as exc:
-        print(f"Exercice à compléter : {exc}.")
-
-
-def show_circuit(circuit, title, options):
-    """Affiche le circuit quantique."""
-    print(f'\n{title}\n{circuit.draw(output="text")}')
-    if not options.no_plots:
-        figure = circuit.draw(output="mpl")
-        figure.suptitle(title)
-    return circuit
-
-
-def finish(options):
-    """Afficher les figures seulement si l'option est choisie."""
-    if not options.no_plots:
-        plt.show()
+    nuclear_energy: float  # Répulsion nucléaire seule
+    constant_energy: float  # Répulsion nucléaire + énergie des orbitales gelées (constante de l'hamiltonien)
+    one_body: np.ndarray  # h_pq effectif, base d'orbitales de spin (espace actif)
+    two_body: (
+        np.ndarray
+    )  # h_pqrs, convention des physiciens, base d'orbitales de spin (espace actif)
+    n_electrons: int  # Nombre d'électrons dans l'espace actif
+    frozen_orbitals: list[int]  # Indices des orbitales moléculaires gelées
+    active_orbitals: list[int]  # Indices des orbitales moléculaires actives
+    energy_hartree_fock: float
+    energy_fci: float  # Énergie exacte dans l'espace actif (référence pour le VQE)
+    density_matrix: (
+        np.ndarray
+    )  # Gardée pour servir de point de départ au calcul suivant

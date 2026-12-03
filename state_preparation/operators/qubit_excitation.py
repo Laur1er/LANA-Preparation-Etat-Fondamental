@@ -3,12 +3,20 @@ from qiskit.quantum_info import SparsePauliOp
 from .qubit_annihilation import qubit_annihilation
 
 
-def simple_qubit_excitation_operator(
+def single_qubit_excitation_operator(
     support: tuple[int, ...], num_qubits: int
 ) -> SparsePauliOp:
     """
-    Construit l'opérateur d'excitation de qubit simple T_{a->b} où a est
-    le premier indice du support et b le deuxième.
+    Construit l'opérateur d'excitation de qubit simple (anti-hermitien)
+
+        T_{a->b} = Q_b^† Q_a - h.c.
+
+    Args:
+        support: (a, b), l'excitation déplace l'électron du qubit a vers le qubit b.
+        num_qubits: le nombre total de qubits.
+
+    Retour:
+        Le SparsePauliOp de T_{a->b}.
     """
     assert (
         len(support) == 2
@@ -27,10 +35,16 @@ def double_qubit_excitation_operator(
     support: tuple[int, ...], num_qubits: int
 ) -> SparsePauliOp:
     """
-    Construit l'opérateur d'excitation de qubit double T_{ab->cd}
+    Construit l'opérateur d'excitation de qubit double (anti-hermitien)
+
+        T_{ab->cd} = Q_a Q_b Q_c^† Q_d^† - h.c.
 
     Args:
-        support: (a, b, c, d), les indices de qubits affectés dans le bon ordre.
+        support: (a, b, c, d), l'excitation déplace les électrons de (a, b) vers (c, d).
+        num_qubits: le nombre total de qubits.
+
+    Retour:
+        Le SparsePauliOp de T_{ab->cd}.
     """
     assert (
         len(set(support)) == 4

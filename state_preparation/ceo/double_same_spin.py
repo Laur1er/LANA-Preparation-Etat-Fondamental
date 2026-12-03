@@ -11,9 +11,9 @@ from ..utils import make_parameter
 
 class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
     """
-    Les DoubleExcitationSameSpinSupportBlock sont des objets qui centralisent les opérateurs d'excitation
-    de qubit agissant sur un support de 4 spin-orbitales de même type. Les trois eqs charactéristique
-    des excitation double sur un support de même type {a,b,c,d} sont:
+    Les DoubleExcitationSameSpinSupportBlock contiennent les excitations de qubit
+    agissant sur un support de 4 spin-orbitales de même spin. Les trois excitations
+    doubles possibles sur le support (a, b, c, d) sont :
 
         T_{ab->cd}
         T_{ac->bd}
@@ -21,7 +21,7 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
 
     Attributs:
 
-        support -> Sous-ensemble de quatres indices des qubits représentant les spin-orbitales de même type.
+        support -> Les quatre indices des qubits (spin-orbitales de même spin).
 
         qes -> Liste des 3 opérateurs.
 
@@ -29,7 +29,7 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
 
     def __init__(self, support: tuple[int, ...], num_qubits: int):
         """
-        Constructeur pour les DoubleExcitationSameSpinSupportBlock.
+        Construit le bloc pour le support (a, b, c, d).
         """
         assert (
             len(support) == 4
@@ -40,7 +40,7 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
 
     def _build_qes(self, support: tuple[int, ...]) -> list[SparsePauliOp]:
         """
-        Contructs the 3 double qubit excitation operators for a support of same sign spin-orbitals.
+        Construit les trois opérateurs d'excitation qui conservent le spin total.
         """
 
         qe_01_23 = double_qubit_excitation_operator(support, self.num_qubits)
@@ -66,7 +66,13 @@ class DoubleExcitationSameSpinSupportBlock(BaseSupportBlock):
             - Plusieurs QEs avec un gradient non-nul: MVP-CEO avec un paramètre
               par QE non-nul (2 ou 3 paramètres, 13 CNOTs).
 
-        Retourne l'ansatz modifié et le nombre de paramètres ajoutés.
+        Args:
+            ansatz: circuit à agrandir.
+            gradients: les gradients des 3 opérateurs du bloc.
+            param_ix: l'index du premier nouveau paramètre.
+
+        Retour:
+            L'ansatz modifié et le nombre de paramètres ajoutés.
         """
         s = self.support
 

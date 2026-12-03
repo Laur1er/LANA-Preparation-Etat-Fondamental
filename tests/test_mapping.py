@@ -1,17 +1,17 @@
 """
-Tests mapping.py using pytest
+Tests de mapping.py (pytest).
 """
 
 from qiskit.quantum_info import SparsePauliOp, anti_commutator
 
-from usage.utils_hamiltonian.mapping import (
+from state_preparation.hamiltonian import (
     annihilation_operators_with_jordan_wigner,
 )
 
 
 def test_annihilation_operators_with_jordan_wigner():
     """
-    Test if the annihilation and creation operators respect anticommutation relations.
+    Vérifie que les opérateurs d'annihilation et de création respectent les relations d'anticommutation.
     """
     num_orbs = 4
 

@@ -6,14 +6,15 @@ from qiskit.quantum_info import PauliList, SparsePauliOp
 
 def annihilation_operators_with_jordan_wigner(num_states: int) -> List[SparsePauliOp]:
     """
-    Builds the annihilation operators as sum of two Pauli Strings for given number of fermionic states using the Jordan Wigner mapping.
-    Taken from BSQ101 VQE project.
+    Construit les opérateurs d'annihilation fermioniques avec la transformation
+    de Jordan-Wigner, chacun en somme de deux chaînes de Pauli.
+    Repris du projet VQE de BSQ101.
 
     Args:
-        num_states (int): Number of fermionic states.
+        num_states (int): le nombre d'états fermioniques (spin-orbitales).
 
-    Returns:
-        List[SparsePauliOp]: The annihilation operators
+    Retour:
+        List[SparsePauliOp]: les opérateurs d'annihilation, un par état.
     """
 
     z_bits_1 = np.tril(np.ones((num_states, num_states)), -1)

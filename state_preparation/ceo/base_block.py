@@ -8,9 +8,9 @@ from qiskit import QuantumCircuit
 
 class BaseSupportBlock(ABC):
     """
-    Les BaseSupportBlocks sont des objets qui centralisent tous les opérateurs agissant sur
-    un seul support (sous-ensemble de spin-orbitales). Ils sont nécessaire pour l'algorithme
-    CEO-ADAPT-VQE puisqu'il jouent un rôle central dans la construction de l'ansatz.
+    Les BaseSupportBlocks regroupent tous les opérateurs agissant sur un même
+    support (sous-ensemble de spin-orbitales). Ils sont au cœur de CEO-ADAPT-VQE,
+    puisque c'est le bloc qui construit les portes ajoutées à l'ansatz.
 
     Attributs:
 
@@ -25,7 +25,8 @@ class BaseSupportBlock(ABC):
 
     def __init__(self, support: tuple[int, ...], num_qubits: int):
         """
-        Constructeur basique, le support est l'élément central de l'objet.
+        Initialise le bloc avec son support et 3 opérateurs nuls, que les
+        classes filles remplacent par leurs excitations.
         """
         self.support = support
         self.num_qubits = num_qubits

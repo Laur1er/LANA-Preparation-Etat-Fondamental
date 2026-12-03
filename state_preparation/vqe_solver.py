@@ -1,36 +1,29 @@
 from typing import Callable
 
 from qiskit import QuantumCircuit
-from qiskit.primitives import BaseSamplerV2
-from qiskit.primitives import BaseEstimatorV2
-from qiskit.quantum_info import SparsePauliOp
 from scipy.optimize import OptimizeResult
 
-from advanced_estimator.commutation.base_commutation import BaseCommutation
-from advanced_estimator import estimate_operators_expectation_values
+from .estimator_claude import ExactSimulator
 
 
 def minimize_expectation_value(
-    observable: SparsePauliOp,
+    simulator: ExactSimulator,
     ansatz: QuantumCircuit,
     starting_params: list,
     minimizer: Callable,
-    sampler: BaseSamplerV2,
-    commutation_module: BaseCommutation,
-    shots_budget: int,
 ) -> OptimizeResult:
     """
-    Uses the minimizer to search for the minimal expection value of the observable for the state that the ansatz can produce.
+    Cherche avec le minimiseur l'énergie minimale des états que l'ansatz peut produire.
 
     Args:
-        observable (SparsePauliOp): The observable which the expectation value will be minimized.
-        ansatz (QuantumCircuit): A paramtrized quantum circuit used to produce quantum state.
-        starting_params (list): The initial parameter of the circuit used to start the minimization.
-        estimator (BaseEstimatorV2): A Qiskit EstimatorV2 to estimate the expectation value of the observable.
-        minimizer (Callable): A callable function, based on scipy.optimize.minimize which only takes a function and starting params as inputs.
+        simulator (ExactSimulator): simulateur exact qui contient l'hamiltonien.
+        ansatz (QuantumCircuit): circuit paramétré qui prépare l'état quantique.
+        starting_params (list): paramètres initiaux du circuit, point de départ de la minimisation.
+        minimizer (Callable): fonction de minimisation avec la signature de
+            scipy.optimize.minimize (fonction, paramètres initiaux, method=...).
 
-    Returns:
-        OptimizeResult: The result of the optimization
+    Retour:
+        OptimizeResult: le résultat de l'optimisation (BFGS).
     """
 
     def cost_function(params):
@@ -38,14 +31,8 @@ def minimize_expectation_value(
         ansatz_parametrized = ansatz.assign_parameters(
             dict(zip(ansatz.parameters, params))
         )
-        cost = estimate_operators_expectation_values(
-            [observable], ansatz_parametrized, sampler, commutation_module, shots_budget
-        )[0]
+        return simulator.energy(ansatz_parametrized)
 
-        return cost
-
-    result = minimizer(
-        cost_function, starting_params, method="COBYLA", options={"maxiter": 1000}
-    )
+    result = minimizer(cost_function, starting_params, method="BFGS")
 
     return result

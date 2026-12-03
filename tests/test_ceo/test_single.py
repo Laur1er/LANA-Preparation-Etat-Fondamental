@@ -4,7 +4,7 @@ import numpy as np
 
 from qiskit.circuit import QuantumCircuit
 from qiskit.quantum_info import Operator
-from state_preparation import simple_qubit_excitation_operator
+from state_preparation import single_qubit_excitation_operator
 from state_preparation.ceo.single import SingleExcitationSupportBlock
 
 
@@ -26,7 +26,7 @@ def test_single_qe_excitations(support: list[int], num_qubits: int, param_value:
     matrix_circuit = Operator(qe_circuit_param).to_matrix()
 
     # Calcul de l'exponentielle exacte.
-    qe = simple_qubit_excitation_operator(support, num_qubits)
+    qe = single_qubit_excitation_operator(support, num_qubits)
     eig_vals, eig_vect = np.linalg.eig(qe.to_matrix())
     qe_exp = np.einsum(
         "ij,jk,lk->il",
