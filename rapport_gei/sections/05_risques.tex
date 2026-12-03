@@ -1,8 +1,156 @@
 % Responsable : Amarey
 \section{Risques}
-Des risques évidents qui peuvent freiner le développement de notre projet sont l'indisponibilité d'un ou des membres et la surcharge de la fin de session.
-D'un point de vue informatique, il se peut que la méthode que l'on choisit soit trop coûteuse en qubits et les circuits utilisés seront trop profond pour simuler sur un ordi classique, ou bien les mesures manqueraient de cohérence sur un ordinateur quantique.
-La profondeur excessive peut mener à des plateaux stériles (\textit{Barren Plateaus}), qui est causé par un paysage de coûts plats ou les gradients s'annulent de de manière exponentielle avec la taille du système et cela rend la recherche de l'état fondamental impossible.
-Il se peut que le circuit paramétré (Ansatz) que l'on choisit ne contient pas l'état fondamental, en raison d'une rigidité de structurelle de l'Ansatz.
-Il est possible qu'il y ait des incompatibilités dans le code.
-Par exemple, si la génération du hamiltonien et la construction du Ansatz sont développé de manière isolé (deux développeurs différents) et lorsque l'on combine les codes, le tout ne fonctionne pas.
+Chaque risque est présenté avec sa mitigation, qu'elle soit préventive (réduire la probabilité que le risque survienne)
+ou corrective (limiter ses conséquences s'il survient). Aussi, chaque risque est noté sur une échelle de 1 à 5 de probabilité ainsi
+que de conséquences.
+
+% \evaluation{probabilité}{conséquences}, chacune sur 5
+\providecommand{\evaluation}[3]{\hfill\textit{Responsable : #3 \quad Probabilité : #1/5 \quad Conséquences : #2/5}\par}
+
+    \subsection{Risques techniques}
+        \begin{enumerate}[label=R\arabic*, wide=0pt, leftmargin=*, series=risques]
+            \item \textbf{Ressources trop coûteuses.} \evaluation{3}{3}{Product Owner}
+            La méthode choisie pourrait être trop coûteuse en qubits, ou les circuits utilisés trop profonds,
+            pour être simulés sur un ordinateur classique.
+
+            \textit{Mitigation :} changer de molécule afin de simplifier le problème et d'obtenir au moins
+            un résultat fonctionnel.
+
+            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}{Développeurs}
+            Sur un ordinateur quantique réel, les mesures pourraient manquer de cohérence.
+
+            \textit{Mitigation :} effectuer d'abord les calculs sur simulateur, puis limiter la profondeur
+            des circuits exécutés sur du matériel réel.
+
+            \item \textbf{Plateaux stériles.} \evaluation{2}{4}{Développeurs}
+            Une profondeur excessive peut mener à des plateaux stériles (\textit{barren plateaus}) :
+            le paysage de coût devient plat et les gradients s'annulent de manière exponentielle
+            avec la taille du système, ce qui rend la recherche de l'état fondamental impossible.
+
+            \textit{Mitigation :} changer de molécule ou modifier le bassin (\textit{pool}) d'opérateurs.
+
+            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}{Développeur}
+            Le circuit paramétré (ansatz) pourrait ne pas contenir l'état fondamental, en raison d'une
+            rigidité structurelle.
+
+            \textit{Mitigation :} changer de molécule ou modifier le bassin d'opérateurs. Puisque l'ansatz
+            est construit dynamiquement, ce sont les seuls leviers disponibles.
+        \end{enumerate}
+
+    \subsection{Risques de gestion de projet}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}{Tous}
+            Le plus grand risque de gestion est de ne pas prévoir la surcharge de travail de la fin de session.
+
+            \textit{Mitigation préventive :} prendre de l'avance sur l'échéancier et se familiariser avec
+            le travail des autres membres.
+
+            \textit{Mitigation corrective :} retirer certaines fonctionnalités moins essentielles et consacrer
+            davantage de temps à ce cours, au détriment des parties moins essentielles des autres cours.
+            On suppose ici que l'équipe a déjà investi du temps libre supplémentaire.
+        \end{enumerate}
+
+    \subsection{Risques externes}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Indisponibilité d'un membre.} \evaluation{2}{3}{Scrum Master}
+            Un membre de l'équipe pourrait devenir indisponible.
+
+            \textit{Mitigation :} mêmes mesures que pour R5 ; se familiariser avec le travail des autres
+            permet à un membre de reprendre les tâches d'un collègue absent.
+        \end{enumerate}
+
+    \subsection{Risques organisationnels}
+        \begin{enumerate}[resume*=risques]
+            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}{Développeurs}
+            Des modules développés séparément pourraient ne pas fonctionner ensemble. Par exemple, la génération
+            de l'hamiltonien et la construction de l'ansatz, développées par deux personnes différentes,
+            pourraient être incompatibles une fois combinées.
+
+            \textit{Mitigation préventive :} bien documenter les entrées, les sorties et le fonctionnement
+            de chaque fonction.
+
+            \textit{Mitigation corrective :} comparer les fonctions et restructurer le code afin que
+            l'ensemble fonctionne.
+        \end{enumerate}
+
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+
+% Taille des cellules
+\def\cellsize{1.5}
+
+% Matrice 5x5
+\foreach \x in {1,...,5} {
+    \foreach \y in {1,...,5} {
+
+        % Score du risque
+        \pgfmathtruncatemacro{\score}{\x*\y}
+
+        % Détermination de la couleur
+        \ifnum\score<5
+            \def\cellcolor{lowrisk}
+        \else
+            \ifnum\score<10
+                \def\cellcolor{mediumrisk}
+            \else
+                \ifnum\score<16
+                    \def\cellcolor{highrisk}
+                \else
+                    \def\cellcolor{criticalrisk}
+                \fi
+            \fi
+        \fi
+
+        % Dessin de la cellule
+        \filldraw[
+            fill=\cellcolor,
+            draw=black
+        ]
+        ({(\x-1)*\cellsize},{(\y-1)*\cellsize})
+        rectangle
+        ({\x*\cellsize},{\y*\cellsize});
+
+        % Contenu de la cellule
+        \node at ({(\x-0.5)*\cellsize},
+                  {(\y-0.5)*\cellsize}) {};
+
+    }
+}
+
+% Axes
+\draw[->, thick] (0,0) -- (8.5,0)
+    node[right] {Probabilité};
+
+\draw[->, thick] (0,0) -- (0,8.5)
+    node[above] {Impact};
+
+% Valeurs des axes
+\foreach \x in {1,...,5} {
+    \node[below] at ({(\x-0.5)*\cellsize},0) {\x};
+    \node[left] at (0,{(\x-0.5)*\cellsize}) {\x};
+}
+
+\node at ({2.5*\cellsize,2.5*\cellsize}) {\textbf{R1,R7}};
+\node at ({3.5*\cellsize,1.5*\cellsize}) {\textbf{R2}};
+\node at ({1.5*\cellsize,3.5*\cellsize}) {\textbf{R3,R4}};
+\node at ({3.5*\cellsize,3.5*\cellsize}) {\textbf{R5}};
+\node at ({1.5*\cellsize,2.5*\cellsize}) {\textbf{R6}};
+
+% Ajouter les autres risques avec :
+% \node at ({(P-0.5)*\cellsize},
+%           {(I-0.5)*\cellsize}) {\textbf{R2}}; SANS LES PARENTHESES
+
+\end{tikzpicture}
+\begin{center}
+\begin{tabular}{cccc}
+    \colorbox{lowrisk}{\makebox[1.5cm][c]{Faible}} &
+    \colorbox{mediumrisk}{\makebox[1.5cm][c]{Modéré}} &
+    \colorbox{highrisk}{\makebox[1.5cm][c]{Élevé}} &
+    \colorbox{criticalrisk}{\makebox[1.5cm][c]{Critique}}
+\end{tabular}
+\end{center}
+\caption{Matrice d'évaluation des risques}
+\end{figure}
