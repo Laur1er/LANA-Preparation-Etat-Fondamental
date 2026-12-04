@@ -1,19 +1,19 @@
 \subsection{Description du système}
 
-    L'énergie d'une molécule est décrite par son hamiltonien moléculaire. Celui-ci est constitué de plusieurs termes, soit advenant
-    de l'énergie cinétique de chaque particule individuellement ($\hat{T}$), soit du potentiel advenant de l'interaction entre ces particules ($\hat{U}$).
+    L'énergie d'une molécule est décrite par son hamiltonien moléculaire. Celui-ci est constitué de plusieurs termes, soit provenant
+    de l'énergie cinétique de chaque particule individuellement ($\hat{T}$), soit du potentiel provenant de l'interaction entre ces particules ($\hat{U}$).
     \begin{equation}
         \hat{H}_{mol} = \hat{T}_n + \hat{T}_e + \hat{U}_{en} + \hat{U}_{nn} + \hat{U}_{ee} 
     \end{equation}
-    Où les indices $e$ signifient électrons et $n$ protons.
+    où les indices $e$ et $n$ désignent respectivement les électrons et les noyaux.
 
     \paragraph{Simplifications:}
-        Afin de simplifier le hamiltonien problématique, on peut faire une approximation qui facilitera énormément la démarche: l'approximation 
-        Born-Oppenheimer. Cette approximation se base sur la masse des noyaux. Comme les noyaux sont beaucoup plus massifs que les électrons,
+        Afin de simplifier l'hamiltonien problématique, on peut faire une approximation qui facilitera énormément la démarche: l'approximation 
+        de Born-Oppenheimer. Cette approximation se base sur la masse des noyaux. Comme les noyaux sont beaucoup plus massifs que les électrons,
         on peut supposer qu'ils sont immobiles par rapport aux électrons. On se met à les considérer comme des particules classiques. Dans
         ce cas, $\hat{T}_n = 0$ puisque les noyaux ne bougent pas. Aussi, comme la position des noyaux n'est plus influencée par les 
         électrons, $\hat{U}_{nn}$ vient à dépendre seulement de la position fixe de chacun des noyaux. Donc on peut simplement calculer 
-        l'énergie d'interaction noyaux à noyaux classiquement. Le hamiltonien se réexprime alors en:
+        l'énergie d'interaction noyau-noyau classiquement. L'hamiltonien se réexprime alors en:
         \begin{equation}
             \hat{H}_{mol} = U_{nn} + \hat{H}_e \quad \text{avec} \quad \hat{H}_e = \hat{T}_e + \hat{U}_{en} + \hat{U}_{ee}
         \end{equation}
@@ -21,8 +21,8 @@
         quantique puisque c'est celui qui contient les interactions électroniques, le goulot d'étranglement des méthodes classiques.
 
     \paragraph{Configurations électroniques:}
-        On sait de la mécanique quantique que les particules peuvent être décrites par des fonctions d'ondes. Pour des électrons autour 
-        d'un noyau, on peut trouver des solutions empiriques qui nous permettent d'obtenir les orbitales atomiques: les fonctions d'ondes
+        On sait de la mécanique quantique que les particules peuvent être décrites par des fonctions d'onde. Pour des électrons autour 
+        d'un noyau, on peut trouver des solutions empiriques qui nous permettent d'obtenir les orbitales atomiques: les fonctions d'onde
         de répartition des électrons autour d'un noyau. Cependant, la forme de ces solutions exactes est complexe. Pour simplifier les calculs, on doit
         utiliser une approximation: la base STO-3G. Cette base utilise 3 fonctions gaussiennes pour approximer la même distribution. 
         Les orbitales atomiques forment une base pour la position des électrons. Cependant, cette base
@@ -32,7 +32,7 @@
         dans un potentiel généré par toutes les autres particules. Avec cette approximation, on obtient notre base d'orbitales moléculaires,
         qui a exactement le même nombre d'orbitales qu'on avait d'orbitales atomiques. Selon le principe d'exclusion de Pauli, chaque orbitale,
         qu'elle soit atomique ou moléculaire, peut être occupée par deux électrons de spin opposés. On peut dès lors dupliquer nos orbitales moléculaires
-        afin d'obtenir des spin-orbitales moléculaires, qui seront la base d'occupations de nos électrons. 
+        afin d'obtenir des spin-orbitales moléculaires, qui seront la base d'occupation de nos électrons. 
 
         
     \paragraph{Hamiltonien en seconde quantification:}
@@ -43,44 +43,47 @@
             \item Les opérateurs à un corps $ \rightarrow \hat{T}_e$ et $\hat{U}_{en}$, agissant sur un seul électron à la fois.
             \item Les opérateurs à deux corps $ \rightarrow \hat{U}_{ee}$, agissant sur une paire d'électrons en simultané. 
         \end{enumerate} 
-        On peut ensuite calculer les éléments de matrices qui décriront l'énergie de chacun des sauts électroniques, c'est-à-dire l'énergie
-        affiliée au déplacement d'un électron d'une spin-orbitale à une autre dans le cas d'une excitation simple, et au déplacement corrélé de deux 
+        On peut ensuite calculer les éléments de matrice qui décriront l'énergie de chacun des sauts électroniques, c'est-à-dire l'énergie
+        associée au déplacement d'un électron d'une spin-orbitale à une autre dans le cas d'une excitation simple, et au déplacement corrélé de deux 
         électrons dans le cas d'une excitation double. % Affirmation à vérifier
-        Ces éléments de matrices donnent lieu à deux tenseurs, $h_{ij}$ et $h_{ijkl}$, qui représentent les sauts d'orbitales $i$ vers $j$ et $i,j$ vers $k,l$.
+        Ces éléments de matrice donnent lieu à deux tenseurs, $h_{ij}$ et $h_{ijkl}$, qui représentent les sauts d'orbitales $i$ vers $j$ et $i,j$ vers $k,l$.
         Pour exprimer ces transitions, on utilise les opérateurs de création et d'annihilation fermioniques: $\hat{a}^\dagger$ et $\hat{a}$. Lorsqu'appliqués
-        sur une spin-orbitale, ces opérateurs ont l'effet d'ajouter un électron sur une spin-orbitale non-occupée, ou de l'enlever. Dans le cas où on essaie
-        de créer où il y a déjà un électron ou bien d'annihiler où il n'y en a pas, l'orbitale est détruite. L'hamiltonien résultant, appelé hamiltonien 
+        sur une spin-orbitale, ces opérateurs ont l'effet d'ajouter un électron sur une spin-orbitale non occupée, ou de l'enlever. Dans le cas où on essaie
+        de créer où il y a déjà un électron ou bien d'annihiler où il n'y en a pas, le résultat est nul (l'état est annihilé). L'hamiltonien résultant, appelé hamiltonien 
         en seconde quantification, est alors:
         \begin{equation}
             \hat{H}_{e} = \sum_{i,j}^{n_0}h_{ij} \hat{a}^\dagger_i\hat{a}_j + \sum^{n_0}_{i,j,k,l} h_{ijkl} \hat{a}^\dagger_i \hat{a}^\dagger_j \hat{a}_k \hat{a}_l
         \end{equation}
 
     \paragraph{Encodage en qubits:}
-        Afin de résoudre ce hamiltonien à l'aide de l'informatique quantique, on devra utiliser un encodage dans le but d'exprimer les états de spin-orbitales 
-        moléculaires avec nos qubits. Pour ce faire, on utilise le mapping Jordan-Wigner \cite{noauthor_jordanwigner_2026} qui consiste à attribuer chaque spin-orbitale à un 
+        Afin de résoudre cet hamiltonien à l'aide de l'informatique quantique, on devra utiliser un encodage dans le but d'exprimer les états de spin-orbitales 
+        moléculaires avec nos qubits. Pour ce faire, on utilise l'encodage de Jordan-Wigner \cite{noauthor_jordanwigner_2026} qui consiste à attribuer chaque spin-orbitale à un 
         qubit. Pour que les opérateurs de création et d'annihilation obéissent toujours aux relations d'anti-commutation ($\{\hat{a}^\dagger_i,\hat{a}_j\}=\delta_{i,j}$),
         ils sont définis comme:
         \begin{equation}
-            \hat{a}^\dagger = \frac{1}{2} \left(\hat{X}_j - i\hat{Y}_j\right) \otimes_{k<j} Z_k \quad \text{et} \quad \hat{a}^\dagger = \frac{1}{2} \left(\hat{X}_j + i\hat{Y}_j\right) \otimes_{k<j} Z_k
+            \hat{a}^\dagger_j = \frac{1}{2} \left(\hat{X}_j - i\hat{Y}_j\right) \otimes_{k<j} Z_k \quad \text{et} \quad \hat{a}_j = \frac{1}{2} \left(\hat{X}_j + i\hat{Y}_j\right) \otimes_{k<j} Z_k
         \end{equation}
 
-    \begin{pictureparagraph}{
+    \begin{wrapfigure}{r}{0.3\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/H2O-molecule.png}
-        \captionof{figure}{Géométrie de l'eau \cite{benjah-bmm27_water_nodate}.}
-        \label{fig:water_molecule}}
+        \vspace{-0.5cm}
+        \includegraphics[width=0.28\textwidth]{figures/H2O-molecule.png}
+        \captionsetup{justification=centering, font=small}
+        \caption{Géométrie de la molécule d'eau~\cite{benjah-bmm27_water_nodate}.}
+        \label{fig:water_molecule}
+        \vspace{-0.3cm}
+    \end{wrapfigure}
         \paragraph{Molécule d'eau:}
             L'eau est constituée de trois atomes: deux atomes d'hydrogène et un atome d'oxygène. Chaque atome d'hydrogène est constitué d'un
             noyau (un seul proton) et d'un électron, tandis que l'atome d'oxygène est beaucoup plus massif, puisqu'il est constitué 
-            d'un noyau (de huit protons) et 8 électrons \cite{noauthor_molecule_2026}. Au total, on a 10 électrons. Ensuite, comme l'oxygène est situé dans le bloc p
-            du tableau périodique, il a cinq configurations électroniques. L'hydrogène, quant à lui, en possède seulement une. Au total, on a 7 configurations,
+            d'un noyau (huit protons) et de huit électrons \cite{noauthor_molecule_2026}. Au total, on a 10 électrons. Ensuite, comme l'oxygène est situé dans le bloc p
+            du tableau périodique, il possède cinq orbitales atomiques en base STO-3G. L'hydrogène, quant à lui, n'en possède qu'une seule. Au total, on a 7 orbitales,
             donc 14 spin-orbitales à explorer en base STO-3G. Afin de tracer sa courbe de dissociation, nous explorerons comment une élongation des liens 
             entre les atomes d'hydrogène et l'atome d'oxygène fait varier l'énergie. La figure~\ref{fig:water_molecule} présente la géométrie que nous suivrons,
-            en paramétrisant les distances. Afin de réduire le coût de simulation, nous devrons faire deux approximations. Premièrement, les électrons près du noyau, ou électrons de coeur,
-            ne participent que très peu aux intéractions avec l'hydrogène. Dans ce cas, nous pouvons gelé ces électrons en supposant qu'ils occupents les orbitales moléculaires
-            le plus près du noyaux. Ensuite, la molécule d'eau possède des doublets libres, des électrons n'intéragissant que très peu dans les liens. Au total, on peut passer de 7 orbitales moléculaires
-            à seulement 5.      
-    \end{pictureparagraph}
+            en paramétrisant les distances. Afin de réduire le coût de simulation, nous devrons faire deux approximations. Premièrement, les électrons près du noyau, ou électrons de cœur,
+            ne participent que très peu aux interactions avec l'hydrogène. Dans ce cas, nous pouvons geler ces électrons en supposant qu'ils occupent les orbitales moléculaires
+            les plus près du noyau. Ensuite, la molécule d'eau possède des doublets libres, des électrons qui n'interagissent que très peu dans les liens. Au total, on peut passer de 7 orbitales moléculaires
+            à seulement 5.
 
 
     

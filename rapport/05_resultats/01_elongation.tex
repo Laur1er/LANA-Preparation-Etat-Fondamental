@@ -2,19 +2,19 @@
 
     L'expérience consiste à comparer l'algorithme CEO-ADAPT-VQE à sa version précédente QEB-ADAPT-VQE ainsi qu'aux méthodes classiques dans le calcul de l'énergie
     fondamentale de différentes configurations de la molécule d'eau. Nous procédons à l'élongation des liens O-H de la molécule, en partant d'une configuration 
-    très condensée (0.5 angströms), jusqu'à une configuration très étendue (4 angströms ) et regardons comment l'énergie fondamentale évolue. On s'attend à ce que les énergies
-    calulées grâce aux algorithmes quantiques suivent de très près la courbe de l'algorithme classique FCI, qui prend lui aussi en compte les intéractions électroniques. 
-    Les courbes de ces trois méthodes devrait tous se trouver en dessou de l'approximation Hartree-Fock, puisqu'elle ne permet pas de bien représenter les intéractions.
+    très condensée (0.5 angströms), jusqu'à une configuration très étendue (4 angströms) et regardons comment l'énergie fondamentale évolue. On s'attend à ce que les énergies
+    calculées grâce aux algorithmes quantiques suivent de très près la courbe de l'algorithme classique FCI, qui prend lui aussi en compte les interactions électroniques. 
+    Les courbes de ces trois méthodes devraient toutes se trouver en dessous de l'approximation Hartree-Fock, puisqu'elle ne permet pas de bien représenter les interactions.
 
     \begin{figure}[H]
         \centering
         \includegraphics[width=\textwidth]{figures/dissociation_h2o.png}
-        \caption{Impact de l'élongation des lien O-H sur l'énergie fondamentale de la molécule d'eau.}
+        \caption{Impact de l'élongation des liens O-H sur l'énergie fondamentale de la molécule d'eau.}
         \label{fig:dissociation_curve}
     \end{figure}
 
-    Comme prévue, les algorithmes trouvent des énergies très similaires à la méthode FCI, et sont bels et bien en dessou de l'approximation Hartree-Fock.
-    On s'apperçoit aussi que la molécule atteint un équilibre énergétique autours de ~1 angströms, ce qui est assez près de la distance véritable soit 0.9584 angströms.
-    Étant donné de la durée de chaques simulations, nous n'avons pas rééssayé sur des intervales de distance plus petites même si ça aurait comme effet 
+    Comme prévu, les algorithmes trouvent des énergies très similaires à la méthode FCI, et sont bel et bien en dessous de l'approximation Hartree-Fock.
+    On s'aperçoit aussi que la molécule atteint un équilibre énergétique autour de 1 angström, ce qui est assez près de la distance véritable soit 0.9584 angströms.
+    Étant donné la durée de chaque simulation, nous n'avons pas réessayé avec des intervalles de distance plus petits, même si cela aurait pour effet 
     d'augmenter la précision de la distance optimale. 
 

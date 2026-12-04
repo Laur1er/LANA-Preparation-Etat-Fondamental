@@ -6,11 +6,11 @@
     \begin{equation}
         \bra{\psi} \hat{H}_e \ket{\psi} \geq E_0
     \end{equation}
-    Pour trouver cette énergie, on commence à un état de référence classique (souvent Hartree-Fock), puis on paramétrise notre état à l'aide d'un circuit paramétré: l'ansatz.
-    L'ansatz nous permet d'explorer l'espace d'Hilbert de notre état en faisant varier ses paramètres. Il existe plusieurs ansatz, inspirés ou non de la physique,
+    Pour trouver cette énergie, on part d'un état de référence classique (souvent Hartree-Fock), puis on paramétrise notre état à l'aide d'un circuit paramétré: l'ansatz.
+    L'ansatz nous permet d'explorer l'espace de Hilbert de notre état en faisant varier ses paramètres. Il existe plusieurs ansatz, inspirés ou non de la physique,
     qui permettent l'exploration de sous-espaces plus propices à une meilleure configuration électronique. Parmi ceux-ci, UCCSD est l'un des plus populaires
-    puisqu'il s'inspire des excitations fermioniques \cite{tilly_variational_2022}. Ensuite on utilise le principe variationnel comme fonction
-    de coût à minimiser à l'aide d'un optimisateur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparé
+    puisqu'il s'inspire des excitations fermioniques \cite{tilly_variational_2022}. Ensuite, on utilise le principe variationnel comme fonction
+    de coût à minimiser à l'aide d'un optimiseur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparé
     l'état fondamental \cite{gran_brief_2020}:
     \begin{algorithm}[h!]
         \caption{Variational Quantum Eigensolver}
@@ -23,7 +23,7 @@
                 \While{l'énergie n'a pas convergé}
                     \State Préparer $\ket*{\psi(\vec{\theta})} = U(\vec{\theta})\ket{\psi_0}$
                     \State Mesurer $E(\vec{\theta}) = \bra*{\psi(\vec{\theta})}\hat{H}_e\ket*{\psi(\vec{\theta})}$
-                    \State Mettre à jour $\vec{\theta}$ avec l'optimisateur classique
+                    \State Mettre à jour $\vec{\theta}$ avec l'optimiseur classique
                 \EndWhile
                 \State \Return $\vec{\theta}$, $E(\vec{\theta})$
             \EndFunction
@@ -31,8 +31,8 @@
     \end{algorithm}
     \\
     \paragraph{Avantages et limites:}
-    Malgré l'élégance de l'algorithme, certains problèmes adviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système.
-    Dans ce cas, le paysage d’optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{larocca_barren_2025}.
+    Malgré l'élégance de l'algorithme, certains problèmes surviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système.
+    Dans ce cas, le paysage d'optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{larocca_barren_2025}.
 
 
 

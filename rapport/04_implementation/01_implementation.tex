@@ -9,30 +9,30 @@
 
     \paragraph{ADAPT-VQE:}
         La classe \textbf{ADAPT-VQE} est l'élément central de notre implémentation. Sa méthode \textit{run} effectue la boucle standard décrite plus haut (algorithme~\ref{algo:adapt_vqe}).
-        Afin de pouvoir comparer les différents algorithmes, nous avons décidé de confier les deux actions qui diffèrent sur les ADAPT, la construction du pool et
-        l'amélioration de l'ansatz, à une autre classe abstraite: \textbf{BasePool}.
+        Afin de pouvoir comparer les différents algorithmes, nous avons décidé de confier les deux actions qui diffèrent d'un ADAPT à l'autre, la construction du pool et
+        l'amélioration de l'ansatz, à une classe abstraite: \textbf{BasePool}.
 
     \paragraph{BasePool:}
-        Cette classe abstraite définit les bases de chaque pool. Tous ceux qui en héritent possèdent un attribut \textit{commutators}, qui est une liste de SparsePauliOp
+        Cette classe abstraite définit les bases de chaque pool. Tous ceux qui en héritent possèdent un attribut \textit{commutators}, qui est une liste de SparsePauliOp,
         ainsi qu'une méthode \textit{get\_commutators} qui la retourne. La deuxième méthode est une méthode abstraite, \textit{improve\_ansatz}, qui doit être implémentée dans
-        ses enfants selon la manière dont ils améliorent l'ansatz.
+        ses classes enfants selon la manière dont ils améliorent l'ansatz.
 
     \paragraph{CEOPool:}
-        C'est le pool de CEO-ADAPT-VQE. Il hérite de \textbf{BasePool} donc doit implémenter \textit{improve\_ansatz}.
+        C'est le pool de CEO-ADAPT-VQE. Il hérite de \textbf{BasePool} et doit donc implémenter \textit{improve\_ansatz}.
         Comme les règles d'amélioration dépendent beaucoup des excitations de qubits (QEs) agissant sur un même support, et que chaque OVP 
-        est constitué de combinaisons linéaires de QE, nous avons décidé de mesurer seulement les commutateurs des QEs avec le hamiltonien,
+        est constitué de combinaisons linéaires de QE, nous avons décidé de mesurer seulement les commutateurs des QEs avec l'hamiltonien,
         puis ensuite de calculer l'amélioration idéale. 
         
         Pour ce faire, on doit nécessairement déléguer à un autre objet, regroupant les QEs d'un même support.
-        C'est l'idée derrière la classe abstraite \textbf{BaseSupportBlock}. Le \textbf{CEOPool} construit chaque bloc en s'inspirant du hamiltonien problématique,
-        puis entrepose les \textbf{BaseSupportBlock} dans une liste. En simultané, il calcule les commutateurs de chaque QE avec le hamiltonien.
+        C'est l'idée derrière la classe abstraite \textbf{BaseSupportBlock}. Le \textbf{CEOPool} construit chaque bloc en s'inspirant de l'hamiltonien problématique,
+        puis entrepose les \textbf{BaseSupportBlock} dans une liste. En simultané, il calcule les commutateurs de chaque QE avec l'hamiltonien.
 
         Après la mesure des commutateurs, le pool devra décider quel bloc est le candidat idéal
         avec tous les gradients qu'il reçoit. Sa méthode \textit{improve\_ansatz} calcule quel bloc a le meilleur potentiel en regardant la somme
-        des valeurs absolues des gradients d'un même support, puis demandera au bloc d'améliorer l'ansatz.
+        des valeurs absolues des gradients d'un même support, puis demande au bloc d'améliorer l'ansatz.
     
     \paragraph{BaseSupportBlock:}
-        BaseSupportBlock est la classe qui permet de regrouper chaque QE d'un même support au même endroit. Pour ce faire, il contient une liste de trois
+        BaseSupportBlock est la classe qui permet de regrouper chaque QE d'un même support au même endroit. Pour ce faire, elle contient une liste de trois
         observables nuls qui seront remplacés par des QEs. Elle contient ensuite une méthode \textit{improve\_ansatz} qui trouvera la meilleure manière de
         combiner ses QEs afin de faire un CEO. Trois classes en héritent, une par type de support:
         \begin{enumerate}
@@ -40,6 +40,6 @@
             \item DoubleExcitationSameSpinSupportBlock
             \item DoubleExcitationDifferentSpinSupportBlock
         \end{enumerate}
-        Chacun aura sa manière d'améliorer l'ansatz, décrite plus haut (algorithme \ref{algo:ceo_ameliorer_ansatz}).
+        Chacune a sa propre manière d'améliorer l'ansatz, décrite plus haut (algorithme \ref{algo:ceo_ameliorer_ansatz}).
     
     
