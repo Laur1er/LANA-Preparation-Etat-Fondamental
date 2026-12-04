@@ -34,11 +34,12 @@
     \paragraph{BaseSupportBlock:}
         BaseSupportBlock est la classe qui permet de regrouper chaque QE d'un même support au même endroit. Pour ce faire, il contient une liste de trois
         observables nuls qui seront remplacés par des QEs. Elle contient ensuite une méthode \textit{improve\_ansatz} qui trouvera la meilleure manière de
-        combiner ses QEs afin de faire un CEO. Trois classes en héritent, une par type de support:Le \textbf{CEOPool} 
+        combiner ses QEs afin de faire un CEO. Trois classes en héritent, une par type de support:
         \begin{enumerate}
             \item SingleExcitationSupportBlock
             \item DoubleExcitationSameSpinSupportBlock
             \item DoubleExcitationDifferentSpinSupportBlock
         \end{enumerate}
+        Chacun aura sa manière d'améliorer l'ansatz, décrite plus haut (algorithme \ref{algo:ceo_ameliorer_ansatz}).
     
     

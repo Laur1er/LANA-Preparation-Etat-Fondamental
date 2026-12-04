@@ -47,7 +47,15 @@ def minimize_expectation_value(
         def energy_and_gradient(params):
             return simulator.energy_and_gradient(params, generators, initial_state)
 
-        return minimizer(energy_and_gradient, starting_params, method="BFGS", jac=True)
+        # gtol par défaut (1e-5) : BFGS ne bouge pas si le gradient du nouveau
+        # paramètre est plus petit, et ADAPT ne peut plus descendre sous ce seuil.
+        return minimizer(
+            energy_and_gradient,
+            starting_params,
+            method="BFGS",
+            jac=True,
+            options={"gtol": 1e-8},
+        )
 
     def cost_function(params):
 

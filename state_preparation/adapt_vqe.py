@@ -1,3 +1,4 @@
+import time
 import warnings
 from dataclasses import dataclass, field
 from tqdm import tqdm
@@ -15,6 +16,43 @@ from .vqe_solver import minimize_expectation_value
 
 # Base de portes utilisée pour compter les CNOT, les portes et la profondeur.
 BASIS_GATES = ["cx", "u"]
+
+
+@dataclass
+class StatsIteration:
+    """
+    État de ADAPT-VQE après une itération. L'entrée k décrit l'ansatz après
+    k ajouts; l'entrée 0 est l'état Hartree-Fock.
+
+    Attributs:
+        iteration: Numéro de l'itération (0 = Hartree-Fock).
+        energy: Énergie électronique après le VQE de l'itération.
+        gradient_norm: Norme des gradients <[H, G]> du pool, mesurés sur cet état.
+        max_gradient: Plus grand |<[H, G]>| du pool, mesuré sur cet état.
+        num_params: Nombre de paramètres variationnels de l'ansatz.
+        num_added: Nombre de paramètres ajoutés à cette itération (0 pour
+            Hartree-Fock).
+        n_cnot: Nombre de CNOT du circuit transpilé.
+        circuit_depth: Profondeur du circuit transpilé.
+        n_gates: Nombre total de portes du circuit transpilé.
+        nfev: Nombre d'évaluations de l'énergie par BFGS (0 pour Hartree-Fock).
+        nit: Nombre d'itérations de BFGS (0 pour Hartree-Fock).
+        duration: Durée de l'itération en secondes (ajout, VQE, gradients et
+            transpilation).
+    """
+
+    iteration: int
+    energy: float
+    gradient_norm: float
+    max_gradient: float
+    num_params: int
+    num_added: int
+    n_cnot: int
+    circuit_depth: int
+    n_gates: int
+    nfev: int
+    nit: int
+    duration: float
 
 
 @dataclass
@@ -40,6 +78,8 @@ class ResultsADAPT:
             quantum_circuit.parameters.
         energy_history: Énergie après chaque itération; l'élément 0 est
             l'énergie Hartree-Fock.
+        iterations: Statistiques de chaque itération (StatsIteration); l'élément 0
+            est l'état Hartree-Fock.
     """
 
     energy: float
@@ -54,6 +94,7 @@ class ResultsADAPT:
     quantum_circuit: QuantumCircuit
     parameters: list[float] = field(default_factory=list)
     energy_history: list[float] = field(default_factory=list)
+    iterations: list[StatsIteration] = field(default_factory=list)
 
     def bound_circuit(self) -> QuantumCircuit:
         """Retourne l'ansatz avec les paramètres optimaux assignés."""
@@ -127,18 +168,38 @@ class ADAPT_VQE:
         paulis.discard(identity)
         return len(paulis)
 
+    @staticmethod
+    def _circuit_metrics(bound_circuit: QuantumCircuit) -> tuple[int, int, int]:
+        """
+        Transpile le circuit dans la base BASIS_GATES et retourne
+        (profondeur, nombre de portes, nombre de CNOT).
+
+        Le circuit doit avoir ses paramètres assignés : avec des paramètres libres,
+        les angles des portes MVP deviennent des expressions symboliques qui
+        grossissent à chaque porte, et transpile devient très lent.
+        """
+        transpiled = transpile(
+            bound_circuit, basis_gates=BASIS_GATES, optimization_level=1
+        )
+        return (
+            transpiled.depth(),
+            transpiled.size(),
+            transpiled.count_ops().get("cx", 0),
+        )
+
     def run(self) -> ResultsADAPT:
         """
         Roule la boucle principale de ADAPT-VQE.
 
-        À chaque itération :
-            1. mesurer les gradients <[H, G]> de tous les opérateurs du pool;
-            2. arrêter si leur norme est sous le seuil;
-            3. laisser le pool agrandir l'ansatz;
-            4. réoptimiser tous les paramètres (VQE) en partant des valeurs précédentes.
+        Les gradients <[H, G]> de tous les opérateurs du pool sont mesurés sur
+        l'état Hartree-Fock, puis à la fin de chaque itération. À chaque itération :
+            1. arrêter si la norme des gradients est sous le seuil;
+            2. laisser le pool agrandir l'ansatz;
+            3. réoptimiser tous les paramètres (VQE) en partant des valeurs précédentes;
+            4. mesurer les gradients sur le nouvel état et noter un StatsIteration.
 
         Retour:
-            Un ResultsADAPT décrivant l'ansatz final et son coût.
+            Un ResultsADAPT décrivant l'ansatz final, son coût et chaque itération.
         """
         simulator = ExactSimulator(self.hamiltonian)
         generators = self.pool.get_operators()
@@ -149,22 +210,49 @@ class ADAPT_VQE:
 
         # Générateur de chaque paramètre de l'ansatz, pour le gradient exact du VQE.
         ansatz_generators: list[SparsePauliOp] = []
+
+        def measure(
+            iteration: int, energy: float, num_added: int, nfev: int, nit: int, start: float
+        ) -> tuple[np.ndarray, StatsIteration]:
+            """Mesure les gradients et le coût du circuit de l'état actuel."""
+            bound_ansatz = ansatz.assign_parameters(
+                dict(zip(ansatz.parameters, parameters))
+            )
+            gradients = np.asarray(
+                simulator.commutator_expectations(bound_ansatz, generators)
+            )
+            depth, size, n_cnot = self._circuit_metrics(bound_ansatz)
+            stats = StatsIteration(
+                iteration=iteration,
+                energy=energy,
+                gradient_norm=float(np.linalg.norm(gradients)),
+                max_gradient=float(np.max(np.abs(gradients), initial=0.0)),
+                num_params=len(parameters),
+                num_added=num_added,
+                n_cnot=n_cnot,
+                circuit_depth=depth,
+                n_gates=size,
+                nfev=nfev,
+                nit=nit,
+                duration=time.perf_counter() - start,
+            )
+            return gradients, stats
+
+        start = time.perf_counter()
         energy = float(simulator.energy(ansatz))
         energy_history = [energy]
+        gradients, stats = measure(0, energy, 0, 0, 0, start)
+        iterations = [stats]
 
         converged = False
         num_iter = 0
 
         for _ in tqdm(range(self.max_iter), f"Boucle ADAPT"):
-            bound_ansatz = ansatz.assign_parameters(
-                dict(zip(ansatz.parameters, parameters))
-            )
-            gradients = simulator.commutator_expectations(bound_ansatz, generators)
-
-            if np.linalg.norm(gradients) < self.threshold:
+            if stats.gradient_norm < self.threshold:
                 converged = True
                 break
 
+            start = time.perf_counter()
             ansatz, num_added = self.pool.improve_ansatz(
                 ansatz, gradients, len(parameters), ansatz_generators
             )
@@ -184,21 +272,21 @@ class ADAPT_VQE:
             energy_history.append(energy)
             num_iter += 1
 
+            gradients, stats = measure(
+                num_iter,
+                energy,
+                num_added,
+                int(optimization.get("nfev", 0)),
+                int(optimization.get("nit", 0)),
+                start,
+            )
+            iterations.append(stats)
+
         if not converged:
             warnings.warn(
                 f"ADAPT-VQE n'a pas convergé en {self.max_iter} itérations.",
                 RuntimeWarning,
             )
-
-        # On transpile le circuit avec ses paramètres optimaux assignés : avec des
-        # paramètres libres, les angles des portes MVP deviennent des expressions
-        # symboliques qui grossissent à chaque porte, et transpile devient très lent.
-        bound_ansatz = ansatz.assign_parameters(
-            dict(zip(ansatz.parameters, parameters))
-        )
-        transpiled = transpile(
-            bound_ansatz, basis_gates=BASIS_GATES, optimization_level=1
-        )
 
         return ResultsADAPT(
             energy=energy,
@@ -207,10 +295,11 @@ class ADAPT_VQE:
             num_iteration=num_iter,
             num_params=len(parameters),
             num_paulis_to_mes=self._num_paulis_to_measure(generators),
-            circuit_depth=transpiled.depth(),
-            n_gates=transpiled.size(),
-            n_cnot=transpiled.count_ops().get("cx", 0),
+            circuit_depth=stats.circuit_depth,
+            n_gates=stats.n_gates,
+            n_cnot=stats.n_cnot,
             quantum_circuit=ansatz,
             parameters=parameters,
             energy_history=energy_history,
+            iterations=iterations,
         )

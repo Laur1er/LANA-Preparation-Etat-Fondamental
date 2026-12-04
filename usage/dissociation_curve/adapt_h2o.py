@@ -20,9 +20,9 @@ from state_preparation.hamiltonian import (
 def load_h2o_data(folder: Path) -> list:
     """Charge tous les fichiers .npz du dossier, triés par distance O-H."""
     data = []
-    for file in folder.glob("h2o_distance_*.npz"):
-        with np.load(file) as z:
-            data.append({key: z[key] for key in z.files})
+    for filename in folder.glob("h2o_distance_*.npz"):
+        with np.load(filename) as file:
+            data.append({key: file[key] for key in file.files})
     data.sort(key=lambda d: float(d["distance"]))
     return data
 

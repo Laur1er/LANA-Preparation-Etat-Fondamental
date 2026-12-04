@@ -74,9 +74,12 @@
             noyau (un seul proton) et d'un électron, tandis que l'atome d'oxygène est beaucoup plus massif, puisqu'il est constitué 
             d'un noyau (de huit protons) et 8 électrons \cite{noauthor_molecule_2026}. Au total, on a 10 électrons. Ensuite, comme l'oxygène est situé dans le bloc p
             du tableau périodique, il a cinq configurations électroniques. L'hydrogène, quant à lui, en possède seulement une. Au total, on a 7 configurations,
-            donc 14 spin-orbitales à explorer en base STO-3G. Afin de tracer son paysage de dissociation, on explorera comment la distance
+            donc 14 spin-orbitales à explorer en base STO-3G. Afin de tracer sa courbe de dissociation, nous explorerons comment une élongation des liens 
             entre les atomes d'hydrogène et l'atome d'oxygène fait varier l'énergie. La figure~\ref{fig:water_molecule} présente la géométrie que nous suivrons,
-            en paramétrisant les distances.       
+            en paramétrisant les distances. Afin de réduire le coût de simulation, nous devrons faire deux approximations. Premièrement, les électrons près du noyau, ou électrons de coeur,
+            ne participent que très peu aux intéractions avec l'hydrogène. Dans ce cas, nous pouvons gelé ces électrons en supposant qu'ils occupents les orbitales moléculaires
+            le plus près du noyaux. Ensuite, la molécule d'eau possède des doublets libres, des électrons n'intéragissant que très peu dans les liens. Au total, on peut passer de 7 orbitales moléculaires
+            à seulement 5.      
     \end{pictureparagraph}
 
 

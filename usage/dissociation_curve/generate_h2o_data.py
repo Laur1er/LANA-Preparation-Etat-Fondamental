@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from .utils import MolecularData
+from ..utils import MolecularData
 
 from pyscf import fci, gto, scf
 
@@ -76,7 +76,7 @@ def run_hartree_fock(
 
 
 def spatial_to_spin_orbitals(
-    one_body: np.ndarray, two_body_phys: np.ndarray
+    one_body: np.ndarray, two_body: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
     """Passe des orbitales spatiales aux orbitales de spin (ordre entrelacé α, β, α, β, ...).
 
@@ -87,11 +87,12 @@ def spatial_to_spin_orbitals(
 
     one_body_spin = np.kron(one_body, np.eye(2))
 
-    two_body_spin = np.zeros((n_spin,) * 4)
-    for sigma in (0, 1):  # spin de l'électron 1 (indices p, r)
-        for tau in (0, 1):  # spin de l'électron 2 (indices q, s)
-            two_body_spin[sigma::2, tau::2, sigma::2, tau::2] = two_body_phys
-
+    # Spin sur tenseur à deux corps
+    two_body_spin = np.zeros((n_spin, n_spin, n_spin, n_spin))
+    two_body_spin[0::2, 0::2, 0::2, 0::2] = two_body
+    two_body_spin[0::2, 1::2, 0::2, 1::2] = two_body
+    two_body_spin[1::2, 0::2, 1::2, 0::2] = two_body
+    two_body_spin[1::2, 1::2, 1::2, 1::2] = two_body
     return one_body_spin, two_body_spin
 
 
@@ -145,16 +146,18 @@ def generate_molecule_data(
 ) -> MolecularData:
     """Calcule la constante d'énergie, les intégrales à 1 et 2 corps (espace actif), E_HF et E_FCI."""
     mean_field = run_hartree_fock(molecule, initial_guess)
-    coefficients = mean_field.mo_coeff  # C_{μi} : orbitales atomiques -> moléculaires
+    coefficients = mean_field.mo_coeff
     n_mo = coefficients.shape[1]
     n_occupied = molecule.nelectron // 2
 
     # Intégrales en base d'orbitales atomiques
     one_body_ao = molecule.intor("int1e_kin") + molecule.intor("int1e_nuc")  # T + V_ne
-    two_body_ao = molecule.intor("int2e")  # (μν|λσ), convention des chimistes
+    two_body_ao = molecule.intor("int2e")
 
     # Transformation vers la base d'orbitales moléculaires
-    one_body_mo = coefficients.T @ one_body_ao @ coefficients
+    one_body_mo = np.einsum(
+        "ai,bj,ab->ij", coefficients, coefficients, one_body_ao, optimize=True
+    )
     two_body_mo_chem = np.einsum(
         "abcd,ap,bq,cr,ds->pqrs",
         two_body_ao,
@@ -163,12 +166,12 @@ def generate_molecule_data(
         coefficients,
         coefficients,
         optimize=True,
-    )  # (pq|rs)
+    )
 
     # Choix de l'espace actif
     frozen = []
     if freeze_core:
-        frozen.append(0)  # O 1s : orbitale de plus basse énergie
+        frozen.append(0)  # L'orbitale de plus basse énergie
     if freeze_lone_pair:
         frozen.append(find_lone_pair_orbital(molecule, coefficients, n_occupied))
     frozen = sorted(set(frozen))
@@ -189,9 +192,7 @@ def generate_molecule_data(
         ecore=constant_energy,
     )
 
-    two_body_active_phys = two_body_active_chem.transpose(
-        0, 2, 1, 3
-    )  # <pq|rs> = (pr|qs)
+    two_body_active_phys = two_body_active_chem.transpose(0, 2, 1, 3)
     one_body_spin, two_body_spin = spatial_to_spin_orbitals(
         one_body_active, two_body_active_phys
     )
@@ -279,16 +280,6 @@ def main() -> None:
             energy_hartree_fock=data.energy_hartree_fock,
             energy_fci=data.energy_fci,
         )
-        print(
-            f"{distance:>10.2f} {data.energy_hartree_fock:>16.8f} "
-            f"{data.energy_fci:>16.8f} {data.constant_energy:>14.8f}"
-        )
-
-    n_spin = data.one_body.shape[0]
-    print(
-        f"Espace actif : {data.n_electrons} électrons dans {n_spin // 2} orbitales spatiales "
-        f"-> {n_spin} qubits | fichiers dans {args.output}/"
-    )
 
 
 if __name__ == "__main__":
