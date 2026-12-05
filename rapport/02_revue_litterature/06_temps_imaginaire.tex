@@ -1,0 +1,20 @@
+\subsection{Évolution en temps imaginaire}
+
+L'évolution en temps imaginaire est une méthode mathématique permettant de transformer l'opérateur d'évolution quantique, initialement caractérisé par une exponentielle complexe, en un opérateur exponentiel réel \cite{motta_determining_2020}. Cette transformation, appelée \textit{rotation de Wick}, consiste à effectuer une substitution du temps réel par un temps imaginaire. Elle transforme ainsi le comportement oscillatoire de l'évolution temporelle en un comportement exponentiellement décroissant.
+
+Considérons un état quantique arbitraire exprimé dans la base propre de l'hamiltonien. L'application de l'opérateur d'évolution en temps imaginaire atténue les amplitudes associées aux états propres proportionnellement à leur énergie. Puisque l'état fondamental possède la plus faible énergie propre, son amplitude décroît moins rapidement que celles des états excités. Par conséquent, à mesure que le temps imaginaire augmente, l'état évolué converge vers l'état fondamental, pourvu que l'état initial possède un chevauchement non nul avec celui-ci.
+
+Toutefois, contrairement à l'évolution en temps réel, l'opérateur d'évolution en temps imaginaire n'est pas unitaire. Il ne peut donc pas être implémenté directement sur un ordinateur quantique, dont les opérations physiques doivent préserver l'unitarité.
+
+\subsubsection{QITE}
+
+La méthode QITE (\textit{Quantum Imaginary Time Evolution}) vise à reproduire l'effet de l'évolution en temps imaginaire au moyen d'opérations unitaires. Pour ce faire, elle approxime localement l'action de l'opérateur non unitaire par une transformation unitaire agissant sur un sous-ensemble de qubits. Cette approximation repose sur l'hypothèse que les corrélations quantiques pertinentes peuvent être représentées à l'intérieur de régions suffisamment petites du système.
+
+L'évolution complète est ainsi décomposée en une succession de transformations unitaires locales, chacune permettant d'approximer une étape de l'évolution en temps imaginaire. La décomposition de Trotter peut notamment être utilisée pour discrétiser l'évolution et traiter séparément les différents termes de l'hamiltonien \cite{motta_determining_2020}.
+
+\subsubsection{VarQITE}
+
+La méthode VarQITE (\textit{Variational Quantum Imaginary Time Evolution}) est une approche hybride de l'évolution en temps imaginaire. Elle repose sur l'utilisation d'un circuit quantique paramétré pour représenter l'état du système. Plutôt que d'appliquer directement l'opérateur non unitaire, elle reproduit son effet en mettant à jour itérativement les paramètres du circuit.
+
+Ces mises à jour sont déterminées à partir d'un principe variationnel visant à faire évoluer l'état représenté par le circuit dans la direction de l'évolution en temps imaginaire. Ainsi, le problème initial d'évolution d'un état quantique est transformé en un problème d'optimisation et de mise à jour des paramètres d'un circuit quantique \cite{mcardle_variational_2019}.
+```
