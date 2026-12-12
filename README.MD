@@ -1,3 +1,14 @@
+<!--
+C'est un bon premier jet! J'aime particulièrement ta partie sur l'installation.
+
+Voici quelques trucs que j'améliorerais ou ajouterais:
+    1- Formattage (ex: mettre des titres sur tes sections découpées avec #)
+    2- Schéma de la structure sous forme d'arbre
+    3- Raison du projet (BSQ201)
+    4- Auteurs
+    5- Mini présentation de CEO-ADAPT avec un lien sur l'article original.
+-->
+
 ce programme est un estimateur quantique de la structure de molécules selon la méthode de CEO-ADAPT-VQE, qeb_ADAPT_VQE et un simulation exacte. 
 
 le programme est organiser de manière suivante:
