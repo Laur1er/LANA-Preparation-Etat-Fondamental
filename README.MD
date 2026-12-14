@@ -9,10 +9,49 @@ Voici quelques trucs que j'améliorerais ou ajouterais:
     5- Mini présentation de CEO-ADAPT avec un lien sur l'article original.  
 -->
 
-ce programme est un estimateur quantique de la structure de molécules selon la méthode de CEO-ADAPT-VQE, qeb_ADAPT_VQE et un simulation exacte. 
+#ce programme est un estimateur quantique de la structure de molécules selon la méthode de CEO-ADAPT-VQE, qeb_ADAPT_VQE et un simulation exacte. 
 
-le programme est organiser de manière suivante:
-La majoriter du programme qui n'est pas hard coded pour notre molécule est dans state_preparation.
+Organisation:
+
+La majoriter du programme qui n'est pas hard coded pour notre molécule est dans state_preparation. vous pouver donc consider usage comme un exemple d'utilisation
+
+state_preparation:
+
+CEO
+ -init : explication sur la classe.
+ -base_block : classe abstraite qui permet l'utilisation de double_diff_spin, double_same_spin et single.
+ -ceo_gates : sourtout des mathématique lourde qui sont difficile a prouver mais qui regroupe les opérateur pour minimiser les Cnot.
+ -ceo_pool : construit les blocks du pool avec des opérateur d'exitation et regrouper ceux qui ont le même support
+ -double_diff_spin : un block qui contient les opérateurs d'exitation qui on des spins différent
+ -double_same_spin : un block qui contient les opérateurs d'exitation qui on des spins identique
+ -single : un block qui contient les opérateurs d'exitation qui n'ont qu'un élecrons qui change d'états.
+
+estimation_claude
+ -init : explication sur la classe
+ -simulateur : fait un simulation exacte pour tester les résultats optenue si nécéssaire 
+
+hamiltonien
+ -init : explication de la classe
+ -hamiltonien : convertit les hamiltonien fermionique en hamiltonien qubit avec des ses opérateur de creation et annilation.  (en gros en changement de base)
+ -mapping : construit les oppérateur d'annihilation ferminique
+
+opérateur
+ -init : explication vague
+ -qubit_annihilation : construit les opérateur annilation qui on peut de Z
+ -qubit_exitaion : construit les opérateur d'exitation
+
+qeb:    (pour comparer avec CEO)
+ -init : explication
+ -qeb_gates : créer les gates attendue pour qeb
+ -qeb_pool : créer le pool d'opérateur de qeb
+
+-init: explication
+-adapt_vqe : gère la partie ADAPT de l'algorithme choisie (CEO ou qeb)
+-base_pool : classe abstract qui permet d'utiliser les pool des deux algorithme
+-utils : créer les paramètre qui sont varier pendant l'éxécution
+-vqe_solver : gère la partie vqe de l'algorithme choisie et retourne le résultat
+
+""" a enlever """
 les fichiers adapt_vqe exécute les parties adapt de l'algorithme en utilisant base_pool comme interface pour pouvoir gérer plusieur algorithme de type ADAPT. vqe_solver execute la partie de vqe et génèrent les résultats. 
 
 Les dossiés qeb et ceo impémente les méthode de base_pool pour leur alogorithme spécifique.
@@ -24,9 +63,9 @@ Pour le dossier ceo les gate et pool sont générer a partir du fichier base_blo
 
 
 les fichier adapt_h2o montre notre exemple de sur la molécule d'eau.
+""" fin de la section a enlever """
 
-
-les requirements:
+#les requirements:
 python: version minimal ???
 pip: version minimal ???
 Git: version minimal ???
@@ -38,7 +77,7 @@ scipy==1.18.1
 matplotlib==3.11.2
 pylatexenc==2.11
 
-installation:
+#installation:
 git clone <https://github.com/Laur1er/LANA-Preparation-Etat-Fondamental.git>
 cd LANA-Preparation-Etat-Fondamental
 
