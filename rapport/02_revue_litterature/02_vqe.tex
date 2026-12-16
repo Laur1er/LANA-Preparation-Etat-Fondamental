@@ -10,8 +10,8 @@
     L'ansatz nous permet d'explorer l'espace de Hilbert de notre état en faisant varier ses paramètres. Il existe plusieurs ansatz, inspirés ou non de la physique,
     qui permettent l'exploration de sous-espaces plus propices à une meilleure configuration électronique. Parmi ceux-ci, UCCSD est l'un des plus populaires
     puisqu'il s'inspire des excitations fermioniques \cite{tilly_variational_2022}. Ensuite, on utilise le principe variationnel comme fonction
-    de coût à minimiser à l'aide d'un optimiseur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé, l'ansatz devrait avoir préparé
-    l'état fondamental \cite{gran_brief_2020}:
+    de coût à minimiser à l'aide d'un optimiseur classique agissant sur les paramètres de notre ansatz. Lorsqu'on a convergé,
+    on obtient une approximation variationnelle de l'état fondamental, dont la qualité dépend de l'expressivité de l'ansatz et de l'optimisation. \cite{gran_brief_2020}:
     \begin{algorithm}[h!]
         \caption{Variational Quantum Eigensolver}
         \label{algo:vqe}
@@ -31,8 +31,9 @@
     \end{algorithm}
     \\
     \paragraph{Avantages et limites:}
-    Malgré l'élégance de l'algorithme, certains problèmes surviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système.
-    Dans ce cas, le paysage d'optimisation des paramètres devient de plus en plus plat, empêchant l'optimiseur de converger \cite{larocca_barren_2025}.
+    Malgré l'élégance de l'algorithme, certains problèmes surviennent. Principalement, le nombre de paramètres de l'ansatz grandit énormément avec la taille du système
+    afin d'avoir une bonne expressivité. Aussi, la variance du gradient est fortement réduite avec la grandeur du système, 
+    ce qui cause le phénomène de l'applatissement du paysage énergétique empêchant la convergence \cite{larocca_barren_2025}.
 
 
 
