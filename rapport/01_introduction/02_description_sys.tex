@@ -21,12 +21,11 @@
         quantique puisque c'est celui qui contient les interactions électroniques, le goulot d'étranglement des méthodes classiques.
 
     \paragraph{Configurations électroniques:}
-        On sait de la mécanique quantique que les particules peuvent être décrites par des fonctions d'onde. Pour des électrons autour 
-        d'un noyau, on peut trouver des solutions empiriques qui nous permettent d'obtenir les orbitales atomiques: les fonctions d'onde
-        de répartition des électrons autour d'un noyau. Cependant, la forme de ces solutions exactes est complexe. Pour simplifier les calculs, on doit
-        utiliser une approximation: la base STO-3G. Cette base utilise 3 fonctions gaussiennes pour approximer la même distribution. 
+        On sait de la mécanique quantique que les particules peuvent être décrites par des fonctions d'onde. Pour un électron autour 
+        d'un noyau, on peut trouver des solutions analytiques exactes qui nous permettent d'obtenir les orbitales atomiques: les fonctions d'onde
+        de répartition des électrons autour d'un noyau. Pour les atomes à plusieurs électrons, il n'existe pas de solution exacte et on utilise des approximations de forme similaire. Cependant, la forme de ces solutions exactes est complexe. Pour simplifier les calculs, on peut utiliser une approximation: la base STO-3G. Cette base utilise 3 fonctions gaussiennes pour approximer la même distribution.
         Les orbitales atomiques forment une base pour la position des électrons. Cependant, cette base
-        ne suffit plus lorsqu'on a plusieurs noyaux. On doit alors utiliser les orbitales moléculaires: des combinaisons linéaires d'orbitales
+        ne suffit plus lorsqu'on a plusieurs noyaux. On préfère alors utiliser les orbitales moléculaires: des combinaisons linéaires d'orbitales
         atomiques. Pour trouver cette nouvelle base, on utilise l'approximation LCAO, ou Linear Combination of Atomic Orbitals \cite{noauthor_combinaison_2026}.
         Sans entrer dans les détails, cette technique se base sur le principe variationnel et considère chaque électron comme baignant
         dans un potentiel généré par toutes les autres particules. Avec cette approximation, on obtient notre base d'orbitales moléculaires,
@@ -43,10 +42,10 @@
             \item Les opérateurs à un corps $ \rightarrow \hat{T}_e$ et $\hat{U}_{en}$, agissant sur un seul électron à la fois.
             \item Les opérateurs à deux corps $ \rightarrow \hat{U}_{ee}$, agissant sur une paire d'électrons en simultané. 
         \end{enumerate} 
-        On peut ensuite calculer les éléments de matrice qui décriront l'énergie de chacun des sauts électroniques, c'est-à-dire l'énergie
-        associée au déplacement d'un électron d'une spin-orbitale à une autre dans le cas d'une excitation simple, et au déplacement corrélé de deux 
-        électrons dans le cas d'une excitation double. % Affirmation à vérifier
-        Ces éléments de matrice donnent lieu à deux tenseurs, $h_{ij}$ et $h_{ijkl}$, qui représentent les sauts d'orbitales $i$ vers $j$ et $i,j$ vers $k,l$.
+        On peut ensuite calculer les éléments de matrice des opérateurs à un et à deux corps dans la base des spin-orbitales. Ces intégrales décrivent l'énergie des électrons dans chaque spin-orbitale ainsi que le couplage entre configurations, c'est-à-dire le couplage
+        associé au déplacement d'un électron d'une spin-orbitale à une autre dans le cas d'une excitation simple, et au déplacement simultané de deux 
+        électrons dans le cas d'une excitation double. 
+        Ces éléments de matrice donnent lieu à deux tenseurs, $h_{ij}$ et $h_{ijkl}$, qui représentent les sauts d'orbitales $j$ vers $i$ et $k,l$ vers $i,j$.
         Pour exprimer ces transitions, on utilise les opérateurs de création et d'annihilation fermioniques: $\hat{a}^\dagger$ et $\hat{a}$. Lorsqu'appliqués
         sur une spin-orbitale, ces opérateurs ont l'effet d'ajouter un électron sur une spin-orbitale non occupée, ou de l'enlever. Dans le cas où on essaie
         de créer où il y a déjà un électron ou bien d'annihiler où il n'y en a pas, le résultat est nul (l'état est annihilé). L'hamiltonien résultant, appelé hamiltonien 
