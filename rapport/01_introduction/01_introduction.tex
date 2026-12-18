@@ -1,24 +1,27 @@
 % Responsable : à déterminer
 \section{Introduction}
-Dans les prochaines années, l'humanité sera confrontée à de nombreux défis liés aux changements 
-climatiques. Depuis des décennies, les alarmes se multiplient et les gens s'unissent afin de mettre en
-lumière les problèmes liés à notre relation à la Terre et les impacts négatifs qui en découleront.
-Principalement, les gaz à effet de serre causeront le réchauffement de notre atmosphère, puis de ceux-ci
-découleront des problèmes en gestion de ressources, en habitation, etc. \cite{noauthor_gaz_nodate}. Il devient donc nécessaire de
-comprendre ces gaz et comment ils interagissent dans la nature, afin de mieux comprendre leur impact et
-d'ajuster notre tir. 
 
-    \paragraph{Opportunité:}
-    Ces gaz sont des molécules constituées d'atomes. Ils suivent donc les lois de la mécanique quantique.
-    Afin de les décrire efficacement, il est nécessaire d'utiliser les outils mathématiques de la mécanique quantique.
-    C'est un problème difficile avec l'informatique classique, puisqu'elle n'est pas adaptée à ces lois.
-    L'informatique quantique, quant à elle, utilise ces lois comme principe fondamental. On est donc 
-    en droit de se demander s'il ne serait pas pertinent de l'utiliser. Par exemple, déterminer l'énergie de l'état fondamental 
-    d'une molécule est difficile à faire sur un ordinateur classique. Les méthodes exactes, comme l'interaction de configurations
-    complète, requièrent une mémoire qui croît exponentiellement avec la taille de la molécule \cite{sherrill_computational_nodate}, tandis que les méthodes approchées, 
-    comme Hartree-Fock, perdent en précision lorsque les corrélations électroniques sont fortes.
+    Dans les prochaines années, l'humanité sera confrontée à de nombreux défis liés aux changements 
+    climatiques. Depuis des décennies, les alarmes se multiplient et les gens s'unissent afin de mettre en
+    lumière les problèmes liés à notre relation à la Terre et les impacts négatifs qui en découleront.
+    Principalement, les gaz à effet de serre causeront le réchauffement de notre atmosphère \cite{paysant_monde_2026}, puis de ceux-ci
+    découleront des problèmes en gestion de ressources, en habitation, etc. Il devient donc nécessaire de
+    comprendre ces gaz et comment ils interagissent dans la nature, afin de mieux comprendre leur impact et
+    d'ajuster notre tir. 
 
-    \paragraph{Valeur du projet:}
+    Afin d'adéquatement analyser les gaz à effet de serre ou de potentiellement développer de nouveaux catalyseur pour en réduire la quantité,
+    il est nécessaire d'utiliser les bons outils mathématiques.
+    Comme ces gaz sont des molécules constituées d'atomes, leur comportement est décrit par les lois de la mécanique quantique.
+    Cependant, la simulation des systèmes moléculaires fortement corrélés est un problème computationnel difficile
+    à traiter avec l'informatique classique puisque la dimension de l'espace d'états croît exponentiellement avec le nombre
+    d'orbitales. L'informatique quantique, quant à elle, utilise les lois de la mécanique quantique comme principe 
+    fondamental. On est donc en droit de se demander s'il ne serait pas pertinent de l'utiliser dans ce contexte-ci.
+    Par exemple, déterminer l'énergie de l'état fondamental d'une molécule fortement corrélée pour l'analyser est
+    difficile à faire sur un ordinateur classique. Les méthodes exactes, comme l'interaction de configurations complète,
+    requièrent une mémoire qui croît exponentiellement avec le nombre d'électrons et d'orbitales \cite{sherrill_computational_nodate},
+    tandis que les méthodes approchées, comme Hartree-Fock, perdent en précision lorsque les corrélations électroniques
+    sont fortes \cite{noauthor_109_2013}.
+
     Pour vérifier la pertinence de l'informatique quantique pour la compréhension des gaz à effet de serre, nous utiliserons
     un algorithme quantique afin de tracer la courbe de dissociation de l'un d'entre eux : l'eau. Cette courbe 
     est un point de départ considérable pour la compréhension de la molécule, puisqu'elle nous permet d'en
