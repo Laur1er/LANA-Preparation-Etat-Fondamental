@@ -51,7 +51,7 @@ LANA-Preparation-Etat-Fondamental/
 │   ├── operators/
 │   │   ├── qubit_annihilation.py # Opérateurs d'annihilation de qubits Q = (X + iY)/2
 │   │   └── qubit_excitation.py   # Opérateurs d'excitation de qubits
-│   └── estimator_claude/
+│   └── estimator/
 │       └── simulator.py          # Simulateur exact, pour vérifier les résultats obtenus
 ├── usage/                        # Scripts d'expérience sur H₂O
 │   ├── config.json               # Constantes : chemins, paramètres ADAPT, molécule, styles des figures
@@ -62,13 +62,14 @@ LANA-Preparation-Etat-Fondamental/
 │   └── analyse_iteration.py      # Comparaison CEO vs QEB itération par itération
 ├── tests/                        # Tests unitaires (pytest)
 ├── data/
-│   └── h2o_frozen/               # Données H₂O (orbitale O 1s gelée), 0.50 à 3.00 Å
+│   └── h2o_frozen/               # Données H₂O (O 1s et doublet libre gelés, 10 qubits), 0.50 à 3.00 Å
 ├── results/
 │   ├── h2o_frozen/               # Résultats CSV par distance (CEO et QEB)
 │   ├── iterations/               # Résultats et figure de l'analyse par itération
 │   └── figure/                   # Courbe de dissociation
 ├── rapport/                      # Rapport scientifique (LaTeX + rapport.pdf)
 ├── rapport_gei/                  # Cahier de génie logiciel (LaTeX)
+├── tutoriel.ipynb                # Tutoriel Jupyter : exemple complet sur H₂O
 ├── presentation.pdf              # Présentation du projet
 ├── pyproject.toml
 └── requirements.txt
@@ -97,11 +98,11 @@ print(result.energy, result.n_cnot)
 
 ## Prérequis
 
-- Python 3 (testé avec Python 3.13)
+- Python 3.12 ou plus récent (exigé par numpy et scipy ; testé avec Python 3.13)
 - pip
 - Git
 
-Dépendances Python (`requirements.txt`) :
+Les dépendances sont déclarées dans `pyproject.toml`. `requirements.txt` fixe les versions exactes avec lesquelles le projet a été testé :
 
 | Package    | Version |
 |------------|---------|
@@ -132,17 +133,18 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-Installer les dépendances et le package `state_preparation` en mode éditable :
+Installer le package `state_preparation` en mode éditable, avec ses dépendances et pytest :
 
 ```bash
-pip install -r requirements.txt
-pip install -e .
+pip install -e ".[dev]"
 ```
 
-(Optionnel) Pour régénérer les données moléculaires :
+Pour reproduire exactement l'environnement testé, installer d'abord les versions fixées : `pip install -r requirements.txt`.
+
+(Optionnel) Pour régénérer les données moléculaires (Linux, macOS ou WSL) :
 
 ```bash
-pip install pyscf
+pip install -e ".[data]"
 ```
 
 ## Exécution
@@ -154,10 +156,10 @@ Les valeurs par défaut (dossiers, distances, nombre d'itérations, seuils, coul
 ### 1. Générer les données moléculaires (optionnel, PySCF requis)
 
 ```bash
-python -m usage.generate_h2o_data
+python -m usage.generate_h2o_data --freeze-lone-pair
 ```
 
-Options utiles : `--start 0.5 --stop 3.0 --step 0.1` (distances O-H en Å), `--basis sto-3g`, `--freeze-lone-pair` (10 qubits au lieu de 12), `--no-frozen-core`.
+`--freeze-lone-pair` gèle aussi le doublet libre de l'oxygène (10 qubits au lieu de 12) : c'est le réglage utilisé pour les données de `data/h2o_frozen/`. Autres options : `--start 0.5 --stop 3.0 --step 0.1` (distances O-H en Å), `--basis sto-3g`, `--no-frozen-core`.
 
 ### 2. Rouler CEO- et QEB-ADAPT-VQE sur la courbe de dissociation
 
@@ -180,6 +182,15 @@ python -m usage.analyse_iteration
 ```
 
 Options : `--distance 1.0` (par défaut, la distance qui minimise l'énergie FCI), `--threshold 1e-6`, `--max-iter 100`, et `--plot-only` pour retracer la figure à partir des CSV existants sans refaire le calcul.
+
+### Tutoriel Jupyter
+
+Le cahier [`tutoriel.ipynb`](tutoriel.ipynb) présente un exemple complet (H₂O à 1.0 Å), avec les entrées, les étapes et l'interprétation des sorties. Il fonctionne sans PySCF : il charge alors les données précalculées. Ouvrez-le depuis la racine du dépôt :
+
+```bash
+pip install -e ".[notebook]"
+jupyter notebook tutoriel.ipynb
+```
 
 ### Tests
 

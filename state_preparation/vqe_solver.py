@@ -4,7 +4,7 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from scipy.optimize import OptimizeResult
 
-from .estimator_claude import ExactSimulator
+from .estimator import ExactSimulator
 
 
 def minimize_expectation_value(

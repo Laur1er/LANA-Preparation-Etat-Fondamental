@@ -8,7 +8,7 @@ Contenu du paquet :
     - single_qubit_excitation_operator, double_qubit_excitation_operator :
       les opérateurs d'excitation de qubit T.
 
-Sous-paquets : ceo, qeb, operators, hamiltonian et estimator_claude (simulateur exact).
+Sous-paquets : ceo, qeb, operators, hamiltonian et estimator (simulateur exact).
 """
 
 __version__ = "0.1"

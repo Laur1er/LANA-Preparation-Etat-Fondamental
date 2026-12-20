@@ -10,7 +10,7 @@ from qiskit import QuantumCircuit, transpile
 from qiskit.quantum_info import SparsePauliOp
 
 from .base_pool import BasePool
-from .estimator_claude import ExactSimulator
+from .estimator import ExactSimulator
 from .vqe_solver import minimize_expectation_value
 
 # Base de portes utilisée pour compter les CNOT, les portes et la profondeur.

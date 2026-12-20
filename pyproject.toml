@@ -7,3 +7,19 @@ name = "state_preparation"
 authors = [{name = "Laurier Perron"}, {name = "Nathan Gingras"}, {name = "Anthony Dubeau"}, {name = "Amarey Hajouji Idrissi Rios"}]
 readme = "README.MD"
 dynamic = ["version", "description"]
+requires-python = ">=3.12"
+dependencies = [
+    "qiskit>=2.0",
+    "numpy>=2.0",
+    "scipy",
+    "matplotlib",
+    "pylatexenc",
+]
+
+[project.optional-dependencies]
+# Régénération des données moléculaires (usage/generate_h2o_data.py), Linux/macOS/WSL seulement
+data = ["pyscf"]
+# Tests
+dev = ["pytest"]
+# Tutoriel Jupyter (tutoriel.ipynb)
+notebook = ["notebook", "ipykernel"]
