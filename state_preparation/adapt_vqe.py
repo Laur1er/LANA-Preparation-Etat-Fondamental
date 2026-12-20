@@ -1,7 +1,6 @@
 import time
 import warnings
 from dataclasses import dataclass, field
-from tqdm import tqdm
 from typing import Type
 
 import numpy as np
@@ -247,7 +246,7 @@ class ADAPT_VQE:
         converged = False
         num_iter = 0
 
-        for _ in tqdm(range(self.max_iter), f"Boucle ADAPT"):
+        for _ in range(self.max_iter):
             if stats.gradient_norm < self.threshold:
                 converged = True
                 break

@@ -1,0 +1,31 @@
+{
+    "paths": {
+        "data": "data/h2o_frozen",
+        "results": "results/h2o_frozen",
+        "figures": "results/figure",
+        "iterations": "results/iterations"
+    },
+    "molecule": {
+        "equilibrium_angle": 104.45,
+        "basis": "sto-3g",
+        "charge": 0,
+        "start": 0.5,
+        "stop": 3.0,
+        "step": 0.1
+    },
+    "adapt": {
+        "dissociation": {
+            "max_iter": 25,
+            "threshold": 1e-3
+        },
+        "iterations": {
+            "max_iter": 100,
+            "threshold": 1e-6
+        }
+    },
+    "chemical_accuracy": 1.6e-3,
+    "pool_styles": {
+        "CEO": {"color": "#257de0", "marker": "o", "size": 5},
+        "QEB": {"color": "#f47230", "marker": "s", "size": 9}
+    }
+}

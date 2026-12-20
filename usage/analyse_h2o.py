@@ -1,36 +1,33 @@
-import matplotlib.pyplot as plt
-from pathlib import Path
-import argparse
+"""
+Trace la courbe de dissociation de H2O (Hartree-Fock, FCI et ADAPT-VQE pour chaque pool)
+à partir des CSV produits par adapt_h2o.py.
 
+Utilisation (depuis la racine du dépôt) :
+    python -m usage.analyse_h2o
+"""
+
+import argparse
 import csv
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+
+from usage.utils import CONFIG, make_parser
+
+# Couleur, marqueur et taille fixes pour chaque pool
+POOL_STYLES = CONFIG["pool_styles"]
 
 
 #  Programme principal
 def parse_arguments() -> argparse.Namespace:
-    """Lit les arguments de la ligne de commande (dossiers d'entrée et de sortie)."""
-    parser = argparse.ArgumentParser(
-        description="Génère les données de H2O pour une élongation symétrique O-H."
-    )
-    parser.add_argument(
-        "--input", type=Path, default=Path("results/h2o"), help="Dossier des données"
-    )
-    parser.add_argument(
-        "--output", type=Path, default=Path("results/figure"), help="Dossier de sortie"
-    )
-    parser.add_argument(
-        "--begin",
-        type=int,
-        default=1,
-        help="Numero de fichier de départ.",
+    """Lit les arguments de la ligne de commande."""
+    parser = make_parser(
+        "Trace la courbe de dissociation de H2O à partir des résultats ADAPT-VQE.",
+        input_default=CONFIG["paths"]["results"],
+        output_default=CONFIG["paths"]["figures"],
+        begin=True,
     )
     return parser.parse_args()
-
-
-# Couleur et marqueur fixes pour chaque pool
-POOL_STYLES = {
-    "CEO": {"color": "#257de0", "marker": "o", "size": 5},
-    "QEB": {"color": "#f47230", "marker": "s", "size": 9},
-}
 
 
 def read_results(input_dir: Path, begin: int) -> list[dict]:
@@ -105,7 +102,8 @@ def plot_dissociation(rows: list[dict], output_dir: Path) -> Path:
     return output_path
 
 
-def main():
+def main() -> None:
+    """Lit les résultats et enregistre la courbe de dissociation."""
     args = parse_arguments()
     rows = read_results(args.input, args.begin)
     output_path = plot_dissociation(rows, args.output)

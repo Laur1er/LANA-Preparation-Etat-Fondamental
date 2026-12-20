@@ -4,6 +4,11 @@ d'eau, à une seule distance O-H (par défaut celle qui minimise l'énergie FCI)
 un critère d'arrêt très petit afin de comparer les deux algorithmes.
 
 Produit un CSV par pool (une ligne par itération) et une figure de comparaison.
+
+Utilisation (depuis la racine du dépôt) :
+    python -m usage.analyse_iteration
+    python -m usage.analyse_iteration --distance 1.5
+    python -m usage.analyse_iteration --plot-only
 """
 
 import argparse
@@ -14,35 +19,22 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from state_preparation import ADAPT_VQE, CEOPool, QEBPool
-from state_preparation.hamiltonian import (
-    build_qubit_hamiltonian,
-    annihilation_operators_with_jordan_wigner,
-)
+from state_preparation import ADAPT_VQE
+from usage.utils import CONFIG, POOLS, build_hamiltonian, load_h2o_data, make_parser, write_csv
 
-CHEMICAL_ACCURACY = 1.6e-3  # Précision chimique, 1 kcal/mol (Ha)
+CHEMICAL_ACCURACY = CONFIG["chemical_accuracy"]  # Précision chimique, 1 kcal/mol (Ha)
 
-POOLS = {"CEO": CEOPool, "QEB": QEBPool}
-
-# Couleur et marqueur fixes pour chaque pool (mêmes que analyse_h20.py)
-POOL_STYLES = {
-    "CEO": {"color": "#257de0", "marker": "o"},
-    "QEB": {"color": "#f47230", "marker": "s"},
-}
+# Couleur et marqueur fixes pour chaque pool
+POOL_STYLES = CONFIG["pool_styles"]
 
 
 #  Chargement des données
-def load_config(folder: Path, distance: float | None) -> dict:
+def select_config(folder: Path, distance: float | None) -> dict:
     """
-    Charge le fichier .npz de la distance demandée. Si distance est None, prend
-    celui dont l'énergie FCI est minimale (géométrie d'équilibre).
+    Retourne la configuration de la distance demandée. Si distance est None, prend
+    celle dont l'énergie FCI est minimale (géométrie d'équilibre).
     """
-    configs = []
-    for file in folder.glob("h2o_distance_*.npz"):
-        with np.load(file) as z:
-            configs.append({key: z[key] for key in z.files})
-    if not configs:
-        raise FileNotFoundError(f"Aucun fichier h2o_distance_*.npz dans {folder}")
+    configs = load_h2o_data(folder)
 
     if distance is None:
         return min(configs, key=lambda c: float(c["energy_fci"]))
@@ -51,15 +43,6 @@ def load_config(folder: Path, distance: float | None) -> dict:
         if np.isclose(float(config["distance"]), distance):
             return config
     raise ValueError(f"Aucune donnée à la distance {distance} Å dans {folder}")
-
-
-def build_hamiltonian(config: dict):
-    """Construit l'hamiltonien qubit (Jordan-Wigner) de la configuration."""
-    one_body = np.array(config["one_body"])
-    two_body = np.array(config["two_body"])
-    annihilation_ops = annihilation_operators_with_jordan_wigner(one_body.shape[0])
-    creation_ops = [op.adjoint() for op in annihilation_ops]
-    return build_qubit_hamiltonian(one_body, two_body, annihilation_ops, creation_ops)
 
 
 def csv_path(output: Path, distance: float, pool: str) -> Path:
@@ -76,7 +59,6 @@ def run_adapt_vqe(config: dict, output: Path, threshold: float, max_iter: int) -
     hamiltonian = build_hamiltonian(config)
     n_electrons = int(config["n_electrons"])
 
-    output.mkdir(parents=True, exist_ok=True)
     for pool, pool_class in POOLS.items():
         print(f"\n{pool}-ADAPT-VQE à {distance:.2f} Å")
         result = ADAPT_VQE(
@@ -92,12 +74,7 @@ def run_adapt_vqe(config: dict, output: Path, threshold: float, max_iter: int) -
             row["threshold"] = threshold
             rows.append(row)
 
-        with open(
-            csv_path(output, distance, pool), "w", newline="", encoding="utf-8"
-        ) as f:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-            writer.writeheader()
-            writer.writerows(rows)
+        write_csv(csv_path(output, distance, pool), rows)
 
 
 def read_iterations(output: Path, distance: float) -> dict[str, list[dict]]:
@@ -210,20 +187,11 @@ def plot_iterations(data: dict[str, list[dict]], config: dict, output: Path) -> 
 #  Programme principal
 def parse_arguments() -> argparse.Namespace:
     """Lit les arguments de la ligne de commande."""
-    parser = argparse.ArgumentParser(
-        description="Compare CEO- et QEB-ADAPT-VQE itération par itération pour H2O."
-    )
-    parser.add_argument(
-        "--input",
-        type=Path,
-        default=Path("data/h2o_frozen"),
-        help="Dossier des données",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("results/iterations"),
-        help="Dossier de sortie",
+    adapt_params = CONFIG["adapt"]["iterations"]
+    parser = make_parser(
+        "Compare CEO- et QEB-ADAPT-VQE itération par itération pour H2O.",
+        input_default=CONFIG["paths"]["data"],
+        output_default=CONFIG["paths"]["iterations"],
     )
     parser.add_argument(
         "--distance",
@@ -234,11 +202,14 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--threshold",
         type=float,
-        default=1e-6,
+        default=adapt_params["threshold"],
         help="Seuil sur la norme des gradients.",
     )
     parser.add_argument(
-        "--max-iter", type=int, default=100, help="Nombre maximal d'itérations ADAPT."
+        "--max-iter",
+        type=int,
+        default=adapt_params["max_iter"],
+        help="Nombre maximal d'itérations ADAPT.",
     )
     parser.add_argument(
         "--plot-only",
@@ -251,7 +222,7 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> None:
     """Roule l'expérience (sauf avec --plot-only), puis affiche le résumé et trace la figure."""
     args = parse_arguments()
-    config = load_config(args.input, args.distance)
+    config = select_config(args.input, args.distance)
     distance = float(config["distance"])
 
     if not args.plot_only:

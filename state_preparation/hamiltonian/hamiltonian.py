@@ -1,8 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from qiskit.quantum_info import Pauli, SparsePauliOp, Operator, PauliList
-from qiskit.quantum_info.operators.symplectic.base_pauli import BasePauli
-from qiskit.quantum_info.operators.symplectic.clifford import Clifford
+from qiskit.quantum_info import Pauli, SparsePauliOp
 from qiskit.quantum_info.operators.symplectic.pauli import Pauli
 
 

@@ -12,29 +12,30 @@ Réduction du nombre de qubits (espace actif) :
     - avec --freeze-lone-pair, le doublet libre hors du plan (O 2p_y) l'est aussi -> 10 qubits.
 Les orbitales gelées sont absorbées dans une énergie constante et dans un h_pq effectif.
 
-Géométrie : l'angle H-O-H est fixé à sa valeur d'équilibre expérimentale (104.5°)
+Géométrie : l'angle H-O-H est fixé à sa valeur d'équilibre expérimentale (104.45°)
 et les deux liaisons O-H sont étirées en même temps.
 
-Utilisation :
-    python generate_h2o_data.py
-    python generate_h2o_data.py --start 0.6 --stop 3.0 --step 0.1 --basis sto-3g
-    python generate_h2o_data.py --freeze-lone-pair
+Les valeurs par défaut (distances, base, angle, dossier de sortie) sont dans usage/config.json.
+
+Utilisation (depuis la racine du dépôt, PySCF requis) :
+    python -m usage.generate_h2o_data
+    python -m usage.generate_h2o_data --start 0.6 --stop 3.0 --step 0.1 --basis sto-3g
+    python -m usage.generate_h2o_data --freeze-lone-pair
 """
 
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
-from ..utils import MolecularData
-
 from pyscf import fci, gto, scf
 
-# Géométrie d'équilibre expérimentale de l'eau
-EQUILIBRIUM_BOND_LENGTH = 0.9584  # Å
-EQUILIBRIUM_ANGLE = 104.45  # degrés
+from usage.utils import CONFIG, MolecularData, make_parser
+
+MOLECULE = CONFIG["molecule"]
+
+# Angle d'équilibre expérimental de l'eau (degrés)
+EQUILIBRIUM_ANGLE = MOLECULE["equilibrium_angle"]
 
 
 def water_geometry(bond_length: float, angle: float = EQUILIBRIUM_ANGLE) -> str:
@@ -214,23 +215,26 @@ def generate_molecule_data(
 #  Programme principal
 def parse_arguments() -> argparse.Namespace:
     """Lit les arguments de la ligne de commande (distances, base, orbitales gelées, sortie)."""
-    parser = argparse.ArgumentParser(
-        description="Génère les données de H2O pour une élongation symétrique O-H."
+    parser = make_parser(
+        "Génère les données de H2O pour une élongation symétrique O-H.",
+        output_default=CONFIG["paths"]["data"],
     )
     parser.add_argument(
-        "--start", type=float, default=0.5, help="Distance O-H initiale (Å)"
+        "--start", type=float, default=MOLECULE["start"], help="Distance O-H initiale (Å)"
     )
     parser.add_argument(
-        "--stop", type=float, default=3.0, help="Distance O-H finale (Å)"
+        "--stop", type=float, default=MOLECULE["stop"], help="Distance O-H finale (Å)"
     )
-    parser.add_argument("--step", type=float, default=0.1, help="Pas (Å)")
+    parser.add_argument("--step", type=float, default=MOLECULE["step"], help="Pas (Å)")
     parser.add_argument(
         "--angle", type=float, default=EQUILIBRIUM_ANGLE, help="Angle H-O-H (degrés)"
     )
     parser.add_argument(
-        "--basis", type=str, default="sto-3g", help="Base d'orbitales atomiques"
+        "--basis", type=str, default=MOLECULE["basis"], help="Base d'orbitales atomiques"
     )
-    parser.add_argument("--charge", type=int, default=0, help="Charge de la molécule")
+    parser.add_argument(
+        "--charge", type=int, default=MOLECULE["charge"], help="Charge de la molécule"
+    )
     parser.add_argument(
         "--no-frozen-core", action="store_true", help="Ne pas geler l'orbitale O 1s"
     )
@@ -238,9 +242,6 @@ def parse_arguments() -> argparse.Namespace:
         "--freeze-lone-pair",
         action="store_true",
         help="Geler aussi le doublet libre hors du plan (O 2p_y)",
-    )
-    parser.add_argument(
-        "--output", type=Path, default=Path("data/h2o"), help="Dossier de sortie"
     )
     return parser.parse_args()
 

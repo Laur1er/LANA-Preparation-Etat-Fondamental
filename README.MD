@@ -1,125 +1,194 @@
-<!--
-C'est un bon premier jet! J'aime particulièrement ta partie sur l'installation.
+# LANA – Préparation d'état fondamental
 
-Voici quelques trucs que j'améliorerais ou ajouterais:
-    1- Formattage (ex: mettre des titres sur tes sections découpées avec #)
-    2- Schéma de la structure sous forme d'arbre
-    3- Raison du projet (BSQ201)
-    4- Auteurs
-    5- Mini présentation de CEO-ADAPT avec un lien sur l'article original.  
--->
+Estimation de l'énergie de l'état fondamental de la molécule d'eau (H₂O) avec deux variantes de l'algorithme ADAPT-VQE : **CEO-ADAPT-VQE** et **QEB-ADAPT-VQE**. Les résultats sont comparés à la solution exacte (FCI).
 
-#ce programme est un estimateur quantique de la structure de molécules selon la méthode de CEO-ADAPT-VQE, qeb_ADAPT_VQE et un simulation exacte. 
+## Contexte
 
-Organisation:
+Ce projet a été réalisé dans le cadre du cours **BSQ201** du baccalauréat en sciences de l'information quantique (BSIQ).
 
-La majoriter du programme qui n'est pas hard coded pour notre molécule est dans state_preparation. vous pouver donc consider usage comme un exemple d'utilisation
+Les gaz à effet de serre jouent un grand rôle dans le réchauffement climatique, et la vapeur d'eau en fait partie. Pour simuler précisément de telles molécules, il faut connaître leur état fondamental. Ce calcul devient vite impossible sur un ordinateur classique quand la taille de la molécule augmente. Les algorithmes variationnels quantiques comme ADAPT-VQE construisent un circuit sur mesure pour approcher cet état sur un ordinateur quantique.
 
-state_preparation:
+Nous calculons la **courbe de dissociation de H₂O** : les deux liaisons O-H sont étirées symétriquement de 0.5 Å à 3.0 Å, et pour chaque distance nous comparons l'énergie obtenue, le nombre d'itérations, de paramètres et de portes CNOT des deux méthodes.
 
-CEO
- -init : explication sur la classe.
- -base_block : classe abstraite qui permet l'utilisation de double_diff_spin, double_same_spin et single.
- -ceo_gates : sourtout des mathématique lourde qui sont difficile a prouver mais qui regroupe les opérateur pour minimiser les Cnot.
- -ceo_pool : construit les blocks du pool avec des opérateur d'exitation et regrouper ceux qui ont le même support
- -double_diff_spin : un block qui contient les opérateurs d'exitation qui on des spins différent
- -double_same_spin : un block qui contient les opérateurs d'exitation qui on des spins identique
- -single : un block qui contient les opérateurs d'exitation qui n'ont qu'un élecrons qui change d'états.
+### CEO-ADAPT-VQE en bref
 
-estimation_claude
- -init : explication sur la classe
- -simulateur : fait un simulation exacte pour tester les résultats optenue si nécéssaire 
+ADAPT-VQE construit son ansatz une itération à la fois : à chaque étape, il ajoute l'opérateur du *pool* qui a le plus grand gradient d'énergie, puis il réoptimise tous les paramètres avec un VQE. Le pool QEB (*qubit-excitation-based*) contient des excitations simples et doubles de qubits. Le pool CEO (*coupled exchange operators*) regroupe les excitations qui agissent sur les mêmes qubits en un seul bloc, implémenté par un circuit plus économe en CNOT. On obtient ainsi des circuits moins profonds pour la même précision.
 
-hamiltonien
- -init : explication de la classe
- -hamiltonien : convertit les hamiltonien fermionique en hamiltonien qubit avec des ses opérateur de creation et annilation.  (en gros en changement de base)
- -mapping : construit les oppérateur d'annihilation ferminique
+- Article original CEO-ADAPT-VQE : M. Ramôa *et al.*, « Reducing the Resources Required by ADAPT-VQE Using Coupled Exchange Operators and Improved Subroutines », *npj Quantum Information* **11**, 86 (2025). [arXiv:2407.08696](https://arxiv.org/abs/2407.08696)
+- QEB-ADAPT-VQE : Y. S. Yordanov *et al.*, *Communications Physics* **4**, 228 (2021). [arXiv:2011.10540](https://arxiv.org/abs/2011.10540)
 
-opérateur
- -init : explication vague
- -qubit_annihilation : construit les opérateur annilation qui on peut de Z
- -qubit_exitaion : construit les opérateur d'exitation
+## Auteurs
 
-qeb:    (pour comparer avec CEO)
- -init : explication
- -qeb_gates : créer les gates attendue pour qeb
- -qeb_pool : créer le pool d'opérateur de qeb
+- Laurier Perron
+- Nathan Gingras
+- Anthony Dubeau
+- Amarey Hajouji Idrissi Rios
 
--init: explication
--adapt_vqe : gère la partie ADAPT de l'algorithme choisie (CEO ou qeb)
--base_pool : classe abstract qui permet d'utiliser les pool des deux algorithme
--utils : créer les paramètre qui sont varier pendant l'éxécution
--vqe_solver : gère la partie vqe de l'algorithme choisie et retourne le résultat
+## Organisation du dépôt
 
-""" a enlever """
-les fichiers adapt_vqe exécute les parties adapt de l'algorithme en utilisant base_pool comme interface pour pouvoir gérer plusieur algorithme de type ADAPT. vqe_solver execute la partie de vqe et génèrent les résultats. 
+Le code général (qui ne dépend pas de la molécule) se trouve dans le package `state_preparation`. Le dossier `usage` contient les scripts propres à notre étude de H₂O et sert d'exemple d'utilisation du package.
 
-Les dossiés qeb et ceo impémente les méthode de base_pool pour leur alogorithme spécifique.
-hamiltonian utilise des opérateurs fermioniques pour créer l'hamiltonian.
-Le dossier operators créer les opérateur d'exitation des qubits.
-Estimator_claude est simulateur exacte pour vérifier nos valeur opteneue. 
+```
+LANA-Preparation-Etat-Fondamental/
+├── state_preparation/            # Package principal
+│   ├── adapt_vqe.py              # Boucle ADAPT : sélection des opérateurs selon le gradient (classe ADAPT_VQE)
+│   ├── vqe_solver.py             # Optimisation VQE des paramètres et métriques du circuit (CNOT, profondeur, ...)
+│   ├── base_pool.py              # Classe abstraite commune aux pools d'opérateurs (CEO et QEB)
+│   ├── utils.py                  # Outils : paramètres variationnels, etc.
+│   ├── ceo/                      # Pool CEO (coupled exchange operators)
+│   │   ├── base_block.py         # Classe abstraite d'un bloc d'excitations agissant sur les mêmes qubits
+│   │   ├── single.py             # Bloc d'excitations simples (un électron change d'état)
+│   │   ├── double_same_spin.py   # Bloc d'excitations doubles, spins identiques
+│   │   ├── double_diff_spin.py   # Bloc d'excitations doubles, spins différents
+│   │   ├── ceo_gates.py          # Circuits des opérateurs CEO, optimisés pour réduire les CNOT
+│   │   └── ceo_pool.py           # Construction du pool CEO à partir des blocs
+│   ├── qeb/                      # Pool QEB (qubit-excitation-based), pour comparer avec CEO
+│   │   ├── qeb_gates.py          # Circuits des excitations QEB
+│   │   └── qeb_pool.py           # Construction du pool QEB
+│   ├── hamiltonian/
+│   │   ├── mapping.py            # Opérateurs d'annihilation fermioniques (Jordan-Wigner)
+│   │   └── hamiltonian.py        # Construction de l'hamiltonien qubit à partir des intégrales h_pq et h_pqrs
+│   ├── operators/
+│   │   ├── qubit_annihilation.py # Opérateurs d'annihilation de qubits Q = (X + iY)/2
+│   │   └── qubit_excitation.py   # Opérateurs d'excitation de qubits
+│   └── estimator_claude/
+│       └── simulator.py          # Simulateur exact, pour vérifier les résultats obtenus
+├── usage/                        # Scripts d'expérience sur H₂O
+│   ├── config.json               # Constantes : chemins, paramètres ADAPT, molécule, styles des figures
+│   ├── utils.py                  # Outils communs : config, parser, chargement des données, hamiltonien, CSV
+│   ├── generate_h2o_data.py      # Génère les intégrales moléculaires (.npz) avec PySCF
+│   ├── adapt_h2o.py              # Roule CEO- et QEB-ADAPT-VQE pour chaque distance O-H
+│   ├── analyse_h2o.py            # Trace la courbe de dissociation
+│   └── analyse_iteration.py      # Comparaison CEO vs QEB itération par itération
+├── tests/                        # Tests unitaires (pytest)
+├── data/
+│   └── h2o_frozen/               # Données H₂O (orbitale O 1s gelée), 0.50 à 3.00 Å
+├── results/
+│   ├── h2o_frozen/               # Résultats CSV par distance (CEO et QEB)
+│   ├── iterations/               # Résultats et figure de l'analyse par itération
+│   └── figure/                   # Courbe de dissociation
+├── rapport/                      # Rapport scientifique (LaTeX + rapport.pdf)
+├── rapport_gei/                  # Cahier de génie logiciel (LaTeX)
+├── presentation.pdf              # Présentation du projet
+├── pyproject.toml
+└── requirements.txt
+```
 
-Pour le dossier ceo les gate et pool sont générer a partir du fichier base_block qui regroupent les opérateur qui agicent sur la même base. ce sont les fichiés double_diff_spin, double_same_spin et single sont des les méthode concret de base_block
+### Architecture
 
+`ADAPT_VQE` (dans `adapt_vqe.py`) reçoit un hamiltonien qubit, le nombre d'électrons et une classe de pool. Il n'utilise que l'interface `BasePool`, ce qui lui permet de rouler aussi bien `CEOPool` que `QEBPool`. À chaque itération, il choisit l'opérateur au plus grand gradient, puis il appelle `vqe_solver` pour réoptimiser les paramètres et produire le résultat (énergie, paramètres, nombre de CNOT, profondeur du circuit, ...). Dans `ceo/`, les classes `single`, `double_same_spin` et `double_diff_spin` sont les implémentations concrètes de `base_block`.
 
-les fichier adapt_h2o montre notre exemple de sur la molécule d'eau.
-""" fin de la section a enlever """
+Exemple minimal :
 
-#les requirements:
-python: version minimal ???
-pip: version minimal ???
-Git: version minimal ???
-flit==4.1.0
-numpy==2.5.4
-pytest==9.1.1
-qiskit==2.6.1
-scipy==1.18.1
-matplotlib==3.11.2
-pylatexenc==2.11
+```python
+from state_preparation import ADAPT_VQE, CEOPool
+from state_preparation.hamiltonian import (
+    build_qubit_hamiltonian,
+    annihilation_operators_with_jordan_wigner,
+)
 
-#installation:
-git clone <https://github.com/Laur1er/LANA-Preparation-Etat-Fondamental.git>
+annihilation_ops = annihilation_operators_with_jordan_wigner(one_body.shape[0])
+creation_ops = [op.adjoint() for op in annihilation_ops]
+hamiltonian = build_qubit_hamiltonian(one_body, two_body, annihilation_ops, creation_ops)
+
+result = ADAPT_VQE(hamiltonian, n_electrons, CEOPool, max_iter=25).run()
+print(result.energy, result.n_cnot)
+```
+
+## Prérequis
+
+- Python 3 (testé avec Python 3.13)
+- pip
+- Git
+
+Dépendances Python (`requirements.txt`) :
+
+| Package    | Version |
+|------------|---------|
+| qiskit     | 2.6.1   |
+| numpy      | 2.5.4   |
+| scipy      | 1.18.1  |
+| matplotlib | 3.11.2  |
+| pylatexenc | 2.11    |
+| pytest     | 9.1.1   |
+| flit       | 4.1.0   |
+
+Dépendance optionnelle : [PySCF](https://pyscf.org/), seulement pour régénérer les données moléculaires (`generate_h2o_data.py`). PySCF n'est pas supporté nativement sous Windows : utilisez Linux, macOS ou WSL. Les données déjà générées sont incluses dans `data/`.
+
+## Installation
+
+```bash
+git clone https://github.com/Laur1er/LANA-Preparation-Etat-Fondamental.git
 cd LANA-Preparation-Etat-Fondamental
+```
 
-créer environement virtuelle et l'activer:
+Créer et activer un environnement virtuel :
+
+```bash
 python -m venv .venv
+# Windows (PowerShell)
 .venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+```
 
-installer les requirements:
+Installer les dépendances et le package `state_preparation` en mode éditable :
+
+```bash
 pip install -r requirements.txt
+pip install -e .
+```
 
-quand j'ai fait pip install:
-certifi            2026.10.23
-charset-normalizer 3.5.2
-colorama           0.4.6
-contourpy          1.4.0
-cycler             0.12.1
-dill               0.4.1
-docutils           0.23
-flit               4.1.0
-flit_core          4.2.0
-fonttools          4.69.1
-idna               3.20
-iniconfig          2.3.1
-kiwisolver         1.5.1
-matplotlib         3.11.2
-numpy              2.5.4
-packaging          26.3
-pillow             13.0.0
-pip                26.2.1
-pluggy             1.7.0
-Pygments           2.21.0
-pylatexenc         2.11
-pyparsing          3.3.3
-pytest             9.1.1
-python-dateutil    4.0.0
-qiskit             2.6.1
-requests           2.34.2
-rustworkx          0.18.1
-scipy              1.18.1
-stevedore          5.9.1
-tomli_w            1.2.0
-tqdm               4.70.1
-typing_extensions  4.16.0
-tzdata             2026.6
-urllib3            2.8.0
+(Optionnel) Pour régénérer les données moléculaires :
+
+```bash
+pip install pyscf
+```
+
+## Exécution
+
+Toutes les commandes se lancent **depuis la racine du dépôt**, avec `python -m`. Chaque script accepte l'option `--help`, et `--input` / `--output` pour changer de dossier.
+
+Les valeurs par défaut (dossiers, distances, nombre d'itérations, seuils, couleurs des figures) sont réunies dans [`usage/config.json`](usage/config.json) : modifiez ce fichier plutôt que les scripts.
+
+### 1. Générer les données moléculaires (optionnel, PySCF requis)
+
+```bash
+python -m usage.generate_h2o_data
+```
+
+Options utiles : `--start 0.5 --stop 3.0 --step 0.1` (distances O-H en Å), `--basis sto-3g`, `--freeze-lone-pair` (10 qubits au lieu de 12), `--no-frozen-core`.
+
+### 2. Rouler CEO- et QEB-ADAPT-VQE sur la courbe de dissociation
+
+```bash
+python -m usage.adapt_h2o
+```
+
+Le script lit `data/h2o_frozen/` et produit un fichier `result_h2o_<distance>.csv` par distance dans `results/h2o_frozen/`. `--begin N` reprend le calcul à partir du N-ième fichier.
+
+### 3. Tracer la courbe de dissociation
+
+```bash
+python -m usage.analyse_h2o
+```
+
+### 4. Comparer CEO et QEB itération par itération
+
+```bash
+python -m usage.analyse_iteration
+```
+
+Options : `--distance 1.0` (par défaut, la distance qui minimise l'énergie FCI), `--threshold 1e-6`, `--max-iter 100`, et `--plot-only` pour retracer la figure à partir des CSV existants sans refaire le calcul.
+
+### Tests
+
+```bash
+pytest
+```
+
+## Résultats
+
+![Courbe de dissociation de H₂O](results/figure/dissociation_h2o.png)
+
+L'analyse complète se trouve dans le [rapport](rapport/rapport.pdf) et dans la [présentation](presentation.pdf).
