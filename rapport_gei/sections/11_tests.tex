@@ -1,8 +1,8 @@
 \section{Stratégie de tests et validation}
-Les tests confirment la qualité construite tout au long du développement; ils ne la remplacent pas.
+Les tests confirment la qualité obtenue tout au long du développement ; ils ne la remplacent pas.
 La stratégie retenue progresse des composants isolés jusqu'au système complet, en distinguant la
-\textit{vérification} (le logiciel implémente-t-il correctement ses fonctions?) de la
-\textit{validation} (répond-il aux besoins et aux exigences du projet?) \cite{pressman_maxim}.
+\textit{vérification} (le logiciel implémente-t-il correctement ses fonctions ?) de la
+\textit{validation} (répond-il aux besoins et aux exigences du projet ?) \cite{pressman_maxim}.
 Cette progression en quatre niveaux reprend également la stratégie présentée à la séance 8
 \cite{diapo_tests_seance8}.
 
@@ -12,26 +12,26 @@ Cette progression en quatre niveaux reprend également la stratégie présentée
     \textbf{Niveau} & \textbf{Question} & \textbf{Application au projet} & \textbf{État} \\
     \midrule
     \endhead
-    Unitaire & Chaque composant fonctionne-t-il seul? &
+    Unitaire & Chaque composant fonctionne-t-il seul ? &
     Vérifier les opérateurs, les relations d'anticommutation et les circuits d'excitation à l'aide
     d'identités algébriques et de matrices de référence. & Automatisé \\
-    Intégration & Les composants collaborent-ils correctement? &
+    Intégration & Les composants collaborent-ils correctement ? &
     Exécuter les pipelines CEO- et QEB-ADAPT-VQE et comparer l'énergie obtenue à une diagonalisation
-    exacte dans le sous-espace de même nombre d'électrons. & Automatisé pour H$_2$ \\
-    Validation & Le produit satisfait-il les exigences? &
+    exacte dans le sous-espace correspondant au nombre d'électrons spécifié. & Automatisé pour H$_2$ \\
+    Validation & Le produit satisfait-il les exigences ? &
     Évaluer le cas d'usage H$_2$O selon les critères d'énergie et vérifier les entrées, les métriques
-    de sortie et le tutoriel. & Automatisé dans le jupyter \\
-    Système & Le produit fonctionne-t-il dans son environnement d'utilisation? &
+    de sortie et le tutoriel. & Automatisé dans le Jupyter Notebook \\
+    Système & Le produit fonctionne-t-il dans son environnement d'utilisation ? &
     Vérifier l'installation et le parcours d'utilisation complet. L'exécution sur un appareil quantique
     réel nécessiterait aussi des critères tenant compte des mesures. & N/A \\
     \bottomrule
 \end{xltabular}
 
-\subsection{Tests automatisés existants}
+\subsection{Tests automatisés planifiés (et finalement existants)}
 La suite utilise \texttt{pytest} et couvre les composants suivants :
 \begin{itemize}
     \item \textbf{Opérateurs qubit :} les opérateurs d'annihilation et de création sont comparés à leurs
-    matrices attendues; les excitations simples et doubles sont comparées à leur représentation par
+    matrices attendues ; les excitations simples et doubles sont comparées à leurs représentations par
     projecteurs.
     \item \textbf{Mapping Jordan--Wigner :} les opérateurs fermioniques doivent respecter les relations
     d'anticommutation.
@@ -39,8 +39,8 @@ La suite utilise \texttt{pytest} et couvre les composants suivants :
     sont comparés à l'évolution matricielle exacte de leurs générateurs, pour plusieurs supports et
     paramètres.
     \item \textbf{Pipelines ADAPT-VQE :} CEO et QEB sont exécutés sur un hamiltonien de H$_2$ à quatre
-    qubits. L'énergie de référence est calculée par diagonalisation dans le sous-espace ayant le nombre
-    d'électrons spécifié; l'énergie du pipeline doit correspondre à cette référence à la précision
+    qubits. L'énergie de référence est calculée par diagonalisation dans le sous-espace correspondant au nombre
+    d'électrons spécifié ; l'énergie du pipeline doit correspondre à cette référence à la précision
     numérique près.
 \end{itemize}
 
@@ -56,14 +56,14 @@ une vérification faciles à distinguer. Ce cadre strict facilite leur évolutio
 échecs \cite{martin_clean_code}.
 
 La suite complète est à relancer après toute modification des opérateurs, des blocs, des algorithmes ou
-des dépendances. Une défaillance doit être reproduite et diagnostiquée; après correction, le test concerné
-est conservé afin de prévenir une régression. Le débogage est une activité distincte de l'exécution des
+des dépendances. Une défaillance doit être reproduite et diagnostiquée ; après correction, le test concerné
+est conservé afin de prévenir une régression. Le débogage est différent de l'exécution des
 tests.
 
 \subsection{Limites et validations à compléter}
 La suite actuelle n'automatise pas la génération d'une molécule depuis sa géométrie, la vérification des
 métriques de circuit et de mesure, l'exécution complète du tutoriel ni la courbe de dissociation de H$_2$O.
-Ces vérifications sont le coeur du projet et donc les tests sont sous forme d'analyses et sont présentés à des pairs. La suite actuelle utilise une simulation idéale : elle ne modélise ni le bruit de mesure ni l'exécution
+Ces vérifications sont le cœur du projet ; les tests prennent donc la forme d'analyses présentées à des pairs. La suite actuelle utilise une simulation idéale : elle ne modélise ni le bruit de mesure ni l'exécution
 sur QPU. Comme les résultats mesurés sur matériel quantique sont des distributions, leur validation devra
 utiliser des tolérances statistiques plutôt qu'une égalité stricte, avec un protocole reproductible.
 

@@ -11,13 +11,17 @@
 
 % Paquets
 \usepackage{graphicx}
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{../rapport/figures/}}
 \usepackage{booktabs, array, xltabular, enumitem, forest} 
 \usepackage[table]{xcolor}
 \usepackage{tikz}
 \usepackage{float}
 \usepackage{xcolor}
+\usepackage{caption}
 \usepackage{hyperref}   % fournit \url (utilisé dans references.bib) ; doit rester en dernier
+\captionsetup[table]{name=Tableau}
+\renewcommand{\figureautorefname}{Figure}
+\renewcommand{\tableautorefname}{Tableau}
 
 %Couleur matrice des risques
 \definecolor{lowrisk}{RGB}{146,208,80}
@@ -27,7 +31,8 @@
 
 
 % Métadonnées
-\title{Cahier de spécification des exigences.}
+\newcommand{\versionCahier}{4.0}
+\title{Cahier de spécification des exigences\\[0.5em]\large Version \versionCahier}
 \author{Laurier Perron \and Anthony Dubeau \and Nathan Gingras \and Amarey Hajouji Idrissi Rios}
 \date{\today}
 
@@ -46,9 +51,9 @@
 \input{sections/07_Schemas}             %Antho
 \input{sections/08_implementation_it2}  
 \input{sections/09_implementation_it3}
-\input{sections/10_conclusion.tex}
-\input{sections/10_tests}
-
+\input{sections/10_it4.tex}
+\input{sections/11_tests}
+\input{sections/12_conclusion}
 
 % ----- Annexes et références -----
 \newpage

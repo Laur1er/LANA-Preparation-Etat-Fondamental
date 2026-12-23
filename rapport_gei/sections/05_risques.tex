@@ -1,8 +1,8 @@
 % Responsable : Amarey
 \section{Risques}
-Chaque risque est présenté avec sa mitigation, qu'elle soit préventive (réduire la probabilité que le risque survienne)
-ou corrective (limiter ses conséquences s'il survient). Aussi, chaque risque est noté sur une échelle de 1 à 5 de probabilité ainsi
-que de conséquences.
+Chaque risque est présenté avec sa mesure d'atténuation, qu'elle soit préventive (réduire la probabilité que le risque survienne)
+ou corrective (limiter ses conséquences s'il survient). De plus, chaque risque est évalué sur une échelle de 1 à 5 pour sa probabilité ainsi
+que pour ses conséquences.
 
 % \evaluation{probabilité}{conséquences}, chacune sur 5
 \providecommand{\evaluation}[3]{\hfill\textit{Responsable : #3 \quad Probabilité : #1/5 \quad Conséquences : #2/5}\par}
@@ -13,39 +13,39 @@ que de conséquences.
             La méthode choisie pourrait être trop coûteuse en qubits, ou les circuits utilisés trop profonds,
             pour être simulés sur un ordinateur classique.
 
-            \textit{Mitigation :} changer de molécule afin de simplifier le problème et d'obtenir au moins
+            \textit{Mesure d'atténuation :} changer de molécule afin de simplifier le problème et d'obtenir au moins
             un résultat fonctionnel.
 
-            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}{Développeurs}
+            \item \textbf{Décohérence sur matériel quantique.} \evaluation{4}{2}{Développeur-Anthony}
             Sur un ordinateur quantique réel, les mesures pourraient manquer de cohérence.
 
-            \textit{Mitigation :} effectuer d'abord les calculs sur simulateur, puis limiter la profondeur
+            \textit{Mesure d'atténuation :} effectuer d'abord les calculs sur simulateur, puis limiter la profondeur
             des circuits exécutés sur du matériel réel.
 
-            \item \textbf{Plateaux stériles.} \evaluation{2}{4}{Développeurs}
+            \item \textbf{Plateaux stériles.} \evaluation{2}{4}{Développeur-Nathan}
             Une profondeur excessive peut mener à des plateaux stériles (\textit{barren plateaus}) :
             le paysage de coût devient plat et les gradients s'annulent de manière exponentielle
             avec la taille du système, ce qui rend la recherche de l'état fondamental impossible.
 
-            \textit{Mitigation :} changer de molécule ou modifier le bassin (\textit{pool}) d'opérateurs.
+            \textit{Mesure d'atténuation :} changer de molécule ou modifier le bassin (\textit{pool}) d'opérateurs.
 
-            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}{Développeur}
+            \item \textbf{Ansatz inadéquat.} \evaluation{2}{4}{Développeur-Anthony}
             Le circuit paramétré (ansatz) pourrait ne pas contenir l'état fondamental, en raison d'une
             rigidité structurelle.
 
-            \textit{Mitigation :} changer de molécule ou modifier le bassin d'opérateurs. Puisque l'ansatz
+            \textit{Mesure d'atténuation :} changer de molécule ou modifier le bassin d'opérateurs. Puisque l'ansatz
             est construit dynamiquement, ce sont les seuls leviers disponibles.
         \end{enumerate}
 
     \subsection{Risques de gestion de projet}
         \begin{enumerate}[resume*=risques]
-            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}{Tous}
+            \item \textbf{Surcharge de fin de session.} \evaluation{4}{4}{Scrum Master}
             Le plus grand risque de gestion est de ne pas prévoir la surcharge de travail de la fin de session.
 
-            \textit{Mitigation préventive :} prendre de l'avance sur l'échéancier et se familiariser avec
+            \textit{Mesure d'atténuation préventive :} prendre de l'avance sur l'échéancier et se familiariser avec
             le travail des autres membres.
 
-            \textit{Mitigation corrective :} retirer certaines fonctionnalités moins essentielles et consacrer
+            \textit{Mesure d'atténuation corrective :} retirer certaines fonctionnalités moins essentielles et consacrer
             davantage de temps à ce cours, au détriment des parties moins essentielles des autres cours.
             On suppose ici que l'équipe a déjà investi du temps libre supplémentaire.
         \end{enumerate}
@@ -55,21 +55,21 @@ que de conséquences.
             \item \textbf{Indisponibilité d'un membre.} \evaluation{2}{3}{Scrum Master}
             Un membre de l'équipe pourrait devenir indisponible.
 
-            \textit{Mitigation :} mêmes mesures que pour R5 ; se familiariser avec le travail des autres
+            \textit{Mesure d'atténuation :} mêmes mesures que pour R5 ; se familiariser avec le travail des autres
             permet à un membre de reprendre les tâches d'un collègue absent.
         \end{enumerate}
 
     \subsection{Risques organisationnels}
         \begin{enumerate}[resume*=risques]
-            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}{Développeurs}
+            \item \textbf{Incompatibilités dans le code.} \evaluation{3}{3}{Développeur-Nathan}
             Des modules développés séparément pourraient ne pas fonctionner ensemble. Par exemple, la génération
             de l'hamiltonien et la construction de l'ansatz, développées par deux personnes différentes,
             pourraient être incompatibles une fois combinées.
 
-            \textit{Mitigation préventive :} bien documenter les entrées, les sorties et le fonctionnement
+            \textit{Mesure d'atténuation préventive :} bien documenter les entrées, les sorties et le fonctionnement
             de chaque fonction.
 
-            \textit{Mitigation corrective :} comparer les fonctions et restructurer le code afin que
+            \textit{Mesure d'atténuation corrective :} comparer les fonctions et restructurer le code afin que
             l'ensemble fonctionne.
         \end{enumerate}
 
@@ -141,7 +141,7 @@ que de conséquences.
 
 % Ajouter les autres risques avec :
 % \node at ({(P-0.5)*\cellsize},
-%           {(I-0.5)*\cellsize}) {\textbf{R2}}; SANS LES PARENTHESES
+%           {(I-0.5)*\cellsize}) {\textbf{R2}}; SANS LES PARENTHÈSES
 
 \end{tikzpicture}
 \begin{center}
@@ -154,3 +154,4 @@ que de conséquences.
 \end{center}
 \caption{Matrice d'évaluation des risques}
 \end{figure}
+La matrice d'évaluation des risques est présentée ci-dessus. Chaque risque est positionné selon sa probabilité et son impact, et la couleur de la cellule indique le niveau de risque global. Elle nous permet de visualiser les risques les plus critiques. On distingue rapidement que la majorité des risques sont de nature technique et que le risque le plus critique est la surcharge de fin de session.

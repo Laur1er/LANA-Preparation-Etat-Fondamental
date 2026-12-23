@@ -1,12 +1,12 @@
 
 \section{Schémas}
-Le schéma suivant présente la structure de notre implémentation actuelle, et sera modifié en cours de route. Il représente
-répartition des fichiers.
+L'arborescence suivante présente les principaux dossiers et fichiers du projet.
 \begin{figure}[H]
     \begin{forest}
     for tree={
-        font=\ttfamily,
+        font=\ttfamily\scriptsize,
         grow'=0,
+        s sep=2pt,
         child anchor=west,
         parent anchor=south,
         anchor=west,
@@ -21,43 +21,57 @@ répartition des fichiers.
             {}
         },
         fit=band,
-        before computing xy={l=15pt},
+        before computing xy={l=10pt},
     }
         [LANA-Preparation-Etat-fondamental
-            [data
-                [H2\_data.npz]
+            [state\_preparation/
+                [\_\_init\_\_.py / adapt\_vqe.py / base\_pool.py / utils.py / vqe\_solver.py]
+                [ceo/]
+                [qeb/]
+                [hamiltonian/]
+                [operators/]
+                [estimator/]
             ]
-            [state\_preparation
-                [hamiltonian
-                    [utils
-                        [generate\_molecular\_data.py]
-                    ]
-                [hamiltonian]
-                [mapping.py]
-                ]
-                [ansatz.py]
-                [ceo\_adapt.py]
-                [measures.py]
-                [pool.py]
-                [vqe\_solver.py]  
+            [usage/
+                [adapt\_h2o.py / analyse\_h2o.py / analyse\_iteration.py]
+                [generate\_h2o\_data.py / config.json / utils.py]
             ]
-            [tests
-                [test\_code\_adapt.py]
-                [test\_mapping.py]
-                [test\_operators.py]
+            [tests/
+                [test\_ceo\_adapt.py / test\_mapping.py / test\_qeb\_adapt.py]
+                [test\_ceo/ / test\_operators/]
             ]
-            [README.MD]
-            [requirements.txt]
+            [data/
+                [h2o\_frozen/*.npz]
+            ]
+            [results/
+                [h2o\_frozen/ / iterations/ / figure/]
+            ]
+            [rapport/
+                [rapport.tex / references.bib / sections/ / figures/]
+            ]
+            [rapport\_gei/
+                [cahier.tex / references.bib / sections/ / figures/]
+            ]
+            [README.MD / pyproject.toml / requirements.txt]
+            [tutoriel.ipynb / presentation.pdf]
         ]
     \end{forest}
-    \caption{Diagramme de la structure du code}
+    \caption{Arborescence du projet}
 \end{figure}
-Comme nous souhaitons faire une implémentation modulaire, nous avons opté pour la programmation orientée objet (POO).
-De simples objets ont été mis en place pour isolé les attributs. Le schéma suivant décrit le pool d'opérateurs et ses composantes dans
-le CEO-ADAPT-VQE:
+Comme nous souhaitons réaliser une implémentation modulaire, nous avons opté pour la programmation orientée objet (POO).
+De simples objets ont été mis en place pour isoler les attributs. Le schéma suivant décrit le pool d'opérateurs et ses composantes dans
+le CEO-ADAPT-VQE :
     \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{uml.png}
-    \caption{Diagramme UML initial}
+    \includegraphics[width=\textwidth]{implementation_pooV2.png}
+    \caption{UML des objets du paquet state\_preparation}
     \label{fig:uml}
 \end{figure}
+
+\noindent Les blocs du diagramme ont les rôles suivants :
+\begin{itemize}[leftmargin=*]
+    \item \textbf{ADAPT\_VQE} orchestre les itérations : il évalue les gradients, fait évoluer l'ansatz et optimise ses paramètres.
+    \item \textbf{BasePool} définit l'interface commune des bassins d'opérateurs. \textbf{QEBPool} fournit des excitations de qubits simples ou doubles, tandis que \textbf{CEOPool} regroupe ces excitations par support pour construire des blocs CEO.
+    \item \textbf{BaseSupportBlock} représente un groupe d'excitations agissant sur un même support et fournit la base de leur ajout à l'ansatz.
+    \item \textbf{SingleExcitationSupportBlock} traite les excitations simples ; \textbf{DoubleExcitationSameSpinSupportBlock} et \textbf{DoubleExcitationDifferentSpinSupportBlock} traitent respectivement les excitations doubles de même spin et de spins différents.
+\end{itemize}

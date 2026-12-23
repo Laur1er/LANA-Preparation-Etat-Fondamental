@@ -2,74 +2,74 @@
 % Responsable V2: Laurier
 \section{Spécifications des exigences}
 Chaque exigence est \textit{atomique}, \textit{mesurable}, \textit{vérifiable} et \textit{identifiée} \cite{exigences}.
-Afin de classer les exigences, on utilise la méthode MoSCoW \cite{moscow}: 
-\textbf{M}-Indispensable \qquad \textbf{S}-Important \qquad \textbf{C}-Souhaitable \qquad \textbf{W}-Pas nécessaire 
+Afin de classer les exigences, on utilise la méthode MoSCoW \cite{moscow} :
+\textbf{M} -- Indispensable \qquad \textbf{S} -- Important \qquad \textbf{C} -- Souhaitable \qquad \textbf{W} -- Pas nécessaire
 
 \subsection{Spécifications fonctionnelles}
     \begin{enumerate}[label=SF\,\arabic*, wide=0pt, leftmargin=*]
-        \item{\textbf{Entrées du programme - M}\\En tant qu'utilisateur, je veux que le système accepte en entrée une molécule définie par ses atomes, sa géométrie, et sa base d'orbitales atomiques afin que le programme puisse me retourner de l'information sur l'instance du problème voulu}.
+        \item{\textbf{Entrées du programme -- M}\\En tant qu'utilisateur, je veux que le système accepte en entrée une molécule définie par ses atomes, sa géométrie et sa base d'orbitales atomiques afin que le programme puisse me retourner de l'information sur l'instance du problème voulu.}
         
-        \hspace{0,5cm}Critère d'acceptation : un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. 
+        \hspace{0,5cm}Critère d'acceptation : un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur. (Il s'agit de la distance entre les deux atomes d'hydrogène, car on teste si l'algorithme construit correctement l'hamiltonien pour une molécule donnée. Tester la construction de l'hamiltonien pour une molécule plus complexe est inutile, car le code est générique et ne dépend pas de la molécule.)
 
-        \item{\textbf{Contraintes d'implémentation - M}\\En tant que développeur, je souhaite que le code construise l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner afin de faire un compromis entre la précision et la possibilité d'exécution d'un problème de plus grande envergure.}
+        \item{\textbf{Contraintes d'implémentation -- M}\\En tant que développeur, je souhaite que le code construise l'hamiltonien en seconde quantification avec l'encodage Jordan-Wigner afin de faire un compromis entre la précision et la possibilité d'exécution d'un problème de plus grande envergure.}
         
         \hspace{0,5cm}Critère d'acceptation : H$_2$ en base STO-3G : 4~qubits, Hamiltonien hermitien, et plus petite valeur propre égale
-        à l'énergie FCI de PySCF à $\epsilon$Ha près. 
+        à l'énergie FCI de PySCF à 0,01~Ha près.
 
-        \item{\textbf{Sorties du programme - S}\\En tant que scrum master, je souhaite que le code rapporte : le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesures afin de mettre sur pied un rapport présentant les métriques servant à la comparaison de notre algorithme à ceux préexistants.}
+        \item{\textbf{Sorties du programme -- S}\\En tant que Scrum Master, je souhaite que le code rapporte le nombre de qubits, la profondeur du circuit, le nombre de portes CNOT, le nombre de paramètres variationnels et le nombre de mesures afin de mettre sur pied un rapport présentant les métriques servant à comparer notre algorithme aux algorithmes préexistants.}
         
-        \hspace{0,5cm}Critère d'acceptation : Ces cinq métriques figurent dans les résultats. 
+        \hspace{0,5cm}Critère d'acceptation : ces cinq métriques figurent dans les résultats.
             
-        \item{\textbf{Algorithme - M}\\Le code doit implémenter l'algorithme CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien,
-        tel que décrit dans \cite{CEO_ADAPT_VQE}.} Une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne
+        \item{\textbf{Algorithme -- M}\\Le code doit implémenter l'algorithme CEO-ADAPT-VQE afin de préparer l'état fondamental d'un hamiltonien,
+        tel qu'il est décrit dans \cite{CEO_ADAPT_VQE}.} Une fonction \textit{CEO\_ADAPT} prend un hamiltonien et retourne
         un circuit quantique permettant de préparer l'état fondamental ainsi que l'énergie de l'état fondamental.
         
-        \hspace{0,5cm}Critère d'acceptation : pour H$_2$ en base STO-3G, \textit{CEO\_ADAPT} converge vers l'énergie FCI de PySCF à $\epsilon$~Ha près, et le circuit retourné prépare un état dont l'énergie mesurée correspond à l'énergie retournée.
+        \hspace{0,5cm}Critère d'acceptation : pour H$_2$ en base STO-3G, \textit{CEO\_ADAPT} converge vers l'énergie FCI de PySCF à 0,01~Ha près, et le circuit retourné prépare un état dont l'énergie mesurée correspond à l'énergie retournée.
 
-        \item{\textbf{Modularité-S}\\Le code doit permettre d'utiliser toutes les étapes de l'algorithme indépendamment les unes des autres en les découpant en modules.
+        \item{\textbf{Modularité -- S}\\Le code doit permettre d'utiliser toutes les étapes de l'algorithme indépendamment les unes des autres en les découpant en modules.
         
-        \hspace{0,5cm}Critère d'acceptation : Des tests unitaires s'assurent que chaque module peut être importé et fonctionne indépendamment des autres.}
+        \hspace{0,5cm}Critère d'acceptation : des tests unitaires s'assurent que chaque module peut être importé et fonctionne indépendamment des autres.}
 
-        \item{\textbf{Polyvalence - W}\\En tant que développeur, je voudrais permettre l'utilisation de différents simulateurs, ou d'un vrai ordinateur quantique affilié à Qiskit afin de permettre une plus grande liberté de genre de mesure.} 
+        \item{\textbf{Polyvalence -- W}\\En tant que développeur, je voudrais permettre l'utilisation de différents simulateurs ou d'un véritable ordinateur quantique compatible avec Qiskit afin d'offrir une plus grande liberté quant aux types de mesures.}
         
-        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient prendre en entrée n'importe quel outil et des tests unitaires utilisent au moins deux interfaces différentes.
+        \hspace{0,5cm}Critère d'acceptation : les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient prendre en entrée n'importe quel outil, et des tests unitaires utiliseraient au moins deux interfaces différentes.
 
-        \item{\textbf{Amélioration - W}\\En tant que développeur, je voudrais permettre l'application de différentes techniques de mitigation d'erreurs (ex: ZNE) afin d'augmenter l'optimalité des réponses.}
+        \item{\textbf{Amélioration -- W}\\En tant que développeur, je voudrais permettre l'application de différentes techniques d'atténuation des erreurs (p. ex. : ZNE) afin d'améliorer l'optimalité des réponses.}
         
-        \hspace{0,5cm}Critère d'acceptation : Les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient
-        prendre en entrée un booléen spécifiant si on applique les techniques.
+        \hspace{0,5cm}Critère d'acceptation : les fonctionnalités nécessitant les résultats d'un circuit quantique pourraient
+        prendre en entrée un booléen spécifiant si ces techniques doivent être appliquées.
 
     \end{enumerate}
 
 \subsection{Spécifications non fonctionnelles}
 
     \begin{enumerate}[label=SNF\,\arabic*, wide=0pt, leftmargin=*]
-        \item{\textbf{Outils utilisés - M}\\En tant qu'utilisateur, le code doit être écrit en Python et utiliser Qiskit pour les circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires afin de se conformer au code déjà présent dans notre environnement.} 
+        \item{\textbf{Outils utilisés -- M}\\En tant qu'utilisateur, le code doit être écrit en Python et utiliser Qiskit pour les circuits et la simulation, ainsi que PySCF pour les intégrales moléculaires, afin de se conformer au code déjà présent dans notre environnement.}
         
         
-        \item{\textbf{Version des outils - S}\\En tant qu'utilisateur, toutes les dépendances doivent être figées à une version exacte dans un fichier
+        \item{\textbf{Version des outils -- S}\\En tant qu'utilisateur, toutes les dépendances doivent être figées à une version exacte dans un fichier
         \texttt{requirements.txt} afin d'éviter les problèmes de compatibilité sur différentes machines.}
         
-        \hspace{0,5cm}Critère d'acceptation : Chaque ligne du fichier utilise l'opérateur «\texttt{==}» et le fichier est présent dans le dépôt du projet. 
+        \hspace{0,5cm}Critère d'acceptation : chaque ligne du fichier utilise l'opérateur «\texttt{==}» et le fichier est présent dans le dépôt du projet.
         
-        \item{\textbf{Reproductibilité - S}\\En tant que scrum master, chaque figure et chaque tableau du rapport doit pouvoir être régénéré afin de permettre la réutilisation du code.} 
+        \item{\textbf{Reproductibilité -- S}\\En tant que Scrum Master, chaque figure et chaque tableau du rapport doit pouvoir être régénéré afin de permettre la réutilisation du code.}
         
-        \hspace{0,5cm}Critère d'acceptation : Le \texttt{README.md} associe chaque figure à sa commande, qui s'exécute sans
+        \hspace{0,5cm}Critère d'acceptation : le \texttt{README.md} associe chaque figure à sa commande, qui s'exécute sans
         erreur.
          
         
-        \item{\textbf{Accessibilité - M}\\En tant que product owner, je veux un tutoriel Jupyter stable qui présente le fonctionnement et l'idée du projet afin d'offrir un outil facilitant la compréhension du produit.}
+        \item{\textbf{Accessibilité -- M}\\En tant que Product Owner, je veux un tutoriel Jupyter stable qui présente le fonctionnement et l'idée du projet afin d'offrir un outil facilitant la compréhension du produit.}
         
-        \hspace{0,5cm}Critère d'acceptation : Le cahier s'exécute sans erreur. 
+        \hspace{0,5cm}Critère d'acceptation : le cahier s'exécute sans erreur.
 
-        \item{\textbf{Maintenabilité - M}\\En tant que mainteneur, je veux que le code soit bien documenté.} 
+        \item{\textbf{Maintenabilité -- M}\\En tant que mainteneur, je veux que le code soit bien documenté.}
         
-        \hspace{0,5cm}Critère d'acceptation : Chaque fonctionnalité doit être accompagnée d'une description (\textit{docstring}) avec
+        \hspace{0,5cm}Critère d'acceptation : chaque fonctionnalité doit être accompagnée d'une description (\textit{docstring}) avec
         les types d'entrées, les types de sorties et une brève explication.
         
-        \item{\textbf{Accessibilité technique - M}\\En tant qu'utilisateur, je veux que le tutoriel Jupyter s'exécute de bout en bout sans erreur.}
+        \item{\textbf{Accessibilité technique -- M}\\En tant qu'utilisateur, je veux que le tutoriel Jupyter s'exécute de bout en bout sans erreur.}
         
-        \hspace{0,5cm}Critère d'acceptation : Le GitHub final affiche complètement le cahier,
+        \hspace{0,5cm}Critère d'acceptation : le dépôt GitHub final affiche complètement le cahier,
         avec les résultats de chaque capsule.
 
     \end{enumerate}
