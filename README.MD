@@ -1,15 +1,10 @@
-<!--
-C'est un bon premier jet! J'aime particulièrement ta partie sur l'installation.
-
-Voici quelques trucs que j'améliorerais ou ajouterais:
-    1- Formattage (ex: mettre des titres sur tes sections découpées avec #)
-    2- Schéma de la structure sous forme d'arbre
-    3- Raison du projet (BSQ201)
-    4- Auteurs
-    5- Mini présentation de CEO-ADAPT avec un lien sur l'article original.  
--->
-
 #ce programme est un estimateur quantique de la structure de molécules selon la méthode de CEO-ADAPT-VQE, qeb_ADAPT_VQE et un simulation exacte. 
+
+il a été réaliser dans le cadre de notre cours projets intégrateur en solutionquantique (BSQ201) 
+
+présentation de base de l'algorithne:
+CEO-ADAPT-VQE est un algoritme quantique destiner a trouver le minimum énergétique de sytème donner. 
+il est baser sur ADAPT-VQE et tente de supprimmer le porte z des créateur d'annilation et de création quantique afin de minimiser le nombre de Cnot. 
 
 Organisation:
 
@@ -51,20 +46,6 @@ qeb:    (pour comparer avec CEO)
 -utils : créer les paramètre qui sont varier pendant l'éxécution
 -vqe_solver : gère la partie vqe de l'algorithme choisie et retourne le résultat
 
-""" a enlever """
-les fichiers adapt_vqe exécute les parties adapt de l'algorithme en utilisant base_pool comme interface pour pouvoir gérer plusieur algorithme de type ADAPT. vqe_solver execute la partie de vqe et génèrent les résultats. 
-
-Les dossiés qeb et ceo impémente les méthode de base_pool pour leur alogorithme spécifique.
-hamiltonian utilise des opérateurs fermioniques pour créer l'hamiltonian.
-Le dossier operators créer les opérateur d'exitation des qubits.
-Estimator_claude est simulateur exacte pour vérifier nos valeur opteneue. 
-
-Pour le dossier ceo les gate et pool sont générer a partir du fichier base_block qui regroupent les opérateur qui agicent sur la même base. ce sont les fichiés double_diff_spin, double_same_spin et single sont des les méthode concret de base_block
-
-
-les fichier adapt_h2o montre notre exemple de sur la molécule d'eau.
-""" fin de la section a enlever """
-
 #les requirements:
 python: version minimal ???
 pip: version minimal ???
@@ -87,6 +68,12 @@ python -m venv .venv
 
 installer les requirements:
 pip install -r requirements.txt
+
+Autheur:
+Anthony Dubeau
+Laurier Perron
+Amarey Hir
+Nathan Gingras
 
 quand j'ai fait pip install:
 certifi            2026.10.23
