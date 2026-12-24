@@ -1,0 +1,68 @@
+\section{Implémentation, cas d'usage et présentation}
+    \subsection{Rôles}
+        L'affectation des rôles peut être modifiée en tout temps.
+        \begin{itemize}
+            \item Product Owner : Laurier Perron
+            \item Scrum Master : Amarey Hajouji Idrissi Rios
+            \item Développeurs : Anthony Dubeau et Nathan Gingras
+        \end{itemize}
+    \subsection{Planification du sprint 3}
+
+        La grande priorité de ce sprint est la préparation de la présentation orale du 7 décembre 2026. L'équipe doit répartir les tâches
+        équitablement, puis préparer un support visuel pour aider le public à comprendre la matière et la personne qui présente à se repérer.
+        La préparation orale est également essentielle. Il n'est pas demandé à chacun de rédiger et d'apprendre un texte
+        par cœur, mais chaque membre doit être à l'aise avec ce qu'il présente et hésiter le moins possible. Les membres de l'équipe
+        sont responsables de vérifier la pertinence du support visuel et les capacités orales de chacun. Une autre tâche importante sera
+        la réalisation du tutoriel de préparation d'état. Ce tutoriel prendra la forme d'un Jupyter Notebook et aura pour but de guider un utilisateur
+        qui prépare un état fondamental à l'aide de CEO-ADAPT VQE. Si nous sommes capables de préparer l'état fondamental avec le tutoriel,
+        la tâche sera complète. Enfin, les autres tâches sont quelques tâches précédentes que nous voulons terminer, comme les entrées
+        et les sorties du programme ainsi que les mesures. L'achèvement de chaque tâche est très important, étant donné que
+        nous voulons idéalement tout terminer pour la présentation du 7 décembre.
+    
+    \subsection{Tâches}
+        % \tache{pts}{ID}{Titre}{Description}{Critère d'acceptation}{Priorité}{Statut}
+        \providecommand{\tache}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
+        {\footnotesize
+        \renewcommand{\arraystretch}{1.25}
+        \begin{xltabular}{\textwidth}{@{}c l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l l@{}}
+            \caption{Tableau des tâches de l'itération 3}\\
+            \toprule
+            \textbf{Pts} & \textbf{ID} & \textbf{Titre} & \textbf{Description} & \textbf{Critère d'acceptation} & \textbf{Priorité} & \textbf{Statut} \\
+            \midrule
+            \endhead
+
+                \tache{3}{SF-1}{Entrées du programme}{Accepter en entrée une molécule (atomes, géométrie, base d'orbitales atomiques).}{Un test unitaire construit H$_2$ à 0,735~Å en base STO-3G sans erreur.}{Haute}{Terminé}
+                \tache{3}{SF-3}{Sorties du programme}{Rapporter le nombre de qubits, la profondeur du circuit, le nombre de CNOT, de paramètres variationnels et de mesures.}{Ces cinq métriques figurent dans les résultats.}{Haute}{Terminé}
+                \tache{4}{US-12}{Compréhension initiale}{En tant que développeur, je veux comprendre l'algorithme CEO-ADAPT-VQE afin de pouvoir l'implémenter.}{Chaque développeur peut expliquer les étapes de l'algorithme à l'équipe.}{Haute}{Terminé}
+                \tache{3}{US-17}{Mesures}{En tant que développeur, je veux regrouper tout ce qui touche à la simulation et aux mesures afin d'évaluer l'énergie et les gradients.}{Les valeurs mesurées sur simulateur correspondent aux valeurs exactes à la précision statistique près.}{Haute}{Terminé}
+                \tache{9}{US-20}{Jupyter-Préparation d'état}{En tant que développeur, je veux créer un tutoriel pour l'implémentation de CEO-ADAPT dans un Jupyter Notebook afin de faciliter la prise en main du paquet par l'utilisateur.}{À la fin du tutoriel, l'utilisateur sera capable de préparer l'état fondamental de la molécule en implémentant CEO-ADAPT VQE.}{Moyenne}{Reporté}
+                \tache{6}{US-21}{Création du support visuel}{En tant que Product Owner, je souhaite concevoir et compléter le support visuel pour la présentation orale du projet le 7 décembre.}{Le support visuel est révisé par toute l'équipe et contient tout le matériel nécessaire à la présentation.}{Haute}{Terminé}
+                \tache{4}{US-22}{Préparation orale}{En tant que membre de l'équipe, je veux préparer et maîtriser le contenu du projet en vue de la présentation orale afin de proposer une présentation professionnelle.}{Chaque membre doit bien maîtriser son sujet afin d'être à l'aise pour présenter devant un public ; les membres de l'équipe réviseront les capacités de chacun.}{Haute}{Terminé}
+                
+            \bottomrule
+    \end{xltabular}
+    }
+    \subsection{Définition du statut « terminé »}
+        Afin qu'une tâche soit considérée comme terminée, elle doit être :
+        \begin{itemize}
+            \item vérifiée par un autre membre de l'équipe ;
+            \item testée à l'aide de tests unitaires.
+        \end{itemize}
+\subsection{Historique des rencontres}
+\begin{enumerate}[label=Rencontre\;\,\arabic*, wide=0pt]
+    
+    \item Rencontre du 20 novembre, pendant 2 h en classe
+    \item Rencontre du 23 novembre, pendant 1 h en classe
+    \item Rencontre du 26 novembre, pendant 2 h 30 en classe et en fin de classe
+    \item Rencontre du 30 novembre, pendant 1 h 30 en classe
+    \item Rencontre du 2 décembre, pendant 1 h 30 en classe et en fin de classe
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{burndown_3.png}
+\caption{Burndown chart de l'itération 3}
+\label{fig:Diagramme burndown de l'itération 3}
+\end{figure}
+\subsection{Réalité du sprint}
+    Nous avons terminé toutes les tâches restantes, sauf le tutoriel Jupyter. La présentation s'est bien passée ; elle a toutefois été ardue à préparer et à organiser. Cela explique les plateaux du diagramme burndown. Le tutoriel Jupyter n'étant pas encore arrivé à échéance, il sera reporté à l'itération 4.

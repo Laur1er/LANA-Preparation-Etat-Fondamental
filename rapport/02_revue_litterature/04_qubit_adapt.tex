@@ -1,0 +1,20 @@
+% Responsable : Laurier
+\subsection{Qubit-ADAPT-VQE}
+
+    Qubit-ADAPT-VQE est une variante d'ADAPT-VQE qui se distingue principalement par la nature
+    de son \textit{pool} d'opérateurs. Ici, les opérateurs sélectionnés sont des chaînes de Pauli
+    issues de la transformation des opérateurs d'excitation du pool fermionique (par exemple via la transformation
+    de Jordan-Wigner).
+
+    On considère les chaînes sans les $\hat{Z}$, puisqu'on peut observer numériquement que leur retrait
+    n'empêche pas la convergence \cite{tang_qubit-adapt-vqe_2021}. On sélectionne seulement les chaînes à parité impaire,
+    c'est-à-dire constituées d'un nombre impair de $\hat{Y}$, et on les ajoute dans le \textit{pool}.
+
+    La construction de l'ansatz s'effectue de la même manière que dans l'ADAPT-VQE standard (algorithme~\ref{algo:adapt_vqe}),
+    à cette différence près que les opérations paramétrées correspondent à l'évolution d'une seule chaîne de Pauli, l'opérateur offrant la meilleure variation.
+
+    \paragraph{Avantages et limites:}
+    Cet algorithme économise bien les ressources quantiques, mais un peu aux dépens de l'intuition physique.
+    En effet, les évolutions selon les chaînes de Pauli du pool ne conservent pas toutes des caractéristiques comme le nombre de particules
+    ou le spin total. Cependant, il a l'avantage d'être plus utile pour les problèmes d'optimisation étant donné qu'il n'est pas borné
+    par des contraintes physiques. 

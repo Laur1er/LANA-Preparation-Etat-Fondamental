@@ -1,44 +1,63 @@
 % Cahier de spécification des exigences.
-% 1ère remise: 4 Novembre.
-
 \documentclass{article}
-\usepackage{babel}
 
-% Meta data
-\title{Cahier de spécification des exigences.}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
 
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+
+% Paquets
+\usepackage{graphicx}
+\graphicspath{{figures/}{../rapport/figures/}}
+\usepackage{booktabs, array, xltabular, enumitem, forest} 
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{hyperref}   % fournit \url (utilisé dans references.bib) ; doit rester en dernier
+\captionsetup[table]{name=Tableau}
+\renewcommand{\figureautorefname}{Figure}
+\renewcommand{\tableautorefname}{Tableau}
+
+%Couleur matrice des risques
+\definecolor{lowrisk}{RGB}{146,208,80}
+\definecolor{mediumrisk}{RGB}{255,255,0}
+\definecolor{highrisk}{RGB}{255,192,0}
+\definecolor{criticalrisk}{RGB}{255,80,80}
+
+
+% Métadonnées
+\newcommand{\versionCahier}{4.0}
+\title{Cahier de spécification des exigences\\[0.5em]\large Version \versionCahier}
+\author{Laurier Perron \and Anthony Dubeau \and Nathan Gingras \and Amarey Hajouji Idrissi Rios}
 \date{\today}
 
-% Document
+
 \begin{document}
 
-% Page titre
 \maketitle
 
-\section{Contexte}
-    \subsection{Opportunités}
-    \subsection{Valeur du projet}
-    \subsection{Problématique}
+% ----- Version 1 -----
+\input{sections/01_contexte}            % Amarey
+\input{sections/02_livrables}           % Anthony
+\input{sections/03_exigences}           % Nathan
+\input{sections/04_considerations}      % Laurier
+\input{sections/05_risques}             % Amarey
+\input{sections/06_revue_litterature_it1}   % Laurier
+\input{sections/07_Schemas}             %Antho
+\input{sections/08_implementation_it2}  
+\input{sections/09_implementation_it3}
+\input{sections/10_it4.tex}
+\input{sections/11_tests}
+\input{sections/12_conclusion}
 
-\section{Livrables}
+% ----- Annexes et références -----
+\newpage
+\bibliographystyle{plain}
+\bibliography{references}
 
-\section{Exigences}
-    \subsection{Spécifications fonctionnelles}
-    \subsection{Spécifications non-fonctionnelles}
-
-\section{Considérations}
-    \subsection{Fabrication}
-    \subsection{Assemblage}
-    \subsection{Assemblage|Installation}
-    \subsection{Service|Entretien|Mise à jour}
-
-\section{Risques} % Faire une liste des risques.
-
-\section{Planification: Revue de littérature}% Backlog
-
-\section{Annexe|Bibliographie}
 \end{document}

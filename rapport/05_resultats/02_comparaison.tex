@@ -1,0 +1,26 @@
+\subsection{Comparaison:}
+    Maintenant que nous avons efficacement tracé l'effet sur l'énergie de l'élongation des liens O-H, concentrons-nous sur une instance spécifique: 
+    la configuration à 1 angström. Pour comparer les deux approches, nous évaluerons trois critères:
+    \begin{enumerate}
+        \item Écart avec l'énergie FCI comme mesure de la convergence des algorithmes (en Hartree).
+        \item Nombre de CNOT comme mesure de l'efficacité du circuit à l'ère NISQ.
+        \item Nombre de paramètres à optimiser classiquement.
+    \end{enumerate}         
+    Ces trois métriques nous serviront à évaluer la performance des algorithmes. Comme FCI sur des petites molécules donne l'énergie exacte,
+    on s'attend à ce que les énergies trouvées s'y approchent de plus en plus. Cependant, afin d'éviter l'explosion du nombre d'itérations de chaque algorithme,
+    nous arrêterons dès que l'écart avec l'énergie FCI passe sous $10^{-10}$ hartree. Principalement, l'algorithme CEO devrait offrir une réduction 
+    importante du nombre de CNOT nécessaires, comme c'était l'objectif initial de cet algorithme.
+
+    \begin{figure}[H]
+            \centering
+            \includegraphics[width=\textwidth]{figures/iterations_h2o_1.00.png}
+            \caption{Comparaison de QEB- et CEO-ADAPT-VQE.}
+            \label{fig:comparaison_iterations}
+    \end{figure}
+
+    Les résultats sont à la hauteur de nos attentes. En effet, le premier graphique de la figure~\ref{fig:comparaison_iterations} indique clairement que la convergence de l'algorithme se fait beaucoup plus
+    rapidement qu'avec QEB-ADAPT-VQE. Aussi, comme on fait moins d'itérations, le nombre de CNOT est réduit de presque 50\%, soit environ 600 pour QEB et 300 pour CEO.
+    Le nombre de paramètres total, lui, ne semble pas être affecté par l'algorithme. Comme CEO peut ajouter jusqu'à 3 paramètres par itération, il en
+    ajoute plus rapidement, mais termine avec un nombre similaire. 
+    
+    

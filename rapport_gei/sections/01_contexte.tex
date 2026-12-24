@@ -1,0 +1,37 @@
+% Responsable : Amarey
+\section{Contexte} 
+Dans les prochaines années, l'humanité sera confrontée à de nombreux défis liés aux changements
+climatiques. Depuis des décennies, les alertes se multiplient et les gens s'unissent afin de mettre en
+lumière les problèmes liés à notre relation avec la Terre et les impacts négatifs qui en découleront.
+Principalement, les gaz à effet de serre causeront le réchauffement de notre atmosphère, puis de ceux-ci
+découleront des problèmes de gestion des ressources, de logement, etc. Il devient donc nécessaire de
+comprendre ces gaz et la manière dont ils interagissent dans la nature, afin de mieux comprendre leur impact et
+d'ajuster notre tir. 
+
+    \subsection{Opportunités}
+    Ces gaz sont des molécules constituées d'atomes. Ils suivent donc les lois de la mécanique quantique.
+    Afin de les décrire efficacement, il est nécessaire d'utiliser les outils mathématiques de la mécanique quantique.
+    C'est un problème difficile avec l'informatique classique, puisqu'elle n'est pas adaptée à ces lois \cite{Complexite}.
+    L'informatique quantique, quant à elle, utilise ces lois comme principe fondamental. On est donc 
+    en droit de se demander s'il ne serait pas pertinent de l'utiliser. 
+
+    \subsection{Valeur du projet}
+    Pour vérifier la pertinence de l'informatique quantique sur la compréhension des gaz à effet de serre, nous utiliserons
+    un algorithme quantique afin de tracer la courbe de dissociation de la molécule d'eau. L'étude de l'élongation de ses
+    liaisons O--H est un point de départ important pour comprendre l'évolution de sa structure, de son énergie et de sa stabilité.
+
+    \subsection{Problématique}
+    Déterminer l'énergie fondamentale de l'eau au cours de l'élongation de ses liaisons O--H permet d'étudier
+    l'évolution de sa structure et de ses corrélations électroniques. Ce calcul est toutefois exigeant :
+    les méthodes classiques exactes deviennent rapidement coûteuses lorsque le nombre d'orbitales augmente,
+    tandis que les méthodes approchées peuvent manquer de précision lorsque les corrélations électroniques
+    sont importantes \cite{mcardle2020}. Les algorithmes quantiques variationnels offrent une piste, mais leur utilisation sur
+    du matériel quantique bruité est limitée par les ressources nécessaires, notamment la profondeur des circuits,
+    les portes à deux qubits et le nombre de mesures.
+
+    La problématique de ce projet est donc d'évaluer si CEO-ADAPT-VQE peut reproduire avec précision la courbe
+    d'énergie fondamentale de la molécule d'eau, tout en réduisant les ressources quantiques par rapport à
+    QEB-ADAPT-VQE \cite{yordanov_qubit-excitation-based_2021}. L'évaluation s'appuie sur une représentation moléculaire simplifiée et sur la comparaison
+    des énergies obtenues avec la référence classique FCI. Elle doit ainsi déterminer le compromis entre la
+    précision des résultats, la convergence de l'algorithme et le coût des circuits, sans présumer que la
+    réduction des ressources suffit à rendre la méthode tolérante au bruit.

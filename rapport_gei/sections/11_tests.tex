@@ -1,0 +1,70 @@
+\section{Stratégie de tests et validation}
+Les tests confirment la qualité obtenue tout au long du développement ; ils ne la remplacent pas.
+La stratégie retenue progresse des composants isolés jusqu'au système complet, en distinguant la
+\textit{vérification} (le logiciel implémente-t-il correctement ses fonctions ?) de la
+\textit{validation} (répond-il aux besoins et aux exigences du projet ?) \cite{pressman_maxim}.
+Cette progression en quatre niveaux reprend également la stratégie présentée à la séance 8
+\cite{diapo_tests_seance8}.
+
+\subsection{Niveaux de test adaptés au projet}
+\begin{xltabular}{\textwidth}{@{}p{2.1cm}p{3.1cm}X p{2.2cm}@{}}
+    \toprule
+    \textbf{Niveau} & \textbf{Question} & \textbf{Application au projet} & \textbf{État} \\
+    \midrule
+    \endhead
+    Unitaire & Chaque composant fonctionne-t-il seul ? &
+    Vérifier les opérateurs, les relations d'anticommutation et les circuits d'excitation à l'aide
+    d'identités algébriques et de matrices de référence. & Automatisé \\
+    Intégration & Les composants collaborent-ils correctement ? &
+    Exécuter les pipelines CEO- et QEB-ADAPT-VQE et comparer l'énergie obtenue à une diagonalisation
+    exacte dans le sous-espace correspondant au nombre d'électrons spécifié. & Automatisé pour H$_2$ \\
+    Validation & Le produit satisfait-il les exigences ? &
+    Évaluer le cas d'usage H$_2$O selon les critères d'énergie et vérifier les entrées, les métriques
+    de sortie et le tutoriel. & Automatisé dans le Jupyter Notebook \\
+    Système & Le produit fonctionne-t-il dans son environnement d'utilisation ? &
+    Vérifier l'installation et le parcours d'utilisation complet. L'exécution sur un appareil quantique
+    réel nécessiterait aussi des critères tenant compte des mesures. & N/A \\
+    \bottomrule
+\end{xltabular}
+
+\subsection{Tests automatisés planifiés (et finalement existants)}
+La suite utilise \texttt{pytest} et couvre les composants suivants :
+\begin{itemize}
+    \item \textbf{Opérateurs qubit :} les opérateurs d'annihilation et de création sont comparés à leurs
+    matrices attendues ; les excitations simples et doubles sont comparées à leurs représentations par
+    projecteurs.
+    \item \textbf{Mapping Jordan--Wigner :} les opérateurs fermioniques doivent respecter les relations
+    d'anticommutation.
+    \item \textbf{Blocs CEO :} les circuits d'excitation simple et d'excitation double à spins différents
+    sont comparés à l'évolution matricielle exacte de leurs générateurs, pour plusieurs supports et
+    paramètres.
+    \item \textbf{Pipelines ADAPT-VQE :} CEO et QEB sont exécutés sur un hamiltonien de H$_2$ à quatre
+    qubits. L'énergie de référence est calculée par diagonalisation dans le sous-espace correspondant au nombre
+    d'électrons spécifié ; l'énergie du pipeline doit correspondre à cette référence à la précision
+    numérique près.
+\end{itemize}
+
+À la validation de cette section, les 19 cas de test automatisés réussissent (\texttt{19 passed} avec
+\texttt{pytest -q}). Ces tests fournissent des oracles déterministes : des matrices exactes et une
+diagonalisation classique. Ils vérifient donc les composants et l'intégration sur un cas réduit, mais ne
+constituent pas à eux seuls une validation du cas d'usage H$_2$O.
+
+\subsection{Qualité et régression}
+Les tests font partie du code maintenu : ils doivent rester lisibles, reproductibles, indépendants et
+autovalidants. Chaque test devrait exprimer un seul comportement, avec une préparation, une opération et
+une vérification faciles à distinguer. Ce cadre strict facilite leur évolution et le diagnostic des
+échecs \cite{martin_clean_code}.
+
+La suite complète est à relancer après toute modification des opérateurs, des blocs, des algorithmes ou
+des dépendances. Une défaillance doit être reproduite et diagnostiquée ; après correction, le test concerné
+est conservé afin de prévenir une régression. Le débogage est différent de l'exécution des
+tests.
+
+\subsection{Limites et validations à compléter}
+La suite actuelle n'automatise pas la génération d'une molécule depuis sa géométrie, la vérification des
+métriques de circuit et de mesure, l'exécution complète du tutoriel ni la courbe de dissociation de H$_2$O.
+Ces vérifications sont le cœur du projet ; les tests prennent donc la forme d'analyses présentées à des pairs. La suite actuelle utilise une simulation idéale : elle ne modélise ni le bruit de mesure ni l'exécution
+sur QPU. Comme les résultats mesurés sur matériel quantique sont des distributions, leur validation devra
+utiliser des tolérances statistiques plutôt qu'une égalité stricte, avec un protocole reproductible.
+
+La suite automatisée peut être lancée depuis la racine du dépôt avec \texttt{python -m pytest}.

@@ -1,0 +1,21 @@
+% Responsable : Laurier
+\subsection{QEB-ADAPT-VQE}
+    Tout comme le Qubit-ADAPT-VQE, la seule chose qui distingue le QEB-ADAPT-VQE de l'ADAPT-VQE classique est sa banque d'opérateurs \cite{yordanov_qubit-excitation-based_2021}.
+    Ici, l'acronyme QEB signifie \textit{Qubit Excitation Based}. Il s'agit des opérateurs d'excitation simple et double de qubits,
+    qui font passer un électron de la spin-orbitale $i$ à $j$, ou deux électrons de $ij$ à $kl$ :
+    \begin{equation}\label{eq:qubit_excitation}
+        \hat{T}_{i \rightarrow j} = Q_i^\dagger Q_j - Q_j^\dagger Q_i
+        \qquad
+        \hat{T}_{ij \rightarrow kl} = Q_i^\dagger Q_j^\dagger Q_k Q_l - Q_k^\dagger Q_l^\dagger Q_i Q_j
+    \end{equation}
+    Ces opérateurs utilisent les opérateurs de création et d'annihilation de qubits pour modifier l'occupation des orbitales moléculaires :
+    \begin{equation}\label{eq:qubit_creation_annihilation}
+        Q_i^\dagger = \frac{1}{2}(\hat{X}_i - i\hat{Y}_i)
+        \qquad
+        Q_i = \frac{1}{2}(\hat{X}_i + i\hat{Y}_i)
+    \end{equation}
+    L'ansatz est ensuite construit dynamiquement (algorithme~\ref{algo:adapt_vqe}) à partir des évolutions basées sur les opérateurs de l'équation~\eqref{eq:qubit_excitation}.
+
+    \paragraph{Avantages et limites:}
+    Contrairement au Qubit-ADAPT-VQE, cet algorithme repose sur une intuition physique plus claire. En introduisant les opérateurs $\hat{Q}$ et
+    $\hat{Q}^\dagger$, on retrouve la même forme que l'ADAPT-VQE standard mais en réduisant les ressources nécessaires. 

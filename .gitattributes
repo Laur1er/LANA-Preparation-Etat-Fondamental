@@ -1,0 +1,4 @@
+# Fins de ligne uniformes (évite les faux conflits Windows/Mac/Linux)
+* text=auto
+*.tex text eol=lf
+*.bib text eol=lf

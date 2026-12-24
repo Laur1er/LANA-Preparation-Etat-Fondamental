@@ -1,0 +1,14 @@
+\subsection{Limites}
+    Cependant, plusieurs autres aspects limitent son utilisation. Notamment, le nombre de mesures et le bruit statistique.
+
+    \paragraph{Mesures:}
+        Le nombre de mesures nécessaire est énorme. En effet, les optimisations de paramètres nécessitent beaucoup de calculs de valeurs moyennes de l'hamiltonien.
+        Dans le simple cas de la molécule d'eau, l'hamiltonien simple contient des centaines de chaînes de Pauli. Aussi, comme les opérateurs du pool contiennent
+        toutes les combinaisons linéaires d'opérateurs d'excitation de qubits, chacune composée d'au plus 8 chaînes, la mesure des commutateurs de chacun de ces opérateurs avec l'hamiltonien
+        nécessite un nombre astronomique de valeurs moyennes de chaînes de Pauli, et ce à chaque itération. Pour une simple molécule de LiH, on compte environ 
+        250000 chaînes de Pauli uniques à mesurer. Ce genre de demande nécessite des milliers de shots, même lorsqu'on utilise des techniques de mesure optimisées.
+
+    \paragraph{Bruit statistique:}
+        Afin d'arriver à une convergence vers l'énergie FCI, on doit obtenir des valeurs moyennes très précises. Cependant, lorsqu'on mesure des valeurs moyennes
+        sur un vrai ordinateur quantique, elles sont soumises à une erreur statistique en lien avec l'échantillonnage de l'état quantique. On doit donc augmenter 
+        le nombre de mesures afin de réduire l'erreur. Sinon, l'optimisation des paramètres devient impraticable lorsque l'évaluation du gradient est trop bruitée. 

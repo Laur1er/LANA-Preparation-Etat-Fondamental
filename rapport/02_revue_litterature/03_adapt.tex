@@ -1,0 +1,46 @@
+% Responsable : Nathan
+\subsection{ADAPT-VQE}
+
+    ADAPT-VQE signifie \textit{Adaptive Derivative-Assembled Pseudo-Trotter ansatz Variational Quantum Eigensolver} \cite{grimsley_adaptive_2019} et est la base des algorithmes variationnels qui suivront.
+    L'idée derrière cet algorithme est de construire l'ansatz itérativement, contrairement aux ansatz à structure fixe utilisés en VQE.
+    Pour ce faire, on doit définir un \textit{pool} d'opérateurs qui serviront à définir la prochaine composante de l'ansatz.
+    Dans l'ADAPT-VQE, les opérateurs de base sont les opérateurs d'excitation fermioniques :
+    \begin{equation}
+        \hat{T}_{ij}=a_i^\dagger a_j - a_j^\dagger a_i
+        \qquad
+        \hat{T}_{ijkl}=a_i^\dagger a_j^\dagger a_k a_l - a_l^\dagger a_k^\dagger a_j a_i
+    \end{equation}
+    avec $\hat{a}^\dagger$ et $\hat{a}$ les opérateurs de création et d'annihilation fermioniques sous l'encodage Jordan-Wigner \cite{noauthor_jordanwigner_2026}.
+
+    On procède ensuite par itérations. On commence par préparer l'état avec l'état initial (souvent Hartree-Fock) suivi de l'ansatz,
+    puis on mesure la valeur moyenne du commutateur entre chaque opérateur du \textit{pool} et l'hamiltonien.
+    Cette mesure donne le gradient de la valeur moyenne pour chaque opérateur. On identifie ensuite l'opérateur avec le plus grand gradient et on ajoute son évolution paramétrée à l'ansatz.
+    On effectue ensuite un VQE afin de réoptimiser tous les paramètres, en partant de 0 pour le nouveau, et avec les valeurs précédentes pour les autres.
+    On recommence jusqu'à ce que la norme du vecteur gradient passe sous un seuil $\epsilon$. L'ansatz devrait alors créer une bonne approximation
+    de l'état fondamental:
+    \begin{algorithm}[h!]
+        \caption{ADAPT-VQE}
+        \label{algo:adapt_vqe}
+        \begin{algorithmic}[1]
+            \Require hamiltonien $\hat{H}_e$, état de référence $\ket{\psi_0}$, seuil $\epsilon$
+            \Ensure ansatz $U(\vec{\theta})$ optimisé
+            \Function{ADAPT-VQE}{$\hat{H}_e$, $\ket{\psi_0}$, $\epsilon$}
+                \State Construire la banque $\mathcal{P} = \{\hat{A}_k\}$ d'opérateurs d'excitation fermioniques
+                \State $U \gets \mathbb{I}$, \quad $\vec{\theta} \gets (\,)$ \Comment{ansatz vide}
+                \State $g_k \gets \bra{\psi}[\hat{H}_e, \hat{A}_k]\ket{\psi}$ pour tout $\hat{A}_k \in \mathcal{P}$, avec $\ket{\psi} = U(\vec{\theta})\ket{\psi_0}$
+                \While{$\norm{\vec{g}} \geq \epsilon$}
+                    \State $k^* \gets \arg\max_k \abs{g_k}$ \Comment{opérateur au plus grand gradient}
+                    \State $U(\vec{\theta}) \gets e^{\theta_{\text{nouv}} \hat{A}_{k^*}}\, U(\vec{\theta})$, \quad $\vec{\theta} \gets (\vec{\theta}, 0)$ \Comment{nouveau paramètre nul}
+                    \State $\vec{\theta}, E \gets$ \Call{VQE}{$\hat{H}_e$, $\ket{\psi_0}$, $U$, $\vec{\theta}$} \Comment{algorithme~\ref{algo:vqe}}
+                    \State Mesurer de nouveau les gradients $g_k$ de tous les opérateurs de $\mathcal{P}$
+                \EndWhile
+                \State \Return $U(\vec{\theta})$
+            \EndFunction
+        \end{algorithmic}
+    \end{algorithm}
+    \\
+    \paragraph{Avantages et limites:}
+    Cet algorithme offre une bonne amélioration par rapport au VQE standard en construisant l'ansatz itérativement. Cependant, l'évolution
+    selon les opérateurs de son pool est encore trop problématique: elle est coûteuse en ressources quantiques. En effet, comme les opérateurs
+    de création et d'annihilation fermioniques agissent non trivialement sur un bon nombre de qubits, ils nécessitent beaucoup de portes CNOT.
+    Aussi, comme on doit mesurer les gradients, le nombre de mesures grandit énormément avec la taille des systèmes. 

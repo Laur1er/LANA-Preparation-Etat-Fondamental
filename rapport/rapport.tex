@@ -1,15 +1,105 @@
 % Rapport du projet 2 BSQ201
 \documentclass{article}
-\usepackage{babel}
+\usepackage[margin=2.5cm]{geometry}
 
-% Meta data
-\title{Cahier de spécification des exigences.}
-\author{Laurier Perron}
-\author{Anthony Dubeau}
-\author{Nathan Gingras}
-\author{Amarey Hajouji Idrissi Rios}
+% Langue et encodage
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
 
-\date{\today}
+% Paquets
+\usepackage{physics}
+\usepackage{quantikz}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usetikzlibrary{babel}
+
+% Pseudo-codes en français
+\floatname{algorithm}{Algorithme}
+\renewcommand{\listalgorithmname}{Liste des algorithmes}
+\algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\(\triangleright\) \textit{#1}}
+
+
+
+
+
 \begin{document}
-\maketitle
+
+% Page titre
+\begin{titlepage}
+    \centering
+    \vspace{7cm}
+    {\Huge\bfseries Préparation d'états fondamentaux\par}
+    \vspace{0.3cm}
+    {\large BSQ201\par}
+    \vspace{2.5cm}
+    {\large Travail présenté par\par}
+    \vspace{0.5cm}
+    {\Large
+        Laurier Perron\\[0.2cm]
+        Anthony Dubeau\\[0.2cm]
+        Nathan Gingras\\[0.2cm]
+        Amarey Hajouji Idrissi Rios\par}
+
+    \vspace{1.5cm}
+    \vfill
+    {\large \today\par}
+\end{titlepage}
+
+% ----- Introduction -----
+\input{01_introduction/01_introduction}
+\input{01_introduction/02_description_sys.tex}
+\input{01_introduction/03_problematique.tex}
+
+% ----- Revue de littérature : 2 novembre -----
+\input{02_revue_litterature/00_intro.tex}
+\input{02_revue_litterature/01_temps_imaginaire}                   
+\input{02_revue_litterature/02_vqe}            
+\input{02_revue_litterature/03_adapt}          
+\input{02_revue_litterature/04_qubit_adapt}    
+\input{02_revue_litterature/05_qeb_adapt}      
+\input{02_revue_litterature/06_ceo_adapt}      
+\input{02_revue_litterature/07_comparaison}    
+
+% ----- Méthode -----
+\input{03_methode/00_intro.tex}
+\input{03_methode/01_notions.tex}
+
+% ----- Implémentation -----
+\input{04_implementation/00_intro.tex}
+\newpage
+\input{04_implementation/01_implementation.tex}
+
+% ----- Résultats -----
+\input{05_resultats/00_intro.tex}
+\input{05_resultats/01_elongation.tex}
+\input{05_resultats/02_comparaison.tex}
+
+% ----- Conclusion -----
+\input{06_conclusion/00_conclusion.tex}
+\input{06_conclusion/01_limites.tex}
+\input{06_conclusion/02_pistes.tex}
+% ----- Références -----
+\newpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+
 \end{document}
